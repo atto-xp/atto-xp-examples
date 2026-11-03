@@ -1,0 +1,9 @@
+{
+  "schema": "attolang.atto-xp.example/1",
+  "entry": "src/counter.atto",
+  "expectedReturn": 42,
+  "expectedStdout": null,
+  "nativeUIImplemented": false,
+  "compilerGuestExecuted": false,
+  "evidence": "NOT_EXECUTED"
+}

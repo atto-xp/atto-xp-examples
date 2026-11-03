@@ -1,0 +1,36 @@
+// Small deterministic AttoLang application-state reducer. It deliberately
+// performs no native UI work; native rendering is a separate M1 milestone.
+define module counter_reducer as
+  // action: 1=increase, 2=decrease, 3=reset.
+  pub fnc reduce(int current, int action): Result<int, String> {
+    if current < -1000000 || current > 1000000; then
+      return Err("count outside bounded state");
+    fi
+    if action == 1; then
+      if current == 1000000; then
+        return Err("counter upper bound");
+      fi
+      return Ok(current + 1);
+    fi
+    if action == 2; then
+      if current == -1000000; then
+        return Err("counter lower bound");
+      fi
+      return Ok(current - 1);
+    fi
+    if action == 3; then return Ok(0); fi
+    return Err("unknown action");
+  }
+
+  pub fnc can_emit_intent(bool scene_alive, bool generation_current,
+                          int pending_events, int event_quota): bool {
+    return scene_alive && generation_current &&
+      pending_events >= 0 && event_quota > 0 &&
+      pending_events < event_quota;
+  }
+  pub fnc self_check(): bool {
+    return can_emit_intent(true,true,0,64) &&
+      !can_emit_intent(false,true,0,64) &&
+      !can_emit_intent(true,true,64,64);
+  }
+end

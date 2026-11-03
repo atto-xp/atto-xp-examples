@@ -1,0 +1,14 @@
+name: AttoXP example host reference
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  counter-host-reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute host reference (NOT compiled AttoLang guest)
+        run: node --test tests/*.test.mjs
