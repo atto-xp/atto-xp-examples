@@ -1,0 +1,21 @@
+// First AttoXP guest source: deliberately headless. This cannot claim a UI
+// exists until a compiler-produced guest links a real native adapter.
+// Expected return code/value for compiler-entrypoint experiments: 42.
+define module counter as
+  pub fnc increment(int value): int {
+    return value + 1;
+  }
+
+  pub fnc decrement(int value): int {
+    return value - 1;
+  }
+
+  pub fnc self_check(): bool {
+    return increment(41) == 42 && decrement(42) == 41 &&
+      decrement(increment(7)) == 7;
+  }
+
+  pub fnc main(): int {
+    return increment(41);
+  }
+end
