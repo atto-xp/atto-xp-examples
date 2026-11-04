@@ -26,3 +26,20 @@ test('malformed, extra, oversized or overflowed operations exit nonzero',()=>{
     assert.equal(p.stdout,'');
   }
 });
+
+test('exported reducer denies accessor/sparse arrays without executing getters',()=>{
+  const entries=['add:40','add:2'];
+  let invoked=0;
+  Object.defineProperty(entries,0,{enumerable:true,configurable:true,
+    get(){invoked++;return 'add:40';}});
+  assert.throws(()=>runCounter(entries),/accessor/);
+  assert.equal(invoked,0);
+  const sparse=new Array(1);
+  assert.throws(()=>runCounter(sparse),/accessor|missing|noncanonical/);
+  const extra=['add:1'];extra.secret='sneaky';
+  assert.throws(()=>runCounter(extra),/noncanonical/);
+});
+test('enormous numeric tokens reject before conversion and normal ceiling works',()=>{
+  assert.throws(()=>runCounter(['add:'+('9'.repeat(100000))]),/invalid/);
+  assert.equal(runCounter(Array.from({length:256},()=> 'add:1')),256);
+});

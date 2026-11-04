@@ -4,11 +4,22 @@
 const LIM=1000000;
 function reject(msg){throw new Error(msg);}
 export function runCounter(tokens){
-  if(!Array.isArray(tokens) || tokens.length===0 || tokens.length>256)
+  if(!Array.isArray(tokens) || Object.getPrototypeOf(tokens)!==Array.prototype ||
+     tokens.length===0 || tokens.length>256)
     reject('operation quota 1..256');
+  // The exported API must not invoke an untrusted array getter or accept
+  // sparse arrays; the CLI itself receives ordinary argv strings.
+  const descriptors=Object.getOwnPropertyDescriptors(tokens);
+  if(Object.keys(descriptors).length!==tokens.length+1)
+    reject('noncanonical operation array');
   let state=0;
-  for(const token of tokens){
-    if(typeof token!=='string' || !/^(add|set|reset):(-?(0|[1-9][0-9]*))$/.test(token))
+  for(let i=0;i<tokens.length;i++){
+    const cell=descriptors[i];
+    if(!cell || !Object.hasOwn(cell,'value'))
+      reject('accessor or missing operation');
+    const token=cell.value;
+    if(typeof token!=='string' || token.length>32 ||
+       !/^(add|set|reset):(-?(0|[1-9][0-9]*))$/.test(token))
       reject('invalid operation syntax');
     const [verb,raw]=token.split(':');
     const number=Number(raw);
