@@ -1,0 +1,4 @@
+// Independent AttoXP native guest for the experimental LLVM scalar frontend.
+pub fnc add(int x, int y): int { return x + y; }
+pub fnc inc(int current): int { return current + 1; }
+pub fnc main(): int { return inc(add(39, 2)); }
