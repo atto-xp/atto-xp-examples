@@ -1,0 +1,103 @@
+/* Drives one compiled guest's exports directly. Built once per guest, with
+ * APP_COUNTER or APP_NAVIGATION, from the committed IR in guest/. */
+#include <assert.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+extern int64_t axp_guest_abi_major(void);
+extern int64_t axp_guest_abi_minor(void);
+extern int64_t axp_guest_init(void);
+extern int64_t axp_guest_update(int64_t, int64_t);
+extern int64_t axp_guest_node_count(int64_t);
+extern int64_t axp_guest_node_kind(int64_t, int64_t);
+extern int64_t axp_guest_node_parent(int64_t, int64_t);
+extern int64_t axp_guest_node_action(int64_t, int64_t);
+extern int64_t axp_guest_node_text_len(int64_t, int64_t);
+extern int64_t axp_guest_node_text_byte(int64_t, int64_t, int64_t);
+
+static const char *text(int64_t state, int64_t node) {
+  static char buf[600];
+  const int64_t len = axp_guest_node_text_len(state, node);
+  assert(len >= 0 && len < (int64_t)sizeof buf);
+  for (int64_t i = 0; i < len; ++i) buf[i] = (char)axp_guest_node_text_byte(state, node, i);
+  buf[len] = 0;
+  return buf;
+}
+
+/* Structural rules the runtime enforces, checked against the guest's own view. */
+static void check_shape(int64_t state) {
+  const int64_t count = axp_guest_node_count(state);
+  assert(count >= 1 && count <= 128);
+  assert(axp_guest_node_parent(state, 0) == -1);
+  for (int64_t n = 0; n < count; ++n) {
+    const int64_t kind = axp_guest_node_kind(state, n);
+    assert(kind >= 1 && kind <= 4);
+    if (n) {
+      const int64_t p = axp_guest_node_parent(state, n);
+      assert(p >= 0 && p < n);
+      const int64_t parent_kind = axp_guest_node_kind(state, p);
+      assert(parent_kind == 1 || parent_kind == 2);
+    }
+    if (kind != 4) assert(axp_guest_node_action(state, n) == 0);
+    if (kind <= 2) assert(axp_guest_node_text_len(state, n) == 0);
+  }
+}
+
+#ifdef APP_COUNTER
+static void app(void) {
+  int64_t s = axp_guest_init();
+  assert(s == 0 && !strcmp(text(s, 2), "Count: 0"));
+  assert(!strcmp(text(s, 1), "AttoXP Counter"));
+  assert(!strcmp(text(s, 4), "\xE2\x88\x92") && !strcmp(text(s, 5), "+") && !strcmp(text(s, 6), "Reset"));
+  s = axp_guest_update(s, axp_guest_node_action(s, 5));
+  assert(s == 1 && !strcmp(text(s, 2), "Count: 1"));
+  s = axp_guest_update(s, axp_guest_node_action(s, 4));
+  s = axp_guest_update(s, axp_guest_node_action(s, 4));
+  assert(s == -1 && !strcmp(text(s, 2), "Count: -1"));
+  s = axp_guest_update(s, axp_guest_node_action(s, 6));
+  assert(s == 0);
+  /* Bounded in both directions, and decimal text across every digit count. */
+  assert(axp_guest_update(1000000, 1) == 1000000 && axp_guest_update(-1000000, 2) == -1000000);
+  assert(!strcmp(text(1000000, 2), "Count: 1000000"));
+  assert(!strcmp(text(-1000000, 2), "Count: -1000000"));
+  assert(!strcmp(text(907, 2), "Count: 907") && !strcmp(text(10, 2), "Count: 10"));
+  assert(axp_guest_update(5, 999) == 5); /* unknown action is a no-op */
+  for (int64_t v = -2000; v <= 2000; ++v) {
+    char want[32];
+    snprintf(want, sizeof want, "Count: %lld", (long long)v);
+    assert(!strcmp(text(v, 2), want));
+    check_shape(v);
+  }
+}
+#endif
+
+#ifdef APP_NAVIGATION
+static void app(void) {
+  int64_t s = axp_guest_init();
+  check_shape(s);
+  assert(axp_guest_node_count(s) == 4 && !strcmp(text(s, 1), "Home") && !strcmp(text(s, 2), "Visits: 0"));
+  s = axp_guest_update(s, axp_guest_node_action(s, 3));
+  check_shape(s);
+  assert(axp_guest_node_count(s) == 6 && !strcmp(text(s, 1), "Details"));
+  assert(!strcmp(text(s, 2), "You opened this screen. Z\xC3\xA4hler \xF0\x9F\x8E\x89"));
+  assert(!strcmp(text(s, 4), "Back") && !strcmp(text(s, 5), "Clear visits"));
+  s = axp_guest_update(s, axp_guest_node_action(s, 4));
+  assert(s == 1 && !strcmp(text(s, 2), "Visits: 1"));
+  s = axp_guest_update(s, 1);
+  s = axp_guest_update(s, 3);
+  s = axp_guest_update(s, 2);
+  assert(s == 0);
+  /* Actions that do not belong to the current screen are ignored. */
+  assert(axp_guest_update(0, 2) == 0 && axp_guest_update(1001, 1) == 1001);
+  assert(axp_guest_update(999, 1) == 1999); /* visit count stays in range */
+}
+#endif
+
+int main(void) {
+  assert(axp_guest_abi_major() == 1 && axp_guest_abi_minor() == 0);
+  check_shape(axp_guest_init());
+  app();
+  puts("guest ABI test: PASS");
+  return 0;
+}

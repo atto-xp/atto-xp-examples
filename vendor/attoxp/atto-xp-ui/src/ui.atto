@@ -1,0 +1,63 @@
+// AttoXP UI: the vocabulary an AttoXP guest builds its view from.
+//
+// A view is a flat list of nodes where node 0 is the root and every other
+// node's parent comes earlier in the list. The guest answers questions about
+// each node through pure functions; the runtime does the rest.
+define module ui as
+  // Node kinds. These values are ABI: see attoxp_guest_abi_v1.h.
+  pub fnc column(): int { return 1; }
+  pub fnc row(): int { return 2; }
+  pub fnc text(): int { return 3; }
+  pub fnc button(): int { return 4; }
+
+  // axp_guest_node_parent's answer for node 0.
+  pub fnc root_parent(): int { return -1; }
+
+  // Decimal text. `/` and `%` are not lowered by the LLVM backend yet, so
+  // digits come from repeated subtraction. Valid for |v| below 10^17.
+  pub fnc dec_len(int v): int {
+    if (v < 0) { return 1 + digits_from(0 - v, 1, 10); } fi
+    return digits_from(v, 1, 10);
+  }
+
+  pub fnc dec_byte(int v, int pos): int {
+    if (v < 0 && pos == 0) { return 45; } fi
+    if (v < 0) { return unsigned_byte(0 - v, pos - 1); } fi
+    return unsigned_byte(v, pos);
+  }
+
+  fnc unsigned_byte(int v, int pos): int {
+    return 48 + digit(v, power_of_ten(digits_from(v, 1, 10) - 1 - pos));
+  }
+
+  fnc digits_from(int v, int count, int limit): int {
+    if (v < limit) { return count; } fi
+    return digits_from(v, count + 1, limit * 10);
+  }
+
+  fnc power_of_ten(int exponent): int {
+    if (exponent <= 0) { return 1; } fi
+    return 10 * power_of_ten(exponent - 1);
+  }
+
+  // How many times `place` fits in v once everything above it is removed.
+  fnc digit(int v, int place): int {
+    return count_fits(strip_above(v, place * 10), place, 0);
+  }
+
+  fnc strip_above(int v, int limit): int {
+    if (v < limit) { return v; } fi
+    return strip_above(v - largest_multiple(v, limit), limit);
+  }
+
+  // Doubling keeps stripping logarithmic instead of linear in v.
+  fnc largest_multiple(int v, int step): int {
+    if (step + step > v) { return step; } fi
+    return largest_multiple(v, step + step);
+  }
+
+  fnc count_fits(int v, int place, int count): int {
+    if (v < place) { return count; } fi
+    return count_fits(v - place, place, count + 1);
+  }
+end

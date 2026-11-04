@@ -1,0 +1,107 @@
+// Navigation: two screens whose node trees differ, so moving between them
+// removes one button and creates others. Any press queued against a removed
+// button is rejected by its generation-fenced token.
+//
+// State packs the route and a bounded visit count: route * 1000 + visits.
+//
+//   Home                       Details
+//   column                     column
+//     text "Home"                text "Details"
+//     text "Visits: <n>"         text "You opened this screen..."
+//     button "Open details"      row
+//                                  button "Back"
+//                                  button "Clear visits"
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+fnc route_details(): int { return 1000; }
+fnc is_details(int state): bool { return state >= route_details(); }
+fnc visits(int state): int {
+  if (is_details(state)) { return state - route_details(); } fi
+  return state;
+}
+
+fnc action_open(): int { return 1; }
+fnc action_back(): int { return 2; }
+fnc action_clear(): int { return 3; }
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return 0; }
+
+fnc open_details(int state): int {
+  if (visits(state) >= 999) { return route_details() + 999; } fi
+  return route_details() + visits(state) + 1;
+}
+
+pub fnc axp_guest_update(int state, int action): int {
+  if (action == action_open() && !is_details(state)) { return open_details(state); } fi
+  if (action == action_back() && is_details(state)) { return visits(state); } fi
+  if (action == action_clear() && is_details(state)) { return route_details(); } fi
+  return state;
+}
+
+pub fnc axp_guest_node_count(int state): int {
+  if (is_details(state)) { return 6; } fi
+  return 4;
+}
+
+pub fnc axp_guest_node_kind(int state, int node): int {
+  if (node == 0) { return ui.column(); } fi
+  if (node == 1 || node == 2) { return ui.text(); } fi
+  if (node == 3 && is_details(state)) { return ui.row(); } fi
+  return ui.button();
+}
+
+pub fnc axp_guest_node_parent(int state, int node): int {
+  if (node == 0) { return ui.root_parent(); } fi
+  if (node <= 3) { return 0; } fi
+  return 3;
+}
+
+pub fnc axp_guest_node_action(int state, int node): int {
+  if (is_details(state) && node == 4) { return action_back(); } fi
+  if (is_details(state) && node == 5) { return action_clear(); } fi
+  if (!is_details(state) && node == 3) { return action_open(); } fi
+  return 0;
+}
+
+fnc details_label(int node): int {
+  if (node == 1) { return strings.details_title(); } fi
+  if (node == 2) { return strings.details_body(); } fi
+  if (node == 4) { return strings.back(); } fi
+  if (node == 5) { return strings.clear(); } fi
+  return 0;
+}
+
+fnc home_label(int node): int {
+  if (node == 1) { return strings.home_title(); } fi
+  if (node == 3) { return strings.open(); } fi
+  return 0;
+}
+
+fnc label(int state, int node): int {
+  if (is_details(state)) { return details_label(node); } fi
+  return home_label(node);
+}
+
+fnc shows_visits(int state, int node): bool {
+  return node == 2 && !is_details(state);
+}
+
+fnc prefix_len(): int { return strings.len(strings.visits_prefix()); }
+
+fnc visits_text_byte(int state, int pos): int {
+  if (pos < prefix_len()) { return strings.byte(strings.visits_prefix(), pos); } fi
+  return ui.dec_byte(visits(state), pos - prefix_len());
+}
+
+pub fnc axp_guest_node_text_len(int state, int node): int {
+  if (shows_visits(state, node)) { return prefix_len() + ui.dec_len(visits(state)); } fi
+  return strings.len(label(state, node));
+}
+
+pub fnc axp_guest_node_text_byte(int state, int node, int pos): int {
+  if (shows_visits(state, node)) { return visits_text_byte(state, pos); } fi
+  return strings.byte(label(state, node), pos);
+}

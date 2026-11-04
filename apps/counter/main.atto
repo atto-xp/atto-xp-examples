@@ -1,0 +1,71 @@
+// Counter: the smallest complete AttoXP application.
+//
+//   column
+//     text    "AttoXP Counter"
+//     text    "Count: <n>"
+//     row
+//       button "-"      action 2
+//       button "+"      action 1
+//       button "Reset"  action 3
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+fnc limit(): int { return 1000000; }
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return 0; }
+
+pub fnc axp_guest_update(int count, int action): int {
+  if (action == 1 && count < limit()) { return count + 1; } fi
+  if (action == 2 && count > 0 - limit()) { return count - 1; } fi
+  if (action == 3) { return 0; } fi
+  return count;
+}
+
+pub fnc axp_guest_node_count(int count): int { return 7; }
+
+pub fnc axp_guest_node_kind(int count, int node): int {
+  if (node == 0) { return ui.column(); } fi
+  if (node == 1 || node == 2) { return ui.text(); } fi
+  if (node == 3) { return ui.row(); } fi
+  return ui.button();
+}
+
+pub fnc axp_guest_node_parent(int count, int node): int {
+  if (node == 0) { return ui.root_parent(); } fi
+  if (node <= 3) { return 0; } fi
+  return 3;
+}
+
+pub fnc axp_guest_node_action(int count, int node): int {
+  if (node == 4) { return 2; } fi
+  if (node == 5) { return 1; } fi
+  if (node == 6) { return 3; } fi
+  return 0;
+}
+
+fnc label(int node): int {
+  if (node == 1) { return strings.title(); } fi
+  if (node == 4) { return strings.minus(); } fi
+  if (node == 5) { return strings.plus(); } fi
+  if (node == 6) { return strings.reset(); } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_text_len(int count, int node): int {
+  if (node == 2) { return prefix_len() + ui.dec_len(count); } fi
+  return strings.len(label(node));
+}
+
+fnc prefix_len(): int { return strings.len(strings.count_prefix()); }
+
+fnc count_text_byte(int count, int pos): int {
+  if (pos < prefix_len()) { return strings.byte(strings.count_prefix(), pos); } fi
+  return ui.dec_byte(count, pos - prefix_len());
+}
+
+pub fnc axp_guest_node_text_byte(int count, int node, int pos): int {
+  if (node == 2) { return count_text_byte(count, pos); } fi
+  return strings.byte(label(node), pos);
+}
