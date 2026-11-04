@@ -1,0 +1,5 @@
+title = "AttoXP Counter"
+count_prefix = "Count: "
+minus = "\u{2212}"
+plus = "+"
+reset = "Reset"

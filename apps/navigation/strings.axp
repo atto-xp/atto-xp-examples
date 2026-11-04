@@ -1,0 +1,7 @@
+home_title = "Home"
+details_title = "Details"
+visits_prefix = "Visits: "
+details_body = "You opened this screen. Zähler 🎉"
+open = "Open details"
+back = "Back"
+clear = "Clear visits"

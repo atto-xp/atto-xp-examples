@@ -18,3 +18,7 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - name: Execute host reference (NOT compiled AttoLang guest)
         run: node --test tests/*.test.mjs
+      - name: Compile committed guest IR and run its exports
+        run: make test
+      - name: Vendored sources match SHA256SUMS
+        run: cd vendor/attoxp && sha256sum -c SHA256SUMS

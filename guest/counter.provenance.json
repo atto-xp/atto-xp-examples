@@ -1,0 +1,9 @@
+{
+  "schema": "attolang.atto-xp.guest-provenance/1",
+  "app": "counter",
+  "compilerBackend": "llvm",
+  "compilerSourceCommit": "9db0cd10c998723f24358b64b06ab9fc31042cfa",
+  "compilerBinarySha256": "476da96077ead93f540824fdf6dd38b09913d7dfc9cecc038e2fdf628491db13",
+  "sourceSha256": "79d877686d6cfa4e33f9c249142c545c1688b2c959546c9237449a1017cc1095",
+  "irSha256": "c3417eec3a90df05d9bca59e3cd373592b65b0e113f1f51e39f051b179d55e54"
+}
