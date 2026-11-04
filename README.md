@@ -2,7 +2,8 @@
 
 Small cross-target AttoLang guest programs for ABI and UI acceptance.
 
-**Status:** M0 seed; not a working platform or verified compiler-backed guest.
+**Status:** `apps/counter` and `apps/navigation` are complete apps that run on native widgets on every target; `guest/` holds their compiled IR. Run one with `axp run --target macos --app apps/counter`.
+
 
 ## Scope
 
@@ -19,7 +20,7 @@ Compile the same .atto source through LLVM, link a real adapter and execute on i
 ## Project conventions
 
 - Language: **AttoLang**, source extension `.atto`. Legacy `.ores` and older repository naming remain compatibility concerns outside this seed.
-- Current status: **M0 SOURCE-ONLY / NOT IMPLEMENTED**. Source predicates are reference oracles, not native enforcement, a compiler pass or working UI framework.
+- Status per target, and what is not done: [STATUS.md](https://github.com/atto-xp/atto-xp-docs/blob/main/docs/STATUS.md). `.atto` files under `src/` are still pure policy references unless stated otherwise.
 - Every native mutation must execute on the platform UI thread, after fresh lifecycle/ownership and relevant permission checks. Messages carry serializable values only, never native views or functions.
 - Evidence classes are separate: source/host reference, ABI link, compiler-produced guest, simulator/emulator, and physical device. Zero-step CI is `NOT_EXECUTED`.
 
