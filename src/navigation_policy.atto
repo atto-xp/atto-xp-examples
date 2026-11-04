@@ -1,0 +1,18 @@
+// Navigation IDs are values, NOT platform view references or callbacks.
+define module navigation_policy as
+  // 1=counter, 2=details. All unknown screens reject.
+  pub fnc valid_route(int route_id): bool {
+    return route_id == 1 || route_id == 2;
+  }
+  pub fnc may_navigate(int from_route, int to_route,
+                       bool scene_alive, bool current_generation): bool {
+    return valid_route(from_route) && valid_route(to_route) &&
+      scene_alive && current_generation;
+  }
+  pub fnc self_check(): bool {
+    return may_navigate(1,2,true,true) &&
+      may_navigate(2,1,true,true) &&
+      !may_navigate(1,3,true,true) &&
+      !may_navigate(1,2,false,true);
+  }
+end

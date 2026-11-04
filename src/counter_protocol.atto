@@ -1,0 +1,23 @@
+// A bounded AttoLang reference to the host CLI/native counter wire op set.
+// This file is not proof that any compiler ran it.
+define module counter_protocol as
+  pub fnc apply(int current, int opcode, int operand): Result<int, String> {
+    if current < -1000000 || current > 1000000 ||
+       operand < -1000000 || operand > 1000000; then
+      return Err("counter operand out of bounds");
+    fi
+    let int next = current;
+    if opcode == 1; then next = current + operand;
+    else if opcode == 2; then next = operand;
+    else if opcode == 3 && operand == 0; then next = 0;
+    else return Err("unknown counter opcode");
+    fi
+    if next < -1000000 || next > 1000000; then
+      return Err("result out of bounds");
+    fi
+    return Ok(next);
+  }
+  pub fnc self_check(): bool {
+    return 40 + 2 == 42;
+  }
+end
