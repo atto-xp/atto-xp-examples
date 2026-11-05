@@ -2,7 +2,7 @@
 
 Small cross-target AttoLang guest programs for ABI and UI acceptance.
 
-**Status:** `apps/counter` and `apps/navigation` are complete apps that run on native widgets on every target; `guest/` holds their compiled IR. Run one with `axp run --target macos --app apps/counter`.
+**Status:** `apps/counter` and `apps/navigation` are `.atto` UI-state examples; `guest/` holds committed LLVM IR for the C ABI harness. `make test` links and executes that IR at `-O0` and `-O2` with Clang, and runs Node host tests. This is **not** evidence of compiler reproducibility from the current AttoLang toolchain, a running platform widget, or iOS/Android simulator/device execution. Platform-specific `axp run` integration remains to be demonstrated.
 
 
 ## Scope
