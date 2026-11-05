@@ -2,7 +2,7 @@
 
 Small cross-target AttoLang guest programs for ABI and UI acceptance.
 
-**Status:** `apps/counter` and `apps/navigation` are complete apps that run on native widgets on every target; `guest/` holds their compiled IR. Run one with `axp run --target macos --app apps/counter`.
+**Status:** `apps/counter` and `apps/navigation` provide AttoLang sources, committed LLVM IR and headless C ABI tests. Native widget rendering on every desktop/mobile target has **not** been established by these tests. `axp run --target macos --app apps/counter` requires a separately built platform adapter.
 
 
 ## Scope
