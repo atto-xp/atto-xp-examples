@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reduce,canDispatch} from '../lib/counter_reference.mjs';
+import {reduce,reduceBatch,canDispatch} from '../lib/counter_reference.mjs';
 import {readFileSync} from 'node:fs';
 test('headless fixture is a return value, not a native UI claim',()=>{
   const fixture=JSON.parse(readFileSync(new URL('../fixtures/counter-42.json',import.meta.url),'utf8'));
