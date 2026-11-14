@@ -4,6 +4,7 @@
  */
 #include "attoxp_app.h"
 #include "attoxp_guest_abi_v1.h"
+#include "attoxp_wire_v1.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
