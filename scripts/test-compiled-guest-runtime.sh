@@ -33,6 +33,8 @@ for pair in \
     { echo "Git HEAD mismatch at $dir" >&2; exit 2; }
   git -C "$dir" diff --quiet --
   git -C "$dir" diff --cached --quiet --
+  test -z "$(git -C "$dir" ls-files --others --exclude-standard)" ||
+    { echo "untracked inputs in $dir" >&2; exit 2; }
 done
 sha() {
   if command -v sha256sum >/dev/null; then sha256sum "$1" | cut -d' ' -f1
