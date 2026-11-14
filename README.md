@@ -7,6 +7,26 @@ Small cross-target AttoLang guest programs for ABI and UI acceptance.
 
 ## Scope
 
+## Production compiler + native runtime verification
+
+`make test` continues to test committed LLVM IR as a reference fixture.
+`make test-compiled-guest` is a **distinct, fail-closed gate**: it compiles
+both `apps/counter/main.atto` and `apps/navigation/main.atto` with an
+operator-supplied official LLVM compiler, links each generated guest to the
+production AttoXP ABI and native runtime, and executes the recording-adapter
+host tests under Clang `-O0` and `-O2`.
+
+The gate requires `ATTOXP_WORKSPACE` (sibling `atto-xp-runtime` and
+`atto-xp-abi` checkouts), `ATTOXP_COMPILER`, `ATTOXP_COMPILER_SHA256`,
+`ATTOXP_COMPILER_SOURCE_HEAD`, `ATTOXP_EXAMPLES_HEAD`,
+`ATTOXP_RUNTIME_HEAD`, and `ATTOXP_ABI_HEAD`. It refuses missing pins,
+mismatched checkouts, locally modified inputs, and any attempt to use the
+checked-in `guest/*.ll` instead of real compiler output.
+
+It verifies actual state changes and lifecycle safety in the native runtime,
+**not** Android Views, UIKit, GTK4, Win32, simulator execution or signed devices.
+
+
 A headless counter source oracle first; later a real platform view, navigation, lifecycle and capability denial demonstrations.
 
 ## First AttoLang source
