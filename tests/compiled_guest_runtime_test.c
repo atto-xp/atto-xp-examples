@@ -1,0 +1,136 @@
+/* Compiler-produced .atto -> linked v1 guest ABI -> real native app runtime
+ * -> recording host adapter. Host ABI evidence, NOT OS widgets or device.
+ * Build separately with -DAPP_COUNTER or -DAPP_NAVIGATION and an LLVM guest.o.
+ */
+#include "attoxp_app.h"
+#include "attoxp_guest_abi_v1.h"
+#include <assert.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+#if defined(NDEBUG)
+#error "Compiler guest runtime tests require active assertions"
+#endif
+#if (defined(APP_COUNTER) + defined(APP_NAVIGATION)) != 1
+#error "Choose exactly one real guest fixture"
+#endif
+
+typedef struct {
+  int live;
+  uint32_t kind, parent;
+  char text[AXP_UI_MAX_TEXT_BYTES + 1u];
+  axp_ui_handle_v1 token;
+} recorded_node;
+typedef struct {
+  recorded_node nodes[AXP_UI_MAX_NODES + 1u];
+  int on_ui, posted, commits, quarantined;
+  uint64_t last_revision;
+} recorder;
+
+static int is_ui(void *ctx) { return ((recorder *)ctx)->on_ui; }
+static void post_drain(void *ctx, axp_app *app) {
+  (void)app; ((recorder *)ctx)->posted++;
+}
+static axp_ui_result create_node(void *ctx, uint32_t id, uint32_t kind,
+                                 uint32_t parent, const char *text,
+                                 const axp_ui_handle_v1 *token) {
+  recorder *r=(recorder *)ctx;
+  assert(id > 0 && id <= AXP_UI_MAX_NODES && !r->nodes[id].live);
+  if (parent) assert(parent < id && r->nodes[parent].live);
+  recorded_node *n=&r->nodes[id];
+  assert(strlen(text) <= AXP_UI_MAX_TEXT_BYTES);
+  n->live=1; n->kind=kind; n->parent=parent;
+  strcpy(n->text,text);
+  if (kind==AXP_NODE_BUTTON) {
+    assert(token && token->generation);
+    n->token=*token;
+  } else assert(!token);
+  return AXP_UI_OK;
+}
+static axp_ui_result set_text(void *ctx, uint32_t id, const char *text) {
+  recorder *r=(recorder *)ctx;
+  assert(id > 0 && id <= AXP_UI_MAX_NODES && r->nodes[id].live);
+  assert(strlen(text) <= AXP_UI_MAX_TEXT_BYTES);
+  strcpy(r->nodes[id].text,text);
+  return AXP_UI_OK;
+}
+static axp_ui_result remove_node(void *ctx, uint32_t id) {
+  recorder *r=(recorder *)ctx;
+  assert(id > 0 && id <= AXP_UI_MAX_NODES && r->nodes[id].live);
+  for(uint32_t i=1;i<=AXP_UI_MAX_NODES;i++)
+    assert(!(r->nodes[i].live && r->nodes[i].parent==id));
+  memset(&r->nodes[id],0,sizeof r->nodes[id]);
+  return AXP_UI_OK;
+}
+static void committed(void *ctx, uint64_t revision) {
+  recorder *r=(recorder *)ctx;
+  assert(revision > r->last_revision);
+  r->commits++;
+  r->last_revision=revision;
+}
+static void quarantined(void *ctx, axp_ui_result why) {
+  (void)why; ((recorder *)ctx)->quarantined++;
+}
+
+static void press_and_drain(axp_app *app, recorder *r, uint32_t node) {
+  assert(r->nodes[node].live);
+  assert(r->nodes[node].kind==AXP_NODE_BUTTON);
+  const uint64_t before=axp_app_revision(app);
+  assert(axp_app_press(app,r->nodes[node].token)==AXP_UI_QUEUED);
+  assert(axp_app_pending_events(app)==1);
+  assert(axp_app_drain(app)==AXP_UI_OK);
+  assert(axp_app_pending_events(app)==0);
+  assert(axp_app_revision(app)==before+1);
+  assert(!r->quarantined);
+}
+
+int main(void) {
+  recorder r={0};
+  r.on_ui=1;
+  const axp_adapter_v1 adapter={
+    sizeof adapter,0,&r,is_ui,post_drain,create_node,set_text,
+    remove_node,committed,quarantined
+  };
+  axp_app *app=NULL;
+  assert(axp_app_create(axp_guest_linked(),&adapter,&app)==AXP_UI_OK);
+  assert(app);
+  assert(axp_app_start(app)==AXP_UI_OK);
+  assert(axp_app_state(app)==0);
+  assert(axp_app_revision(app)==1 && r.commits==1);
+  assert(!r.quarantined);
+
+#ifdef APP_COUNTER
+  assert(!strcmp(r.nodes[2].text,"AttoXP Counter"));
+  assert(!strcmp(r.nodes[3].text,"Count: 0"));
+  press_and_drain(app,&r,6); /* + */
+  assert(axp_app_state(app)==1 && !strcmp(r.nodes[3].text,"Count: 1"));
+  press_and_drain(app,&r,5); /* minus */
+  assert(axp_app_state(app)==0 && !strcmp(r.nodes[3].text,"Count: 0"));
+  press_and_drain(app,&r,5);
+  assert(axp_app_state(app)==-1 && !strcmp(r.nodes[3].text,"Count: -1"));
+  press_and_drain(app,&r,7); /* reset */
+  assert(axp_app_state(app)==0 && !strcmp(r.nodes[3].text,"Count: 0"));
+  const axp_ui_handle_v1 stale=r.nodes[6].token;
+#else
+  assert(!strcmp(r.nodes[2].text,"Home"));
+  assert(!strcmp(r.nodes[3].text,"Visits: 0"));
+  const axp_ui_handle_v1 stale=r.nodes[4].token;
+  press_and_drain(app,&r,4); /* Open details */
+  assert(axp_app_state(app)==1001);
+  assert(!strcmp(r.nodes[2].text,"Details"));
+  assert(axp_app_press(app,stale)==AXP_UI_STALE);
+  press_and_drain(app,&r,5); /* Back */
+  assert(axp_app_state(app)==1);
+  assert(!strcmp(r.nodes[3].text,"Visits: 1"));
+#endif
+
+  const uint64_t final_trace=axp_app_trace(app);
+  assert(final_trace!=0 && !r.quarantined);
+  assert(axp_app_close(app)==AXP_UI_OK);
+  assert(axp_app_press(app,stale)!=AXP_UI_QUEUED);
+  assert(axp_app_pending_events(app)==0);
+  axp_app_destroy(app);
+  puts("ATTOXP_COMPILER_GUEST_NATIVE_RUNTIME_HOST_PASS");
+  return 0;
+}
