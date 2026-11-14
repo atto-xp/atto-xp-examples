@@ -1,7 +1,7 @@
 # `make regen` needs the compiler; `make test` only needs clang and the committed IR.
 # ABI-link evidence from committed IR is not proof of a live UI or fresh compiler.
 AXP ?= axp
-.PHONY: test regen clean
+.PHONY: test test-compiled-guest regen clean
 test:
 	mkdir -p .build
 	@set -eu; for level in 0 2; do \
@@ -13,6 +13,9 @@ test:
 	  .build/navigation_test_$$level; \
 	done
 	node --test tests/*.test.mjs
+# Requires pinned compiler/checkouts; never substitutes committed guest/*.ll.
+test-compiled-guest:
+	bash scripts/test-compiled-guest-runtime.sh
 regen:
 	$(AXP) compile apps/counter --out guest
 	$(AXP) compile apps/navigation --out guest
