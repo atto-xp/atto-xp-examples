@@ -34,8 +34,17 @@ export function runCounter(tokens){
 }
 if(process.argv[1] && import.meta.url===new URL('file://'+process.argv[1]).href){
   try {
-    const result=runCounter(process.argv.slice(2));
-    process.stdout.write(String(result)+'\n');
+    const args=process.argv.slice(2);
+    const asJson=args[0]==='--json';
+    const tokens=asJson?args.slice(1):args;
+    const result=runCounter(tokens);
+    if(asJson){
+      /* Fixed schema and field order for reproducible machine consumption. */
+      process.stdout.write(JSON.stringify({schema:'attoxp.counter-result/1',
+        state:result,operationCount:tokens.length})+'\n');
+    }else{
+      process.stdout.write(String(result)+'\n');
+    }
   }catch(error){
     process.stderr.write('attoxp-counter: '+error.message+'\n');
     process.exitCode=2;
