@@ -20,7 +20,7 @@ pub fnc main(): int {
 }`;
   const ir=compileAttoScalar(source);
   assert.match(ir,/define i64 @atto_fn_add_two/);
-  assert.match(ir,/llvm\\.sadd\\.with\\.overflow\\.i64/);
+  assert.match(ir,/llvm\.sadd\.with\.overflow\.i64/);
   const dir=mkdtempSync(join(tmpdir(),'attoxp-scalar-val-'));
   try {
     const ll=join(dir,'locals.ll');
@@ -58,5 +58,5 @@ test('local SSA does not change deterministic lowering or checked overflow',()=>
   const a=compileAttoScalar('pub fnc main(): int { val x = 41; return x + 1; }');
   const b=compileAttoScalar('pub fnc main(): int { val x: int = 41; return x + 1; }');
   assert.equal(a,b);
-  assert.match(a,/llvm\\.sadd\\.with\\.overflow\\.i64/);
+  assert.match(a,/llvm\.sadd\.with\.overflow\.i64/);
 });
