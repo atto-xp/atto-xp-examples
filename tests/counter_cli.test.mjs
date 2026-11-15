@@ -9,6 +9,23 @@ test('real Node CLI process computes 42 and prints exactly one line',()=>{
   assert.equal(p.status,0,p.stderr);
   assert.equal(p.stdout,'42\n');
 });
+test('JSON mode produces a stable versioned machine-readable result',()=>{
+  const p=spawnSync(process.execPath,[cli.pathname,'--json','set:41','add:1'],
+    {encoding:'utf8'});
+  assert.equal(p.status,0,p.stderr);
+  assert.equal(p.stdout,'{"schema":"attoxp.counter-result/1","state":42,"operationCount":2}\n');
+  assert.equal(p.stderr,'');
+});
+test('JSON flag is CLI-only and does not conceal malformed inputs',()=>{
+  for(const args of [['--json'],['--json','eval:1'],['add:1','--json'],
+                     ['--json','add:1000000','add:1']]){
+    const p=spawnSync(process.execPath,[cli.pathname,...args],{encoding:'utf8'});
+    assert.equal(p.status,2);
+    assert.equal(p.stdout,'');
+    assert.match(p.stderr,/attoxp-counter:/);
+  }
+  assert.throws(()=>runCounter(['--json','add:42']),/invalid operation/);
+});
 test('bounded sequence and signed operations are deterministic',()=>{
   assert.equal(runCounter(['set:41','add:1']),42);
   assert.equal(runCounter(['add:-5','reset:0','add:42']),42);
