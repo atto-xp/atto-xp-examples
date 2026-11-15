@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
  * This is NOT oreslang-llvmc. Fails closed for every unsupported construct.
  * Grammar: pub fnc f(int a, ...) : int { return EXPR; }
  * Expressions: checked i64 literals, params, calls, (), +, -, *.
+ * Each function may have up to 16 immutable `val` locals before return.
  * Max 16 functions, 8 params each, 8192 source bytes, depth <= 32.
  */
 const MAX=(1n<<63n)-1n;
@@ -14,7 +15,7 @@ function fail(message){throw new SyntaxError('atto-llvm-scalar: '+message);}
 function lex(source){
   if(typeof source!=='string' || Buffer.byteLength(source,'utf8')>8192 ||
      !source.trim())fail('source quota or empty source');
-  const out=[],rx=/\s+|\/\/[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,{}+\-*]/gy;
+  const out=[],rx=/\s+|\/\/[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,={}+\-*]/gy;
   let offset=0;
   while(offset<source.length) {
     rx.lastIndex=offset;
@@ -36,7 +37,7 @@ class Parser {
   name(){
     const n=this.take();
     if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(n) ||
-       ['pub','fnc','int','return','define','module','end'].includes(n))
+       ['pub','fnc','int','return','define','module','end','val','let','mut','const'].includes(n))
       fail('invalid identifier');
     return n;
   }
@@ -111,11 +112,25 @@ class Parser {
         }
       }
       this.expect(')');this.expect(':');this.expect('int');
-      this.expect('{');this.expect('return');
+      this.expect('{');
+      const locals=[];
+      while(this.peek()==='val'){
+        this.take();
+        if(locals.length===16)fail('local binding quota');
+        const local=this.name();
+        if(params.includes(local)||locals.some(l=>l.name===local))
+          fail('duplicate or shadowed local binding');
+        if(this.peek()===':'){this.take();this.expect('int');}
+        this.expect('=');
+        const value=this.expr(0,0);
+        this.expect(';');
+        locals.push({name:local,value});
+      }
+      this.expect('return');
       const expression=this.expr(0,0);
       this.expect(';');this.expect('}');
       if(defs.has(name))fail('duplicate function');
-      defs.set(name,{params,expression});
+      defs.set(name,{params,locals,expression});
     }
     if(!defs.has('main') || defs.get('main').params.length!==0)
       fail('main() required');
@@ -141,7 +156,12 @@ function validate(defs){
   const graph=new Map();
   for(const [name,def] of defs){
     const edge=new Set();
-    calls(def.expression,defs,def.params,edge);
+    const visible=[...def.params];
+    for(const local of def.locals){
+      calls(local.value,defs,visible,edge);
+      visible.push(local.name);
+    }
+    calls(def.expression,defs,visible,edge);
     graph.set(name,edge);
   }
   const done=new Set(),visiting=new Set();
@@ -156,11 +176,12 @@ function validate(defs){
 }
 function emitFn(name,def){
   const lines=[],params=def.params;
+  const bindings=new Map(params.map((p,i)=>[p,'%arg'+i]));
   let counter=0;
   function unique(prefix){return prefix+(++counter);}
   function expression(ast){
     if(ast.kind==='const')return ast.n.toString();
-    if(ast.kind==='param')return '%arg'+params.indexOf(ast.name);
+    if(ast.kind==='param')return bindings.get(ast.name);
     if(ast.kind==='call'){
       const args=ast.args.map(a=>'i64 '+expression(a));
       const v='%'+unique('call');
@@ -180,6 +201,7 @@ function emitFn(name,def){
     lines.push(failLabel+':','  call void @llvm.trap()','  unreachable',okLabel+':');
     return value;
   }
+  for(const local of def.locals)bindings.set(local.name,expression(local.value));
   const result=expression(def.expression);
   lines.push('  ret i64 '+result);
   return 'define i64 @atto_fn_'+name+'('+
