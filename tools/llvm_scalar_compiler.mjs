@@ -34,8 +34,7 @@ class Parser {
   peek(){return this.tokens[this.index];}
   take(){return this.tokens[this.index++];}
   expect(x){if(this.take()!==x)fail('expected '+x+' at token '+(this.index-1));}
-  name(){
-    const n=this.take();
+  name(n=this.take()){
     if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(n) ||
        ['pub','fnc','int','return','define','module','end','val','let','mut','const','set'].includes(n))
       fail('invalid identifier');
@@ -102,8 +101,7 @@ class Parser {
           let param;
           if(first==='int')param=this.name();
           else {
-            if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(first))fail('invalid parameter');
-            param=first;this.expect(':');this.expect('int');
+            param=this.name(first);this.expect(':');this.expect('int');
           }
           if(params.includes(param))fail('duplicate parameter');
           params.push(param);
