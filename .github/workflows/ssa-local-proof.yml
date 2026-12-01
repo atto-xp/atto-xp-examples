@@ -36,3 +36,17 @@ jobs:
           printf '%s\n' unsat unsat sat sat > "$RUNNER_TEMP/expected"
           diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
           cat "$RUNNER_TEMP/actual"
+      - name: Require semantic disagreement for a changed fixture return
+        run: |
+          set -eu
+          node formal/validate-ssa-local.mjs return-mutant > "$RUNNER_TEMP/mutant.smt2"
+          z3 -smt2 "$RUNNER_TEMP/mutant.smt2" > "$RUNNER_TEMP/mutant-actual"
+          printf '%s\n' unsat sat sat sat > "$RUNNER_TEMP/mutant-expected"
+          diff -u "$RUNNER_TEMP/mutant-expected" "$RUNNER_TEMP/mutant-actual"
+      - name: Require semantic disagreement for a changed arithmetic operator
+        run: |
+          set -eu
+          node formal/validate-ssa-local.mjs operator-mutant > "$RUNNER_TEMP/op-mutant.smt2"
+          z3 -smt2 "$RUNNER_TEMP/op-mutant.smt2" > "$RUNNER_TEMP/op-actual"
+          printf '%s\n' sat sat sat sat > "$RUNNER_TEMP/op-expected"
+          diff -u "$RUNNER_TEMP/op-expected" "$RUNNER_TEMP/op-actual"
