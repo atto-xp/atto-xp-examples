@@ -1,0 +1,31 @@
+name: AttoXP example source hygiene
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  source-hygiene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD HEAD^{tree}
+          rustc --version
+      - name: Execute Rust source hygiene unit tests
+        run: |
+          set -eu
+          rustc --edition=2021 -D warnings --test tools/atto_source_admission.rs -o "$RUNNER_TEMP/source-tests"
+          "$RUNNER_TEMP/source-tests"
+      - name: Check tracked AttoLang example sources (HOST_SOURCE_ONLY)
+        run: |
+          set -eu
+          rustc --edition=2021 -D warnings tools/atto_source_admission.rs -o "$RUNNER_TEMP/source-hygiene"
+          "$RUNNER_TEMP/source-hygiene" --all
