@@ -1,0 +1,38 @@
+name: Restricted SSA fixture translation validation
+on:
+  pull_request:
+    paths: ['tools/llvm_scalar_compiler.mjs', 'formal/validate-ssa-local.mjs', '.github/workflows/ssa-local-proof.yml', 'docs/SSA_LOCAL_PROOF.md']
+  push:
+    branches: [main]
+    paths: ['tools/llvm_scalar_compiler.mjs', 'formal/validate-ssa-local.mjs', '.github/workflows/ssa-local-proof.yml', 'docs/SSA_LOCAL_PROOF.md']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact head
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD HEAD^{tree}
+      - name: Install solver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Generate actual fixture IR and verify translated obligations
+        run: |
+          set -eu
+          node formal/validate-ssa-local.mjs > "$RUNNER_TEMP/fixture.smt2"
+          z3 -smt2 "$RUNNER_TEMP/fixture.smt2" > "$RUNNER_TEMP/actual"
+          printf '%s\n' unsat unsat sat sat > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
+          cat "$RUNNER_TEMP/actual"
