@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 /* Independent, intentionally restricted AttoLang scalar LLVM frontend.
  * This is NOT oreslang-llvmc. Fails closed for every unsupported construct.
  * Grammar: pub fnc f(int a, ...) : int { return EXPR; }
- * Expressions: checked i64 literals, params, calls, (), +, -, *.
+ * Expressions: checked i64 literals, params, calls, (), +, -, *, / (checked signed quotient).
  * Each function may have up to 16 immutable `const` or type-first `int` locals before return.
  * Max 16 functions, 8 params each, 8192 source bytes, depth <= 32.
  */
@@ -15,7 +15,7 @@ function fail(message){throw new SyntaxError('atto-llvm-scalar: '+message);}
 function lex(source){
   if(typeof source!=='string' || Buffer.byteLength(source,'utf8')>8192 ||
      !source.trim())fail('source quota or empty source');
-  const out=[],rx=/\s+|\/\/[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,={}+\-*]/gy;
+  const out=[],rx=/\s+|\/\/[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,={}+\-*/]/gy;
   let offset=0;
   while(offset<source.length) {
     rx.lastIndex=offset;
@@ -79,8 +79,8 @@ class Parser {
   expr(min,depth){
     if(depth>32)fail('expression nesting quota');
     let lhs=this.atom(depth);
-    while(['+','-','*'].includes(this.peek())){
-      const op=this.peek(),prec=op==='*'?2:1;
+    while(['+','-','*','/'].includes(this.peek())){
+      const op=this.peek(),prec=(op==='*'||op==='/')?2:1;
       if(prec<min)break;
       this.take();
       lhs={kind:'bin',op,left:lhs,right:this.expr(prec+1,depth+1)};
@@ -187,6 +187,18 @@ function emitFn(name,def){
       return v;
     }
     const left=expression(ast.left),right=expression(ast.right);
+    if(ast.op==='/'){
+      const tag=unique('div'),p='%'+tag;
+      lines.push('  '+p+'_zero = icmp eq i64 '+right+', 0');
+      lines.push('  '+p+'_min = icmp eq i64 '+left+', -9223372036854775808');
+      lines.push('  '+p+'_negone = icmp eq i64 '+right+', -1');
+      lines.push('  '+p+'_overflow = and i1 '+p+'_min, '+p+'_negone');
+      lines.push('  '+p+'_bad = or i1 '+p+'_zero, '+p+'_overflow');
+      lines.push('  br i1 '+p+'_bad, label %'+tag+'_trap, label %'+tag+'_ok');
+      lines.push(tag+'_trap:','  call void @llvm.trap()','  unreachable',tag+'_ok:');
+      lines.push('  '+p+'_v = sdiv i64 '+left+', '+right);
+      return p+'_v';
+    }
     const op={'+':'sadd','-':'ssub','*':'smul'}[ast.op];
     const tag=unique('checked'),pair='%'+tag;
     const value='%'+tag+'_v',overflow='%'+tag+'_o';
