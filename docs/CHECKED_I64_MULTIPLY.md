@@ -1,0 +1,3 @@
+# Checked i64 constant multiplication
+
+The model uses exact signed 128-bit products of sign-extended i64 operands. It establishes the constant identities for zero, one and minus one, and equal result and overflow status for doubling by multiplication or checked addition. A satisfiable witness shows why regrouping `(a * 2) * 0` as `a * (2 * 0)` can erase a trapping intermediate. All identities concern already evaluated operands: no permission to remove side effects, duplicate evaluation or change trap ordering. This is not a proof of arbitrary multiplication optimization or native lowering. Evidence class: MODEL_ONLY.
