@@ -4,7 +4,14 @@ import {compileAttoScalar} from '../tools/llvm_scalar_compiler.mjs';
 // A deliberately small translation validator for a fixed pure scalar fixture.
 // It parses actual emitted IR, not the frontend's AST.
 const source='pub fnc value(int a,int b): int { const x = a + b; const y = x - b; return y; }\npub fnc main(): int { return 42; }';
-const ir=compileAttoScalar(source);
+const original=compileAttoScalar(source);
+const mode=process.argv[2]??'normal';
+assert.ok(['normal','return-mutant','operator-mutant'].includes(mode));
+let ir=original;
+if(mode==='return-mutant') ir=ir.replace('ret i64 %checked2_v','ret i64 %arg1');
+if(mode==='operator-mutant') ir=ir.replace('call { i64, i1 } @llvm.ssub.with.overflow.i64','call { i64, i1 } @llvm.sadd.with.overflow.i64');
+if(mode!=='normal') assert.notEqual(ir,original);
+
 const match=ir.match(/define i64 @atto_fn_value\(i64 %arg0, i64 %arg1\) \{\nentry:\n([\s\S]*?)\n\}/);
 assert.ok(match);
 const lines=match[1].split('\n');
