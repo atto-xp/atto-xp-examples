@@ -9,7 +9,7 @@
 (declare-const b (_ BitVec 64))
 ; O1: sign predicate is equivalent to representability.
 (push)
-(assert (not (= (not (ok a b)) (and (not (= (sign a) (sign b))) (not (= (sign a) (sign (sub a b)))))))
+(assert (not (= (not (ok a b)) (and (not (= (sign a) (sign b))) (not (= (sign a) (sign (sub a b))))))))
 (check-sat)
 (pop)
 ; O2: identity.
