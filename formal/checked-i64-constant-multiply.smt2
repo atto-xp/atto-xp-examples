@@ -1,0 +1,46 @@
+; Fixed-width checked multiplication by constants.
+(set-logic QF_BV)
+(define-fun wide ((x (_ BitVec 64))) (_ BitVec 128) ((_ sign_extend 64) x))
+(define-fun prod ((x (_ BitVec 64)) (y (_ BitVec 64))) (_ BitVec 128) (bvmul (wide x) (wide y)))
+(define-fun fits ((x (_ BitVec 128))) Bool (= x (wide ((_ extract 63 0) x))))
+(define-fun ok ((x (_ BitVec 64)) (y (_ BitVec 64))) Bool (fits (prod x y)))
+(declare-const a (_ BitVec 64))
+; O1: multiply by zero is representable and yields zero.
+(push)
+(assert (or (not (ok a #x0000000000000000)) (not (= (prod a #x0000000000000000) (_ bv0 128)))))
+(check-sat)
+(pop)
+; O2: multiply by one preserves value and is representable.
+(push)
+(assert (or (not (ok a #x0000000000000001)) (not (= (prod a #x0000000000000001) (wide a)))))
+(check-sat)
+(pop)
+; O3: multiply by minus one overflows only for MIN.
+(push)
+(assert (not (= (not (ok a #xffffffffffffffff)) (= a #x8000000000000000))))
+(check-sat)
+(pop)
+; O4: doubling with checked add agrees in exact value.
+(push)
+(assert (not (= (prod a #x0000000000000002) (bvadd (wide a) (wide a)))))
+(check-sat)
+(pop)
+; O5: doubling agrees in overflow status with checked add.
+(push)
+(assert (not (= (ok a #x0000000000000002) (fits (bvadd (wide a) (wide a))))))
+(check-sat)
+(pop)
+; W1: regrouping can erase a trapping intermediate.
+(push)
+(assert (= a #x7fffffffffffffff))
+(assert (not (ok a #x0000000000000002)))
+(assert (ok a #x0000000000000000))
+(check-sat)
+(pop)
+; W2: doubling an ordinary input is representable.
+(push)
+(assert (= a #x0000000000000015))
+(assert (ok a #x0000000000000002))
+(assert (= (prod a #x0000000000000002) (_ bv42 128)))
+(check-sat)
+(pop)
