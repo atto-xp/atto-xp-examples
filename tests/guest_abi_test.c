@@ -91,6 +91,22 @@ static void app(void) {
   /* Actions that do not belong to the current screen are ignored. */
   assert(axp_guest_update(0, 2) == 0 && axp_guest_update(1001, 1) == 1001);
   assert(axp_guest_update(999, 1) == 1999); /* visit count stays in range */
+  /* Each visit crosses a screen transition; the final visit saturates.
+   * Exercise the compiled guest at O0/O2, not a JS host oracle. */
+  int64_t visits_state = 0;
+  for (int64_t visit = 1; visit <= 999; ++visit) {
+    visits_state = axp_guest_update(visits_state, 1);
+    assert(visits_state == 1000 + visit);
+    check_shape(visits_state);
+    visits_state = axp_guest_update(visits_state, 2);
+    assert(visits_state == visit);
+    check_shape(visits_state);
+  }
+  assert(!strcmp(text(visits_state, 2), "Visits: 999"));
+  assert(axp_guest_update(visits_state, 1) == 1999);
+  assert(axp_guest_update(1999, 1) == 1999);
+  assert(axp_guest_update(1999, 3) == 1000);
+  assert(axp_guest_update(1000, 2) == 0);
 }
 #endif
 

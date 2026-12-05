@@ -1,0 +1,3 @@
+# Restricted quotient IR guard validation
+
+Checks the exact emitted two-parameter quotient function shape, including comparisons, boolean composition, branch and checked division placement. The solver checks two guard-domain obligations and a negative rounding witness; a model-only negative control omits the overflow predicate and requires two counterexamples. This is a template-level validation with trusted LLVM instruction semantics, not general LLVM translation validation or a proof of optimized machine code. Native differential execution is separate. No unsafe IR is executed by the negative control.

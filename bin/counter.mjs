@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Executable host CLI for the AttoXP counter protocol.
  * It is NOT an AttoLang compiler, UI renderer or native ABI client. */
+import {pathToFileURL} from 'node:url';
 const LIM=1000000;
 function reject(msg){throw new Error(msg);}
 export function runCounter(tokens){
@@ -32,10 +33,19 @@ export function runCounter(tokens){
   }
   return state;
 }
-if(process.argv[1] && import.meta.url===new URL('file://'+process.argv[1]).href){
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   try {
-    const result=runCounter(process.argv.slice(2));
-    process.stdout.write(String(result)+'\n');
+    const args=process.argv.slice(2);
+    const asJson=args[0]==='--json';
+    const tokens=asJson?args.slice(1):args;
+    const result=runCounter(tokens);
+    if(asJson){
+      /* Fixed schema and field order for reproducible machine consumption. */
+      process.stdout.write(JSON.stringify({schema:'attoxp.counter-result/1',
+        state:result,operationCount:tokens.length})+'\n');
+    }else{
+      process.stdout.write(String(result)+'\n');
+    }
   }catch(error){
     process.stderr.write('attoxp-counter: '+error.message+'\n');
     process.exitCode=2;

@@ -5,7 +5,8 @@ import {pathToFileURL} from 'node:url';
 /* Independent, intentionally restricted AttoLang scalar LLVM frontend.
  * This is NOT oreslang-llvmc. Fails closed for every unsupported construct.
  * Grammar: pub fnc f(int a, ...) : int { return EXPR; }
- * Expressions: checked i64 literals, params, calls, (), +, -, *.
+ * Expressions: checked i64 literals, params, calls, (), +, -, *, / (checked signed quotient).
+ * Each function may have up to 16 immutable `const` or type-first `int` locals before return.
  * Max 16 functions, 8 params each, 8192 source bytes, depth <= 32.
  */
 const MAX=(1n<<63n)-1n;
@@ -14,7 +15,7 @@ function fail(message){throw new SyntaxError('atto-llvm-scalar: '+message);}
 function lex(source){
   if(typeof source!=='string' || Buffer.byteLength(source,'utf8')>8192 ||
      !source.trim())fail('source quota or empty source');
-  const out=[],rx=/\s+|\/\/[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,{}+\-*]/gy;
+  const out=[],rx=/\s+|\/\/[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,={}+\-*/]/gy;
   let offset=0;
   while(offset<source.length) {
     rx.lastIndex=offset;
@@ -33,10 +34,9 @@ class Parser {
   peek(){return this.tokens[this.index];}
   take(){return this.tokens[this.index++];}
   expect(x){if(this.take()!==x)fail('expected '+x+' at token '+(this.index-1));}
-  name(){
-    const n=this.take();
+  name(n=this.take()){
     if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(n) ||
-       ['pub','fnc','int','return','define','module','end'].includes(n))
+       ['pub','fnc','int','return','define','module','end','val','let','mut','const','set'].includes(n))
       fail('invalid identifier');
     return n;
   }
@@ -79,8 +79,8 @@ class Parser {
   expr(min,depth){
     if(depth>32)fail('expression nesting quota');
     let lhs=this.atom(depth);
-    while(['+','-','*'].includes(this.peek())){
-      const op=this.peek(),prec=op==='*'?2:1;
+    while(['+','-','*','/'].includes(this.peek())){
+      const op=this.peek(),prec=(op==='*'||op==='/')?2:1;
       if(prec<min)break;
       this.take();
       lhs={kind:'bin',op,left:lhs,right:this.expr(prec+1,depth+1)};
@@ -101,8 +101,7 @@ class Parser {
           let param;
           if(first==='int')param=this.name();
           else {
-            if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(first))fail('invalid parameter');
-            param=first;this.expect(':');this.expect('int');
+            param=this.name(first);this.expect(':');this.expect('int');
           }
           if(params.includes(param))fail('duplicate parameter');
           params.push(param);
@@ -111,11 +110,25 @@ class Parser {
         }
       }
       this.expect(')');this.expect(':');this.expect('int');
-      this.expect('{');this.expect('return');
+      this.expect('{');
+      const locals=[];
+      while(['const','int'].includes(this.peek())){
+        const binding=this.take();
+        if(binding==='const' && this.peek()==='int')this.take();
+        if(locals.length===16)fail('local binding quota');
+        const local=this.name();
+        if(params.includes(local)||locals.some(l=>l.name===local))
+          fail('duplicate or shadowed local binding');
+        this.expect('=');
+        const value=this.expr(0,0);
+        this.expect(';');
+        locals.push({name:local,value});
+      }
+      this.expect('return');
       const expression=this.expr(0,0);
       this.expect(';');this.expect('}');
       if(defs.has(name))fail('duplicate function');
-      defs.set(name,{params,expression});
+      defs.set(name,{params,locals,expression});
     }
     if(!defs.has('main') || defs.get('main').params.length!==0)
       fail('main() required');
@@ -141,7 +154,12 @@ function validate(defs){
   const graph=new Map();
   for(const [name,def] of defs){
     const edge=new Set();
-    calls(def.expression,defs,def.params,edge);
+    const visible=[...def.params];
+    for(const local of def.locals){
+      calls(local.value,defs,visible,edge);
+      visible.push(local.name);
+    }
+    calls(def.expression,defs,visible,edge);
     graph.set(name,edge);
   }
   const done=new Set(),visiting=new Set();
@@ -156,11 +174,12 @@ function validate(defs){
 }
 function emitFn(name,def){
   const lines=[],params=def.params;
+  const bindings=new Map(params.map((p,i)=>[p,'%arg'+i]));
   let counter=0;
   function unique(prefix){return prefix+(++counter);}
   function expression(ast){
     if(ast.kind==='const')return ast.n.toString();
-    if(ast.kind==='param')return '%arg'+params.indexOf(ast.name);
+    if(ast.kind==='param')return bindings.get(ast.name);
     if(ast.kind==='call'){
       const args=ast.args.map(a=>'i64 '+expression(a));
       const v='%'+unique('call');
@@ -168,6 +187,18 @@ function emitFn(name,def){
       return v;
     }
     const left=expression(ast.left),right=expression(ast.right);
+    if(ast.op==='/'){
+      const tag=unique('div'),p='%'+tag;
+      lines.push('  '+p+'_zero = icmp eq i64 '+right+', 0');
+      lines.push('  '+p+'_min = icmp eq i64 '+left+', -9223372036854775808');
+      lines.push('  '+p+'_negone = icmp eq i64 '+right+', -1');
+      lines.push('  '+p+'_overflow = and i1 '+p+'_min, '+p+'_negone');
+      lines.push('  '+p+'_bad = or i1 '+p+'_zero, '+p+'_overflow');
+      lines.push('  br i1 '+p+'_bad, label %'+tag+'_trap, label %'+tag+'_ok');
+      lines.push(tag+'_trap:','  call void @llvm.trap()','  unreachable',tag+'_ok:');
+      lines.push('  '+p+'_v = sdiv i64 '+left+', '+right);
+      return p+'_v';
+    }
     const op={'+':'sadd','-':'ssub','*':'smul'}[ast.op];
     const tag=unique('checked'),pair='%'+tag;
     const value='%'+tag+'_v',overflow='%'+tag+'_o';
@@ -180,6 +211,7 @@ function emitFn(name,def){
     lines.push(failLabel+':','  call void @llvm.trap()','  unreachable',okLabel+':');
     return value;
   }
+  for(const local of def.locals)bindings.set(local.name,expression(local.value));
   const result=expression(def.expression);
   lines.push('  ret i64 '+result);
   return 'define i64 @atto_fn_'+name+'('+
