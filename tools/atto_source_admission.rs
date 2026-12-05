@@ -29,6 +29,13 @@ fn check_atto_bytes(path: &str, data: &[u8]) -> Result<(), String> {
     Ok(())
 }
 
+fn read_checked(path: &str, reader: impl Read) -> Result<(), String> {
+    let mut bytes = Vec::new();
+    reader.take((MAX_ATTO_SOURCE_BYTES + 1) as u64).read_to_end(&mut bytes)
+        .map_err(|e| format!("{path}: cannot read source: {e}"))?;
+    check_atto_bytes(path, &bytes)
+}
+
 fn tracked_atto_paths() -> Result<Vec<String>, String> {
     let output = Command::new("git")
         .args(["ls-files", "-z", "--cached"])
@@ -60,10 +67,7 @@ fn scan() -> Result<(), String> {
             return Err(format!("{path}: tracked .atto must be a regular file"));
         }
         let file = fs::File::open(&path).map_err(|e| format!("{path}: cannot open source: {e}"))?;
-        let mut bytes = Vec::new();
-        file.take((MAX_ATTO_SOURCE_BYTES + 1) as u64).read_to_end(&mut bytes)
-            .map_err(|e| format!("{path}: cannot read source: {e}"))?;
-        check_atto_bytes(&path, &bytes)?;
+        read_checked(&path, file)?;
         count += 1;
     }
     println!("ATTOXP_ATTO_SOURCE_ADMISSION_PASS tracked_atto_files={count} class=HOST_SOURCE_ONLY");
@@ -114,6 +118,14 @@ mod tests {
     #[test]
     fn utf8_with_normal_newlines_and_tabs_admits() {
         assert!(check_atto_bytes("x.atto", b"\tlet x = 1;\r\n").is_ok());
+    }
+    #[test]
+    fn reader_consumes_at_most_limit_plus_one() {
+        let mut input = std::io::Cursor::new(vec![b'x'; MAX_ATTO_SOURCE_BYTES * 2]);
+        assert!(read_checked("large.atto", &mut input).is_err());
+        assert_eq!(input.position(), (MAX_ATTO_SOURCE_BYTES + 1) as u64);
+        let mut exact = std::io::Cursor::new(vec![b'x'; MAX_ATTO_SOURCE_BYTES]);
+        assert!(read_checked("exact.atto", &mut exact).is_ok());
     }
     #[test]
     fn oversized_source_denied_at_boundary() {
