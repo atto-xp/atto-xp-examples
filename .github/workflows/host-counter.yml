@@ -18,6 +18,8 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - name: Execute host reference (NOT compiled AttoLang guest)
         run: node --test tests/*.test.mjs
+      - name: Prove bounded reducer/dispatch refinement and kill real host mutants
+        run: node formal/counter_dispatch_model_check.mjs
       - name: Compile committed guest IR and run its exports
         run: make test
       - name: Vendored sources match SHA256SUMS

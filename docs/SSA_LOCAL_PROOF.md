@@ -1,0 +1,5 @@
+# Restricted SSA translation validation
+
+The validator compiles a fixed pure scalar cancellation fixture with immutable locals, parses the actual emitted LLVM IR of its value function, and checks SSA definitions, operand use, checked intrinsic extraction and trap branches. Its derived fixed-width formulas are compared with an independent mathematical reference. Two UNSAT obligations establish the success predicate and the returned value when successful; two SAT witnesses establish successful and trapping inputs. The validator trusts the stated interpretation of LLVM intrinsics and branch semantics. It does not parse arbitrary LLVM, certify the entry wrapper, prove optimizer correctness, or qualify production compiler implementations. Evidence class: fixture-level translation model.
+
+Two test-only in-memory IR variants change the returned value or the second arithmetic operator. The solver must detect disagreement for each; the normal path retains its original two UNSAT obligations. This checks nonvacuity of the translation validator, without changing the frontend or its emitted production fixture.

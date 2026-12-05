@@ -1,0 +1,37 @@
+name: Checked i64 constant multiplication model
+on:
+  pull_request:
+    paths: ['formal/checked-i64-constant-multiply.smt2', 'docs/CHECKED_I64_MULTIPLY.md', '.github/workflows/checked-multiply-proof.yml']
+  push:
+    branches: [main]
+    paths: ['formal/checked-i64-constant-multiply.smt2', 'docs/CHECKED_I64_MULTIPLY.md', '.github/workflows/checked-multiply-proof.yml']
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify exact source
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git rev-parse HEAD HEAD^{tree}
+      - name: Install solver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Check five constant multiplication laws and two witnesses
+        run: |
+          set -eu
+          z3 -smt2 formal/checked-i64-constant-multiply.smt2 > "$RUNNER_TEMP/actual.txt"
+          printf '%s\n' unsat unsat unsat unsat unsat sat sat > "$RUNNER_TEMP/expected.txt"
+          diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/actual.txt"
+          cat "$RUNNER_TEMP/actual.txt"
