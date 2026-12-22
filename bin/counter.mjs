@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Executable host CLI for the AttoXP counter protocol.
  * It is NOT an AttoLang compiler, UI renderer or native ABI client. */
-import {pathToFileURL} from 'node:url';
+import {realpathSync} from 'node:fs';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 const LIM=1000000;
 function reject(msg){throw new Error(msg);}
 export function runCounter(tokens){
@@ -33,7 +34,14 @@ export function runCounter(tokens){
   }
   return state;
 }
-if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+function isEntrypoint(){
+  if(!process.argv[1]) return false;
+  try {
+    return pathToFileURL(realpathSync(process.argv[1])).href ===
+      pathToFileURL(realpathSync(fileURLToPath(import.meta.url))).href;
+  } catch { return false; }
+}
+if(isEntrypoint()){
   try {
     const args=process.argv.slice(2);
     const asJson=args[0]==='--json';
