@@ -34,7 +34,6 @@ test('int x and x: int declaration forms agree on positive scalar return',()=>{
 });
 test('unknown names, arity, recursion, unsupported operators and duplicates reject',()=>{
   for(const source of [
-    'pub fnc main(): int { return 42 % 3; }',
     'pub fnc main(): int { return unknown(42); }',
     'pub fnc inc(int x): int { return x + 1; } pub fnc main(): int { return inc(); }',
     'pub fnc main(): int { return main(); }',
@@ -44,6 +43,40 @@ test('unknown names, arity, recursion, unsupported operators and duplicates reje
     'pub fnc main(): int { return 42; } pub fnc main(): int { return 41; }',
     'pub fnc main(): int { return 42; } arbitrary',
     'pub fnc main(): int { return 42; } pub fnc f(bool x): int { return 0; }'
+  ])assert.throws(()=>compileAttoScalar(source),/atto-llvm-scalar:/);
+});
+function nativeExit(source,opt='-O2'){
+  const ir=compileAttoScalar(source);
+  const dir=mkdtempSync(join(tmpdir(),'attoxp-scalar-ext-'));
+  try{
+    const ll=join(dir,'t.ll'),exe=join(dir,'t');
+    writeFileSync(ll,ir);
+    const cc=spawnSync('clang',['-Wno-override-module',opt,'-x','ir',ll,'-o',exe],
+      {encoding:'utf8',timeout:30000});
+    assert.equal(cc.status,0,cc.stderr);
+    return spawnSync(exe,[],{encoding:'utf8',timeout:10000}).status;
+  } finally {rmSync(dir,{recursive:true,force:true});}
+}
+test('modulo, comparisons, if/else, while and mut/set compile to native guests',()=>{
+  assert.equal(nativeExit('pub fnc main(): int { return 42 % 3; }'),0);
+  assert.equal(nativeExit('pub fnc main(): int { return (3 > 2) && (2 > 1); }'),1);
+  assert.equal(nativeExit('pub fnc main(): int { return (3 > 2) || (2 > 3); }'),1);
+  assert.equal(nativeExit('pub fnc main(): int { return 2 <= 1; }'),0);
+  assert.equal(nativeExit('pub fnc main(): int { mut int x = 1; if x == 1 { set x = 42; } else { set x = 0; } return x; }'),42);
+  assert.equal(nativeExit('pub fnc main(): int { mut int x = 1; if x == 2 { set x = 42; } return x; }'),1);
+  assert.equal(nativeExit('pub fnc main(): int { mut int i = 0; mut int s = 0; while i < 5 { set s = s + i; set i = i + 1; } return s; }'),10);
+  assert.equal(nativeExit('pub fnc main(): int { mut int x = 1; set x = 2; return x; }'),2);
+  assert.equal(nativeExit('pub fnc main(): int { mut int i = 0; while i < 3 { set i = i + 1; } return i; }','-O0'),3);
+});
+test('modulo by zero traps; set of const/param and return inside if fail closed',()=>{
+  assert.notEqual(nativeExit('pub fnc main(): int { return 10 % 0; }'),0);
+  for(const source of [
+    'pub fnc main(): int { const int x = 1; set x = 2; return x; }',
+    'pub fnc f(int x): int { set x = 2; return x; } pub fnc main(): int { return f(1); }',
+    'pub fnc main(): int { if 1 < 2 { return 42; } return 0; }',
+    'pub fnc main(): int { while 1 { return 42; } return 0; }',
+    'pub fnc main(): int { mut int x = 1; set y = 2; return x; }',
+    'pub fnc main(): int { return 1 ! 2; }'
   ])assert.throws(()=>compileAttoScalar(source),/atto-llvm-scalar:/);
 });
 test('compiled checked signed-i64 overflow traps rather than wrapping',()=>{

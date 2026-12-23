@@ -4,10 +4,13 @@ import {pathToFileURL} from 'node:url';
 
 /* Independent, intentionally restricted AttoLang scalar LLVM frontend.
  * This is NOT oreslang-llvmc. Fails closed for every unsupported construct.
- * Grammar: pub fnc f(int a, ...) : int { return EXPR; }
- * Expressions: checked i64 literals, params, calls, (), +, -, *, / (checked signed quotient).
- * Each function may have up to 16 immutable `const` or type-first `int` locals before return.
- * Max 16 functions, 8 params each, 8192 source bytes, depth <= 32.
+ * Grammar: pub fnc f(int a, ...) : int { STATEMENTS return EXPR; }
+ * Statements: const/int/mut bindings, set, if/else, while.
+ * Expressions: checked i64 literals, params, calls, (), checked + - * / %,
+ * comparisons (yield i64 0/1), && and || (eager, both sides evaluated).
+ * Each function may have up to 16 bindings (params + locals), 8 params each,
+ * 8192 source bytes, expression depth <= 32, statement nesting <= 8.
+ * Max 16 functions. return is the single final statement of each function.
  */
 const MAX=(1n<<63n)-1n;
 const MIN=-(1n<<63n);
@@ -15,7 +18,7 @@ function fail(message){throw new SyntaxError('atto-llvm-scalar: '+message);}
 function lex(source){
   if(typeof source!=='string' || Buffer.byteLength(source,'utf8')>8192 ||
      !source.trim())fail('source quota or empty source');
-  const out=[],rx=/\s+|\/\/[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,={}+\-*/]/gy;
+  const out=[],rx=/\s+|\/\/[^\n]*|==|!=|<=|>=|&&|\|\||[A-Za-z_][A-Za-z_0-9]*|[0-9]+|[():;,={}+\-*/%<>!&|]/gy;
   let offset=0;
   while(offset<source.length) {
     rx.lastIndex=offset;
@@ -29,14 +32,14 @@ function lex(source){
   out.push('<EOF>');
   return out;
 }
+const KEYWORDS=['pub','fnc','int','return','define','module','end','val','let','mut','const','set','if','else','while'];
 class Parser {
   constructor(tokens){this.tokens=tokens;this.index=0;}
   peek(){return this.tokens[this.index];}
   take(){return this.tokens[this.index++];}
   expect(x){if(this.take()!==x)fail('expected '+x+' at token '+(this.index-1));}
   name(n=this.take()){
-    if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(n) ||
-       ['pub','fnc','int','return','define','module','end','val','let','mut','const','set'].includes(n))
+    if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(n) || KEYWORDS.includes(n))
       fail('invalid identifier');
     return n;
   }
@@ -78,14 +81,52 @@ class Parser {
   }
   expr(min,depth){
     if(depth>32)fail('expression nesting quota');
+    const prec={'||':1,'&&':2,'==':3,'!=':3,'<':3,'<=':3,'>':3,'>=':3,'+':4,'-':4,'*':5,'/':5,'%':5};
     let lhs=this.atom(depth);
-    while(['+','-','*','/'].includes(this.peek())){
-      const op=this.peek(),prec=(op==='*'||op==='/')?2:1;
-      if(prec<min)break;
+    while(this.peek() in prec){
+      const op=this.peek(),p=prec[op];
+      if(p<min)break;
       this.take();
-      lhs={kind:'bin',op,left:lhs,right:this.expr(prec+1,depth+1)};
+      lhs={kind:'bin',op,left:lhs,right:this.expr(p+1,depth+1)};
     }
     return lhs;
+  }
+  statement(depth){
+    if(depth>8)fail('statement nesting quota');
+    const t=this.peek();
+    if(t==='const'||t==='int'||t==='mut'){
+      const binding=this.take();
+      if(this.peek()==='int')this.take();
+      const name=this.name();
+      this.expect('=');const value=this.expr(0,0);this.expect(';');
+      return {kind:binding==='mut'?'mut':'const',name,value};
+    }
+    if(t==='set'){
+      this.take();const name=this.name();
+      this.expect('=');const value=this.expr(0,0);this.expect(';');
+      return {kind:'set',name,value};
+    }
+    if(t==='if'){
+      this.take();const cond=this.expr(0,0);this.expect('{');
+      const then=this.block(depth+1);
+      let els=null;
+      if(this.peek()==='else'){this.take();this.expect('{');els=this.block(depth+1);}
+      return {kind:'if',cond,then,els};
+    }
+    if(t==='while'){
+      this.take();const cond=this.expr(0,0);this.expect('{');
+      return {kind:'while',cond,body:this.block(depth+1)};
+    }
+    fail('unsupported statement: '+t);
+  }
+  block(depth){
+    const stmts=[];
+    while(this.peek()!=='}'){
+      if(this.peek()==='return')fail('return must be the final statement of a function');
+      stmts.push(this.statement(depth));
+    }
+    this.expect('}');
+    return stmts;
   }
   file(){
     const defs=new Map();
@@ -100,9 +141,7 @@ class Parser {
           const first=this.take();
           let param;
           if(first==='int')param=this.name();
-          else {
-            param=this.name(first);this.expect(':');this.expect('int');
-          }
+          else {param=this.name(first);this.expect(':');this.expect('int');}
           if(params.includes(param))fail('duplicate parameter');
           params.push(param);
           if(this.peek()!==',')break;
@@ -111,55 +150,82 @@ class Parser {
       }
       this.expect(')');this.expect(':');this.expect('int');
       this.expect('{');
-      const locals=[];
-      while(['const','int'].includes(this.peek())){
-        const binding=this.take();
-        if(binding==='const' && this.peek()==='int')this.take();
-        if(locals.length===16)fail('local binding quota');
-        const local=this.name();
-        if(params.includes(local)||locals.some(l=>l.name===local))
-          fail('duplicate or shadowed local binding');
-        this.expect('=');
-        const value=this.expr(0,0);
-        this.expect(';');
-        locals.push({name:local,value});
-      }
+      const stmts=[];
+      while(this.peek()!=='return')stmts.push(this.statement(0));
       this.expect('return');
       const expression=this.expr(0,0);
       this.expect(';');this.expect('}');
       if(defs.has(name))fail('duplicate function');
-      defs.set(name,{params,locals,expression});
+      defs.set(name,{params,stmts,expression});
     }
     if(!defs.has('main') || defs.get('main').params.length!==0)
       fail('main() required');
     return defs;
   }
 }
-function calls(ast,defs,params,edges){
+function calls(ast,defs,visible,edges){
   if(ast.kind==='const')return;
   if(ast.kind==='param'){
-    if(!params.includes(ast.name))fail('unknown parameter '+ast.name);
+    if(!visible.has(ast.name))fail('unknown parameter '+ast.name);
     return;
   }
   if(ast.kind==='bin'){
-    calls(ast.left,defs,params,edges);calls(ast.right,defs,params,edges);return;
+    calls(ast.left,defs,visible,edges);calls(ast.right,defs,visible,edges);return;
   }
   if(!defs.has(ast.name))fail('unknown function '+ast.name);
   if(ast.name==='main')fail('main() cannot be a subcall');
   if(defs.get(ast.name).params.length!==ast.args.length)fail('call arity mismatch');
   edges.add(ast.name);
-  for(const a of ast.args)calls(a,defs,params,edges);
+  for(const a of ast.args)calls(a,defs,visible,edges);
+}
+function validateBlock(stmts,defs,visible,edges,topLevel){
+  const scope=topLevel?visible:new Set(visible);
+  for(const s of stmts){
+    if(s.kind==='const'||s.kind==='mut'){
+      if(scope.has(s.name))fail('duplicate or shadowed local binding');
+      if(scope.size>=16)fail('local binding quota');
+      calls(s.value,defs,scope,edges);
+      scope.add(s.name);
+    } else if(s.kind==='set'){
+      if(!scope.has(s.name))fail('set of unknown binding '+s.name);
+      // set targets are checked against mutability in a second pass below
+      calls(s.value,defs,scope,edges);
+    } else if(s.kind==='if'){
+      calls(s.cond,defs,scope,edges);
+      validateBlock(s.then,defs,scope,edges,false);
+      if(s.els)validateBlock(s.els,defs,scope,edges,false);
+    } else if(s.kind==='while'){
+      calls(s.cond,defs,scope,edges);
+      validateBlock(s.body,defs,scope,edges,false);
+    }
+  }
+  return scope;
+}
+function mutNames(stmts,into=new Set()){
+  for(const s of stmts){
+    if(s.kind==='mut')into.add(s.name);
+    if(s.kind==='if'){mutNames(s.then,into);if(s.els)mutNames(s.els,into);}
+    if(s.kind==='while')mutNames(s.body,into);
+  }
+  return into;
 }
 function validate(defs){
   const graph=new Map();
   for(const [name,def] of defs){
     const edge=new Set();
-    const visible=[...def.params];
-    for(const local of def.locals){
-      calls(local.value,defs,visible,edge);
-      visible.push(local.name);
-    }
-    calls(def.expression,defs,visible,edge);
+    const visible=new Map(def.params.map(p=>[p,'param']));
+    const muts=mutNames(def.stmts);
+    // set targets must be mut locals declared somewhere in this function
+    const checkSets=(stmts)=>{
+      for(const s of stmts){
+        if(s.kind==='set' && !muts.has(s.name))fail('set of non-mutable binding '+s.name);
+        if(s.kind==='if'){checkSets(s.then);if(s.els)checkSets(s.els);}
+        if(s.kind==='while')checkSets(s.body);
+      }
+    };
+    checkSets(def.stmts);
+    const scope=validateBlock(def.stmts,defs,new Set(def.params),edge,true);
+    calls(def.expression,defs,scope,edge);
     graph.set(name,edge);
   }
   const done=new Set(),visiting=new Set();
@@ -174,12 +240,21 @@ function validate(defs){
 }
 function emitFn(name,def){
   const lines=[],params=def.params;
-  const bindings=new Map(params.map((p,i)=>[p,'%arg'+i]));
+  const muts=mutNames(def.stmts);
+  const bindings=new Map(params.map((p,i)=>[p,{kind:'ssa',value:'%arg'+i}]));
+  for(const m of muts)bindings.set(m,{kind:'alloca',slot:'%mut_'+m});
   let counter=0;
   function unique(prefix){return prefix+(++counter);}
+  function block(label){lines.push(label+':');}
   function expression(ast){
     if(ast.kind==='const')return ast.n.toString();
-    if(ast.kind==='param')return bindings.get(ast.name);
+    if(ast.kind==='param'){
+      const b=bindings.get(ast.name);
+      if(b.kind==='ssa')return b.value;
+      const v='%'+unique('load');
+      lines.push('  '+v+' = load i64, ptr '+b.slot);
+      return v;
+    }
     if(ast.kind==='call'){
       const args=ast.args.map(a=>'i64 '+expression(a));
       const v='%'+unique('call');
@@ -199,6 +274,29 @@ function emitFn(name,def){
       lines.push('  '+p+'_v = sdiv i64 '+left+', '+right);
       return p+'_v';
     }
+    if(ast.op==='%'){
+      const tag=unique('rem'),p='%'+tag;
+      lines.push('  '+p+'_zero = icmp eq i64 '+right+', 0');
+      lines.push('  br i1 '+p+'_zero, label %'+tag+'_trap, label %'+tag+'_ok');
+      lines.push(tag+'_trap:','  call void @llvm.trap()','  unreachable',tag+'_ok:');
+      lines.push('  '+p+'_v = srem i64 '+left+', '+right);
+      return p+'_v';
+    }
+    if(['==','!=','<','<=','>','>='].includes(ast.op)){
+      const pred={'==':'eq','!=':'ne','<':'slt','<=':'sle','>':'sgt','>=':'sge'}[ast.op];
+      const c='%'+unique('cmp'),v='%'+unique('cmpv');
+      lines.push('  '+c+' = icmp '+pred+' i64 '+left+', '+right);
+      lines.push('  '+v+' = zext i1 '+c+' to i64');
+      return v;
+    }
+    if(ast.op==='&&'||ast.op==='||'){
+      const l='%'+unique('bool'),r='%'+unique('bool'),c='%'+unique('bool'),v='%'+unique('boolv');
+      lines.push('  '+l+' = icmp ne i64 '+left+', 0');
+      lines.push('  '+r+' = icmp ne i64 '+right+', 0');
+      lines.push('  '+c+' = '+(ast.op==='&&'?'and':'or')+' i1 '+l+', '+r);
+      lines.push('  '+v+' = zext i1 '+c+' to i64');
+      return v;
+    }
     const op={'+':'sadd','-':'ssub','*':'smul'}[ast.op];
     const tag=unique('checked'),pair='%'+tag;
     const value='%'+tag+'_v',overflow='%'+tag+'_o';
@@ -211,11 +309,44 @@ function emitFn(name,def){
     lines.push(failLabel+':','  call void @llvm.trap()','  unreachable',okLabel+':');
     return value;
   }
-  for(const local of def.locals)bindings.set(local.name,expression(local.value));
-  const result=expression(def.expression);
-  lines.push('  ret i64 '+result);
+  function statements(stmts){
+    for(const s of stmts){
+      if(s.kind==='const'){
+        bindings.set(s.name,{kind:'ssa',value:expression(s.value)});
+      } else if(s.kind==='mut'){
+        lines.push('  store i64 '+expression(s.value)+', ptr '+bindings.get(s.name).slot);
+      } else if(s.kind==='set'){
+        lines.push('  store i64 '+expression(s.value)+', ptr '+bindings.get(s.name).slot);
+      } else if(s.kind==='if'){
+        const cond=expression(s.cond);
+        const thenL=unique('if_then'),elseL=unique('if_else'),mergeL=unique('if_merge');
+        const c='%'+unique('cond');
+        lines.push('  '+c+' = icmp ne i64 '+cond+', 0');
+        lines.push('  br i1 '+c+', label %'+thenL+', label %'+(s.els?elseL:mergeL));
+        block(thenL);statements(s.then);
+        lines.push('  br label %'+mergeL);
+        if(s.els){block(elseL);statements(s.els);lines.push('  br label %'+mergeL);}
+        block(mergeL);
+      } else if(s.kind==='while'){
+        const condL=unique('while_cond'),bodyL=unique('while_body'),exitL=unique('while_exit');
+        lines.push('  br label %'+condL);
+        block(condL);
+        const cond=expression(s.cond);
+        const c='%'+unique('cond');
+        lines.push('  '+c+' = icmp ne i64 '+cond+', 0');
+        lines.push('  br i1 '+c+', label %'+bodyL+', label %'+exitL);
+        block(bodyL);statements(s.body);
+        lines.push('  br label %'+condL);
+        block(exitL);
+      }
+    }
+  }
+  block('entry');
+  for(const m of muts)lines.push('  '+bindings.get(m).slot+' = alloca i64');
+  statements(def.stmts);
+  lines.push('  ret i64 '+expression(def.expression));
   return 'define i64 @atto_fn_'+name+'('+
-    params.map((_,i)=>'i64 %arg'+i).join(', ')+') {\nentry:\n'+
+    params.map((_,i)=>'i64 %arg'+i).join(', ')+') {\n'+
     lines.join('\n')+'\n}';
 }
 export function compileAttoScalar(source){
