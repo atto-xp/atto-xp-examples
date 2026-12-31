@@ -1,6 +1,7 @@
 /* Compiler-produced .atto -> linked v1 guest ABI -> real native app runtime
  * -> recording host adapter. Host ABI evidence, NOT OS widgets or device.
- * Build separately with -DAPP_COUNTER or -DAPP_NAVIGATION and an LLVM guest.o.
+ * Build separately with -DAPP_COUNTER, -DAPP_NAVIGATION or -DAPP_VOLUME and an
+ * LLVM guest.o.
  */
 #include "attoxp_app.h"
 #include "attoxp_guest_abi_v1.h"
@@ -13,7 +14,7 @@
 #if defined(NDEBUG)
 #error "Compiler guest runtime tests require active assertions"
 #endif
-#if (defined(APP_COUNTER) + defined(APP_NAVIGATION)) != 1
+#if (defined(APP_COUNTER) + defined(APP_NAVIGATION) + defined(APP_VOLUME)) != 1
 #error "Choose exactly one real guest fixture"
 #endif
 
@@ -43,7 +44,7 @@ static axp_ui_result create_node(void *ctx, uint32_t id, uint32_t kind,
   assert(strlen(text) <= AXP_UI_MAX_TEXT_BYTES);
   n->live=1; n->kind=kind; n->parent=parent;
   strcpy(n->text,text);
-  if (kind==AXP_NODE_BUTTON) {
+  if (kind==AXP_NODE_BUTTON || kind==AXP_NODE_SLIDER) {
     assert(token && token->generation);
     n->token=*token;
   } else assert(!token);
@@ -97,7 +98,11 @@ int main(void) {
   assert(axp_app_create(axp_guest_linked(),&adapter,&app)==AXP_UI_OK);
   assert(app);
   assert(axp_app_start(app)==AXP_UI_OK);
+#ifdef APP_VOLUME
+  assert(axp_app_state(app)==30);
+#else
   assert(axp_app_state(app)==0);
+#endif
   assert(axp_app_revision(app)==1 && r.commits==1);
   assert(!r.quarantined);
 
@@ -113,6 +118,22 @@ int main(void) {
   press_and_drain(app,&r,7); /* reset */
   assert(axp_app_state(app)==0 && !strcmp(r.nodes[3].text,"Count: 0"));
   const axp_ui_handle_v1 stale=r.nodes[6].token;
+#elif defined(APP_VOLUME)
+  const axp_ui_handle_v1 stale=r.nodes[3].token;
+  assert(r.nodes[3].kind==AXP_NODE_SLIDER && !strcmp(r.nodes[3].text,"30 0 100"));
+  static const int64_t picks[]={75,100,0,1};
+  for (size_t i=0;i<sizeof picks/sizeof picks[0];++i) {
+    char want[32];
+    assert(axp_app_press_slider(app,stale,picks[i])==AXP_UI_QUEUED);
+    assert(axp_app_drain(app)==AXP_UI_OK && axp_app_state(app)==picks[i]);
+    snprintf(want,sizeof want,"Volume: %lld",(long long)picks[i]);
+    assert(!strcmp(r.nodes[2].text,want));
+  }
+  assert(axp_app_press_slider(app,stale,101)==AXP_UI_STALE);
+  assert(axp_app_press_slider(app,stale,-1)==AXP_UI_STALE);
+  assert(axp_app_press(app,stale)==AXP_UI_BAD_ARGUMENT);
+  press_and_drain(app,&r,4); /* Mute */
+  assert(axp_app_state(app)==0 && !strcmp(r.nodes[3].text,"0 0 100"));
 #else
   assert(!strcmp(r.nodes[2].text,"Home"));
   assert(!strcmp(r.nodes[3].text,"Visits: 0"));

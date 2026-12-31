@@ -1,0 +1,3 @@
+volume_prefix = "Volume: "
+slider_range = " 0 100"
+mute = "Mute"

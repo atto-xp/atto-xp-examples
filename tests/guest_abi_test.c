@@ -1,5 +1,5 @@
 /* Drives one compiled guest's exports directly. Built once per guest, with
- * APP_COUNTER or APP_NAVIGATION, from the committed IR in guest/. */
+ * APP_COUNTER, APP_NAVIGATION or APP_VOLUME, from the committed IR in guest/. */
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -32,14 +32,14 @@ static void check_shape(int64_t state) {
   assert(axp_guest_node_parent(state, 0) == -1);
   for (int64_t n = 0; n < count; ++n) {
     const int64_t kind = axp_guest_node_kind(state, n);
-    assert(kind >= 1 && kind <= 4);
+    assert((kind >= 1 && kind <= 4) || kind == 6);
     if (n) {
       const int64_t p = axp_guest_node_parent(state, n);
       assert(p >= 0 && p < n);
       const int64_t parent_kind = axp_guest_node_kind(state, p);
       assert(parent_kind == 1 || parent_kind == 2);
     }
-    if (kind != 4) assert(axp_guest_node_action(state, n) == 0);
+    if (kind < 4) assert(axp_guest_node_action(state, n) == 0);
     if (kind <= 2) assert(axp_guest_node_text_len(state, n) == 0);
   }
 }
@@ -107,6 +107,27 @@ static void app(void) {
   assert(axp_guest_update(1999, 1) == 1999);
   assert(axp_guest_update(1999, 3) == 1000);
   assert(axp_guest_update(1000, 2) == 0);
+}
+#endif
+
+#ifdef APP_VOLUME
+static void app(void) {
+  assert(axp_guest_init() == 30 && axp_guest_node_count(30) == 4);
+  assert(axp_guest_node_kind(30, 2) == 6 && !strcmp(text(30, 3), "Mute"));
+  const int64_t first = axp_guest_node_action(30, 2);
+  for (int64_t v = 0; v <= 100; ++v) {
+    char want[32];
+    /* The host sends action + (value - min), and min is 0. */
+    assert(axp_guest_update(30, first + v) == v);
+    snprintf(want, sizeof want, "Volume: %lld", (long long)v);
+    assert(!strcmp(text(v, 1), want));
+    snprintf(want, sizeof want, "%lld 0 100", (long long)v);
+    assert(!strcmp(text(v, 2), want));
+    assert(axp_guest_update(v, axp_guest_node_action(v, 3)) == 0);
+    /* Actions just outside the slider's block change nothing. */
+    assert(axp_guest_update(v, first - 1) == v && axp_guest_update(v, first + 101) == v);
+    check_shape(v);
+  }
 }
 #endif
 

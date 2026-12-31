@@ -1,0 +1,73 @@
+// Volume: a slider written in Atto. State is the volume, 0 to 100.
+//
+//   column
+//     text    "Volume: <n>"
+//     slider  "<n> 0 100"     actions 100 to 200, one per value
+//     button  "Mute"          action 1
+//
+// How a slider reports its value: docs/SLIDER.md in atto-xp-abi.
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+// AXP_NODE_SLIDER. atto-xp-ui has no name for it yet.
+fnc slider(): int { return 6; }
+
+fnc max_volume(): int { return 100; }
+fnc mute_action(): int { return 1; }
+fnc slider_action(): int { return 100; }
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return 30; }
+
+pub fnc axp_guest_update(int volume, int action): int {
+  if (action == mute_action()) { return 0; } fi
+  if (action < slider_action()) { return volume; } fi
+  if (action > slider_action() + max_volume()) { return volume; } fi
+  return action - slider_action();
+}
+
+pub fnc axp_guest_node_count(int volume): int { return 4; }
+
+pub fnc axp_guest_node_kind(int volume, int node): int {
+  if (node == 0) { return ui.column(); } fi
+  if (node == 1) { return ui.text(); } fi
+  if (node == 2) { return slider(); } fi
+  return ui.button();
+}
+
+pub fnc axp_guest_node_parent(int volume, int node): int {
+  if (node == 0) { return ui.root_parent(); } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_action(int volume, int node): int {
+  if (node == 2) { return slider_action(); } fi
+  if (node == 3) { return mute_action(); } fi
+  return 0;
+}
+
+fnc prefix_len(): int { return strings.len(strings.volume_prefix()); }
+
+pub fnc axp_guest_node_text_len(int volume, int node): int {
+  if (node == 1) { return prefix_len() + ui.dec_len(volume); } fi
+  if (node == 2) { return ui.dec_len(volume) + strings.len(strings.slider_range()); } fi
+  if (node == 3) { return strings.len(strings.mute()); } fi
+  return 0;
+}
+
+fnc label_byte(int volume, int pos): int {
+  if (pos < prefix_len()) { return strings.byte(strings.volume_prefix(), pos); } fi
+  return ui.dec_byte(volume, pos - prefix_len());
+}
+
+fnc slider_byte(int volume, int pos): int {
+  if (pos < ui.dec_len(volume)) { return ui.dec_byte(volume, pos); } fi
+  return strings.byte(strings.slider_range(), pos - ui.dec_len(volume));
+}
+
+pub fnc axp_guest_node_text_byte(int volume, int node, int pos): int {
+  if (node == 1) { return label_byte(volume, pos); } fi
+  if (node == 2) { return slider_byte(volume, pos); } fi
+  return strings.byte(strings.mute(), pos);
+}
