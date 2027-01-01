@@ -2,7 +2,7 @@
 
 Small cross-target AttoLang guest programs for ABI and UI acceptance.
 
-**Status:** `apps/counter`, `apps/navigation`, `apps/volume` (a slider), `apps/theme` (a switch) and `apps/greeting` (a text field) are `.atto` UI-state examples. `apps/slider` is a test app the platform repositories run on their native sliders; `guest/` holds committed LLVM IR for the C ABI harness. `make test` links and executes that IR at `-O0` and `-O2` with Clang, and runs Node host tests. This is **not** evidence of compiler reproducibility from the current AttoLang toolchain, a running platform widget, or iOS/Android simulator/device execution. See the separate platform repositories for their reported widget smoke evidence. The IR integrity tests check legacy recorded hashes only, not authenticated source provenance; migration to provenance /2 remains tracked in issue #7.
+**Status:** `apps/counter`, `apps/navigation`, `apps/volume` (a slider), `apps/theme` (a switch) and `apps/greeting` (a text field) are `.atto` UI-state examples. `apps/slider`, `apps/field` and `apps/press` are test apps the platform repositories run on their native sliders and text fields; `guest/` holds committed LLVM IR for the C ABI harness. `make test` links and executes that IR at `-O0` and `-O2` with Clang, and runs Node host tests. This is **not** evidence of compiler reproducibility from the current AttoLang toolchain, a running platform widget, or iOS/Android simulator/device execution. See the separate platform repositories for their reported widget smoke evidence. The IR integrity tests check legacy recorded hashes only, not authenticated source provenance; migration to provenance /2 remains tracked in issue #7.
 
 
 ## Scope
@@ -10,12 +10,12 @@ Small cross-target AttoLang guest programs for ABI and UI acceptance.
 ## Production compiler + native runtime verification
 
 `make test` continues to test committed LLVM IR as a reference fixture.
-`make regen` recompiles `apps/volume`, `apps/theme`, `apps/slider` and `apps/greeting` into `guest/`
-and needs `axp` and `ATTOXP_COMPILER`. `counter` and `navigation` stay on their old build until
-issue #7 is settled, and the provenance test fails if they are rebuilt.
+`make regen` recompiles `apps/volume`, `apps/theme`, `apps/slider`, `apps/greeting`, `apps/field`
+and `apps/press` into `guest/` and needs `axp` and `ATTOXP_COMPILER`. `counter` and `navigation`
+stay on their old build until issue #7 is settled, and the provenance test fails if they are rebuilt.
 `make test-compiled-guest` is a **distinct, fail-closed gate**: it compiles
 `main.atto` in `apps/counter`, `apps/navigation`, `apps/volume`, `apps/theme`,
-`apps/slider` and `apps/greeting` with an
+`apps/slider`, `apps/greeting`, `apps/field` and `apps/press` with an
 operator-supplied official LLVM compiler, links each generated guest to the
 production AttoXP ABI and native runtime, and executes the recording-adapter
 host tests under Clang `-O0` and `-O2`.

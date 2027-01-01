@@ -1,7 +1,8 @@
 /* Compiler-produced .atto -> linked v1 guest ABI -> real native app runtime
  * -> recording host adapter. Host ABI evidence, NOT OS widgets or device.
  * Build separately with -DAPP_COUNTER, -DAPP_NAVIGATION, -DAPP_VOLUME,
- * -DAPP_THEME, -DAPP_SLIDER or -DAPP_GREETING and an LLVM guest.o.
+ * -DAPP_THEME, -DAPP_SLIDER, -DAPP_GREETING, -DAPP_FIELD or -DAPP_PRESS and an
+ * LLVM guest.o.
  */
 #include "attoxp_app.h"
 #include "attoxp_guest_abi_v1.h"
@@ -15,7 +16,8 @@
 #error "Compiler guest runtime tests require active assertions"
 #endif
 #if (defined(APP_COUNTER) + defined(APP_NAVIGATION) + defined(APP_VOLUME) + \
-     defined(APP_THEME) + defined(APP_SLIDER) + defined(APP_GREETING)) != 1
+     defined(APP_THEME) + defined(APP_SLIDER) + defined(APP_GREETING) + \
+     defined(APP_FIELD) + defined(APP_PRESS)) != 1
 #error "Choose exactly one real guest fixture"
 #endif
 
@@ -187,6 +189,27 @@ int main(void) {
   assert(axp_app_edit(app,stale,2,"Ada",3)==AXP_UI_QUEUED);
   assert(axp_app_press(app,stale)==AXP_UI_QUEUED); /* Enter */
   assert(axp_app_drain(app)==AXP_UI_OK && axp_app_state(app)==-3);
+#elif defined(APP_FIELD)
+  const axp_ui_handle_v1 stale=r.nodes[3].token;
+  assert(axp_app_edit(app,stale,0,"Al",2)==AXP_UI_QUEUED);
+  assert(axp_app_drain(app)==AXP_UI_OK);
+  assert(!strcmp(r.nodes[5].text,"Hi Al!") && !strcmp(r.nodes[6].text,"len=2 sent=0"));
+  /* The third byte adds a text before the row, so the field is rebuilt as node 4. */
+  assert(axp_app_edit(app,stale,0,"Ada",3)==AXP_UI_QUEUED);
+  assert(axp_app_drain(app)==AXP_UI_OK && r.nodes[4].kind==AXP_NODE_FIELD);
+  assert(!strcmp(r.nodes[4].text,"Your name\n0\nAda"));
+  assert(!strcmp(r.nodes[6].text,"Hi Ada!") && !strcmp(r.nodes[7].text,"len=3 sent=0"));
+  press_and_drain(app,&r,5); /* Send */
+  assert(!strcmp(r.nodes[3].text,"Your name\n1\n") && !strcmp(r.nodes[6].text,"len=0 sent=1"));
+#elif defined(APP_PRESS)
+  const axp_ui_handle_v1 stale=r.nodes[2].token;
+  assert(axp_app_edit(app,stale,0,"hel",3)==AXP_UI_QUEUED);
+  assert(axp_app_drain(app)==AXP_UI_OK);
+  press_and_drain(app,&r,3); /* Count leaves the field alone */
+  assert(!strcmp(r.nodes[4].text,"Hi hel!") && !strcmp(r.nodes[5].text,"pressed=1"));
+  assert(axp_app_edit(app,stale,0,"hell",4)==AXP_UI_QUEUED);
+  assert(axp_app_drain(app)==AXP_UI_OK && !strcmp(r.nodes[4].text,"Hi hell!"));
+  assert(!strcmp(r.nodes[2].text,"Your name\n0\n") && axp_app_state(app)==1);
 #else
   assert(!strcmp(r.nodes[2].text,"Home"));
   assert(!strcmp(r.nodes[3].text,"Visits: 0"));

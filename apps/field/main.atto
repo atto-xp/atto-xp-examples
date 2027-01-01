@@ -1,0 +1,107 @@
+// Field: a test app the platform repositories run on their native text fields.
+//
+//   column
+//     text    ""                       only from three bytes of text on
+//     row
+//       field   "Your name"            actions 1000 to 1258
+//       button  "Send"                 action 1258, the same as Enter
+//     text    "Hi <field>!"
+//     text    "len=<bytes> sent=<n>"
+//
+// The extra text comes before the row, so the row, the field and everything after them
+// are rebuilt while the user types. Enter and Send count, and clear the field by raising
+// its revision. The state is the text's byte count + 1000 * the times it was sent.
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+fnc field_action(): int { return 1000; }
+fnc byte_count(int state): int { return Integer.rem(state, 1000); }
+fnc sent(int state): int { return Integer.div_trunc(state, 1000); }
+
+// Names a node by its place in the longer list: 0 column, 1 extra text, 2 row, 3 field,
+// 4 Send, 5 greeting, 6 status.
+fnc role(int state, int node): int {
+  if (node == 0) { return 0; } fi
+  if (byte_count(state) >= 3) { return node; } fi
+  return node + 1;
+}
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return 0; }
+
+pub fnc axp_guest_update(int state, int action): int {
+  // New text starts. Its bytes follow.
+  if (action == field_action()) { return state - byte_count(state); } fi
+  if (ui.field_byte(field_action(), action) > 0) { return state + 1; } fi
+  if (action == ui.field_enter(field_action())) { return state - byte_count(state) + 1000; } fi
+  return state;
+}
+
+pub fnc axp_guest_node_count(int state): int {
+  if (byte_count(state) >= 3) { return 7; } fi
+  return 6;
+}
+
+pub fnc axp_guest_node_kind(int state, int node): int {
+  if (role(state, node) == 0) { return ui.column(); } fi
+  if (role(state, node) == 2) { return ui.row(); } fi
+  if (role(state, node) == 3) { return ui.field(); } fi
+  if (role(state, node) == 4) { return ui.button(); } fi
+  return ui.text();
+}
+
+pub fnc axp_guest_node_parent(int state, int node): int {
+  if (role(state, node) == 0) { return ui.root_parent(); } fi
+  if (role(state, node) == 3) { return node - 1; } fi
+  if (role(state, node) == 4) { return node - 2; } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_action(int state, int node): int {
+  if (role(state, node) == 3) { return field_action(); } fi
+  if (role(state, node) == 4) { return ui.field_enter(field_action()); } fi
+  return 0;
+}
+
+fnc label_len(): int { return strings.len(strings.field_label()); }
+fnc hi_len(): int { return strings.len(strings.hi()); }
+fnc len_prefix_len(): int { return strings.len(strings.len_prefix()); }
+fnc sent_prefix_len(): int { return strings.len(strings.sent_prefix()); }
+
+// Where " sent=" starts in the status text.
+fnc sent_start(int state): int { return len_prefix_len() + ui.dec_len(byte_count(state)); }
+
+pub fnc axp_guest_node_text_len(int state, int node): int {
+  if (role(state, node) == 3) { return label_len() + ui.dec_len(sent(state)) + strings.len(strings.field_contents()); } fi
+  if (role(state, node) == 4) { return strings.len(strings.send()); } fi
+  if (role(state, node) == 5) { return hi_len() + 1 + strings.len(strings.mark()); } fi
+  if (role(state, node) == 6) { return sent_start(state) + sent_prefix_len() + ui.dec_len(sent(state)); } fi
+  return 0;
+}
+
+fnc field_node_byte(int state, int pos): int {
+  if (pos < label_len()) { return strings.byte(strings.field_label(), pos); } fi
+  if (pos < label_len() + ui.dec_len(sent(state))) { return ui.dec_byte(sent(state), pos - label_len()); } fi
+  return strings.byte(strings.field_contents(), pos - label_len() - ui.dec_len(sent(state)));
+}
+
+fnc greeting_byte(int pos): int {
+  if (pos < hi_len()) { return strings.byte(strings.hi(), pos); } fi
+  if (pos == hi_len()) { return ui.field_text(field_action()); } fi
+  return strings.byte(strings.mark(), pos - hi_len() - 1);
+}
+
+fnc status_byte(int state, int pos): int {
+  if (pos < len_prefix_len()) { return strings.byte(strings.len_prefix(), pos); } fi
+  if (pos < sent_start(state)) { return ui.dec_byte(byte_count(state), pos - len_prefix_len()); } fi
+  if (pos < sent_start(state) + sent_prefix_len()) { return strings.byte(strings.sent_prefix(), pos - sent_start(state)); } fi
+  return ui.dec_byte(sent(state), pos - sent_start(state) - sent_prefix_len());
+}
+
+pub fnc axp_guest_node_text_byte(int state, int node, int pos): int {
+  if (role(state, node) == 3) { return field_node_byte(state, pos); } fi
+  if (role(state, node) == 4) { return strings.byte(strings.send(), pos); } fi
+  if (role(state, node) == 5) { return greeting_byte(pos); } fi
+  return status_byte(state, pos);
+}
