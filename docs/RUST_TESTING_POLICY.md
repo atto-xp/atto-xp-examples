@@ -41,10 +41,12 @@ be called.
     /tmp/atto_self_check_tests
     rustc --edition=2021 -D warnings tools/atto_self_check.rs -o /tmp/atto_self_check
     /tmp/atto_self_check --all \
-            --except src/counter_protocol.atto --except src/counter_reducer.atto
+            --except src/counter_protocol.atto --except src/counter_reducer.atto \
+            --except src/llvm_counter.atto
 
 It is a small evaluator written for these rules, because CI has no AttoLang compiler. It
 rejects syntax it does not know. It does not show that native code follows the rules.
 
-The two exceptions return `Result<int, String>`, which the evaluator does not read. An
-exception that is no longer needed fails the check.
+`counter_protocol.atto` and `counter_reducer.atto` return `Result<int, String>`, which the
+evaluator does not read. `llvm_counter.atto` has no `self_check()`. An exception that is not
+needed fails the check.

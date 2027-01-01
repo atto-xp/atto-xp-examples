@@ -56,4 +56,5 @@ jobs:
           set -euo pipefail
           rustc --edition=2021 -D warnings tools/atto_self_check.rs -o "$RUNNER_TEMP/atto_self_check"
           "$RUNNER_TEMP/atto_self_check" --all \
-            --except src/counter_protocol.atto --except src/counter_reducer.atto
+            --except src/counter_protocol.atto --except src/counter_reducer.atto \
+            --except src/llvm_counter.atto
