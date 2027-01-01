@@ -1,0 +1,93 @@
+// Theme: a switch written in Atto. While locked, the app refuses the switch.
+//
+//   column
+//     row
+//       text    "Dark mode"
+//       switch  "0" or "1"               action 1
+//     text      "Theme: light" or "Theme: dark"
+//     button    "Lock" or "Unlock"       action 2
+//
+// State: 0 light, 1 dark, 2 light and locked, 3 dark and locked.
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+fnc switch_action(): int { return 1; }
+fnc lock_action(): int { return 2; }
+
+fnc is_locked(int state): bool { return state >= 2; }
+fnc is_dark(int state): bool { return state == 1 || state == 3; }
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return 0; }
+
+pub fnc axp_guest_update(int state, int action): int {
+  if (action == switch_action()) { return toggle_dark(state); } fi
+  if (action == lock_action()) { return toggle_lock(state); } fi
+  return state;
+}
+
+fnc toggle_dark(int state): int {
+  if (is_locked(state)) { return state; } fi
+  if (is_dark(state)) { return state - 1; } fi
+  return state + 1;
+}
+
+fnc toggle_lock(int state): int {
+  if (is_locked(state)) { return state - 2; } fi
+  return state + 2;
+}
+
+pub fnc axp_guest_node_count(int state): int { return 6; }
+
+pub fnc axp_guest_node_kind(int state, int node): int {
+  if (node == 0) { return ui.column(); } fi
+  if (node == 1) { return ui.row(); } fi
+  if (node == 3) { return ui.toggle(); } fi
+  if (node == 5) { return ui.button(); } fi
+  return ui.text();
+}
+
+pub fnc axp_guest_node_parent(int state, int node): int {
+  if (node == 0) { return ui.root_parent(); } fi
+  if (node == 2 || node == 3) { return 1; } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_action(int state, int node): int {
+  if (node == 3) { return switch_action(); } fi
+  if (node == 5) { return lock_action(); } fi
+  return 0;
+}
+
+// The string a node shows, or 0 for the column and the row.
+fnc node_string(int state, int node): int {
+  if (node == 2) { return strings.dark_mode(); } fi
+  if (node == 3) { return switch_string(state); } fi
+  if (node == 4) { return theme_string(state); } fi
+  if (node == 5) { return lock_string(state); } fi
+  return 0;
+}
+
+fnc switch_string(int state): int {
+  if (is_dark(state)) { return strings.on(); } fi
+  return strings.off();
+}
+
+fnc theme_string(int state): int {
+  if (is_dark(state)) { return strings.theme_dark(); } fi
+  return strings.theme_light();
+}
+
+fnc lock_string(int state): int {
+  if (is_locked(state)) { return strings.unlock(); } fi
+  return strings.lock();
+}
+
+pub fnc axp_guest_node_text_len(int state, int node): int {
+  return strings.len(node_string(state, node));
+}
+
+pub fnc axp_guest_node_text_byte(int state, int node, int pos): int {
+  return strings.byte(node_string(state, node), pos);
+}

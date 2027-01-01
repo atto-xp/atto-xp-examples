@@ -1,7 +1,7 @@
 /* Compiler-produced .atto -> linked v1 guest ABI -> real native app runtime
  * -> recording host adapter. Host ABI evidence, NOT OS widgets or device.
- * Build separately with -DAPP_COUNTER, -DAPP_NAVIGATION or -DAPP_VOLUME and an
- * LLVM guest.o.
+ * Build separately with -DAPP_COUNTER, -DAPP_NAVIGATION, -DAPP_VOLUME or
+ * -DAPP_THEME and an LLVM guest.o.
  */
 #include "attoxp_app.h"
 #include "attoxp_guest_abi_v1.h"
@@ -14,7 +14,8 @@
 #if defined(NDEBUG)
 #error "Compiler guest runtime tests require active assertions"
 #endif
-#if (defined(APP_COUNTER) + defined(APP_NAVIGATION) + defined(APP_VOLUME)) != 1
+#if (defined(APP_COUNTER) + defined(APP_NAVIGATION) + defined(APP_VOLUME) + \
+     defined(APP_THEME)) != 1
 #error "Choose exactly one real guest fixture"
 #endif
 
@@ -44,7 +45,7 @@ static axp_ui_result create_node(void *ctx, uint32_t id, uint32_t kind,
   assert(strlen(text) <= AXP_UI_MAX_TEXT_BYTES);
   n->live=1; n->kind=kind; n->parent=parent;
   strcpy(n->text,text);
-  if (kind==AXP_NODE_BUTTON || kind==AXP_NODE_SLIDER) {
+  if (kind==AXP_NODE_BUTTON || kind==AXP_NODE_SWITCH || kind==AXP_NODE_SLIDER) {
     assert(token && token->generation);
     n->token=*token;
   } else assert(!token);
@@ -77,7 +78,7 @@ static void quarantined(void *ctx, axp_ui_result why) {
 
 static void press_and_drain(axp_app *app, recorder *r, uint32_t node) {
   assert(r->nodes[node].live);
-  assert(r->nodes[node].kind==AXP_NODE_BUTTON);
+  assert(r->nodes[node].kind==AXP_NODE_BUTTON || r->nodes[node].kind==AXP_NODE_SWITCH);
   const uint64_t before=axp_app_revision(app);
   assert(axp_app_press(app,r->nodes[node].token)==AXP_UI_QUEUED);
   assert(axp_app_pending_events(app)==1);
@@ -134,6 +135,20 @@ int main(void) {
   assert(axp_app_press(app,stale)==AXP_UI_BAD_ARGUMENT);
   press_and_drain(app,&r,4); /* Mute */
   assert(axp_app_state(app)==0 && !strcmp(r.nodes[3].text,"0 0 100"));
+#elif defined(APP_THEME)
+  const axp_ui_handle_v1 stale=r.nodes[4].token;
+  assert(r.nodes[4].kind==AXP_NODE_SWITCH && !strcmp(r.nodes[4].text,"0"));
+  press_and_drain(app,&r,4); /* switch on */
+  assert(!strcmp(r.nodes[4].text,"1") && !strcmp(r.nodes[5].text,"Theme: dark"));
+  press_and_drain(app,&r,6); /* Lock */
+  assert(axp_app_state(app)==3 && !strcmp(r.nodes[6].text,"Unlock"));
+  const uint64_t locked_revision=axp_app_revision(app);
+  assert(axp_app_press(app,stale)==AXP_UI_QUEUED); /* refused while locked */
+  assert(axp_app_drain(app)==AXP_UI_OK && axp_app_state(app)==3);
+  assert(axp_app_revision(app)==locked_revision && !strcmp(r.nodes[4].text,"1"));
+  press_and_drain(app,&r,6); /* Unlock */
+  press_and_drain(app,&r,4); /* switch off */
+  assert(axp_app_state(app)==0 && !strcmp(r.nodes[5].text,"Theme: light"));
 #else
   assert(!strcmp(r.nodes[2].text,"Home"));
   assert(!strcmp(r.nodes[3].text,"Visits: 0"));

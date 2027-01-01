@@ -1,5 +1,6 @@
 /* Drives one compiled guest's exports directly. Built once per guest, with
- * APP_COUNTER, APP_NAVIGATION or APP_VOLUME, from the committed IR in guest/. */
+ * APP_COUNTER, APP_NAVIGATION, APP_VOLUME or APP_THEME, from the committed IR
+ * in guest/. */
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -32,7 +33,7 @@ static void check_shape(int64_t state) {
   assert(axp_guest_node_parent(state, 0) == -1);
   for (int64_t n = 0; n < count; ++n) {
     const int64_t kind = axp_guest_node_kind(state, n);
-    assert((kind >= 1 && kind <= 4) || kind == 6);
+    assert(kind >= 1 && kind <= 6);
     if (n) {
       const int64_t p = axp_guest_node_parent(state, n);
       assert(p >= 0 && p < n);
@@ -127,6 +128,25 @@ static void app(void) {
     /* Actions just outside the slider's block change nothing. */
     assert(axp_guest_update(v, first - 1) == v && axp_guest_update(v, first + 101) == v);
     check_shape(v);
+  }
+}
+#endif
+
+#ifdef APP_THEME
+static void app(void) {
+  assert(axp_guest_init() == 0);
+  for (int64_t s = 0; s < 4; ++s) {
+    const int dark = s % 2 == 1, locked = s >= 2;
+    assert(axp_guest_node_count(s) == 6 && axp_guest_node_kind(s, 3) == 5);
+    assert(!strcmp(text(s, 2), "Dark mode"));
+    assert(!strcmp(text(s, 3), dark ? "1" : "0"));
+    assert(!strcmp(text(s, 4), dark ? "Theme: dark" : "Theme: light"));
+    assert(!strcmp(text(s, 5), locked ? "Unlock" : "Lock"));
+    /* While locked, the app refuses the switch. */
+    assert(axp_guest_update(s, axp_guest_node_action(s, 3)) == (locked ? s : 1 - s));
+    assert(axp_guest_update(s, axp_guest_node_action(s, 5)) == (s + 2) % 4);
+    assert(axp_guest_update(s, 999) == s); /* unknown action is a no-op */
+    check_shape(s);
   }
 }
 #endif
