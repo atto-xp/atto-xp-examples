@@ -1,0 +1,95 @@
+// Slider: a test app for the cases apps/volume does not reach. The platform
+// repositories run it on their native sliders.
+//
+//   column
+//     text    "Volume: <n>"
+//     slider  "<n> -20 80"    actions 1000 to 1100, one per value
+//     slider  "<n> 9007199254740993 9007199254741003"
+//                             actions 2000 to 2010, one per value
+//
+// The app refuses a volume above 60, so the native slider has to move back. The
+// second slider starts at 2^53 + 1, where a double can't tell neighbouring
+// values apart.
+//
+// State is (volume + 20) + 1000 * (second slider's value - 9007199254740993).
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+fnc volume_min(): int { return -20; }
+fnc volume_limit(): int { return 60; }
+fnc volume_action(): int { return 1000; }
+fnc volume_last_action(): int { return 1100; }
+fnc big_min(): int { return 9007199254740993; }
+fnc big_action(): int { return 2000; }
+fnc big_last_action(): int { return 2010; }
+
+fnc volume(int state): int { return Integer.rem(state, 1000) + volume_min(); }
+fnc big(int state): int { return big_min() + Integer.div_trunc(state, 1000); }
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return 20; }
+
+pub fnc axp_guest_update(int state, int action): int {
+  if (action >= volume_action() && action <= volume_last_action()) {
+    return set_volume(state, action - volume_action());
+  } fi
+  if (action >= big_action() && action <= big_last_action()) {
+    return Integer.rem(state, 1000) + 1000 * (action - big_action());
+  } fi
+  return state;
+}
+
+fnc set_volume(int state, int steps): int {
+  if (steps + volume_min() > volume_limit()) { return state; } fi
+  return state - Integer.rem(state, 1000) + steps;
+}
+
+pub fnc axp_guest_node_count(int state): int { return 4; }
+
+pub fnc axp_guest_node_kind(int state, int node): int {
+  if (node == 0) { return ui.column(); } fi
+  if (node == 1) { return ui.text(); } fi
+  return ui.slider();
+}
+
+pub fnc axp_guest_node_parent(int state, int node): int {
+  if (node == 0) { return ui.root_parent(); } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_action(int state, int node): int {
+  if (node == 2) { return volume_action(); } fi
+  if (node == 3) { return big_action(); } fi
+  return 0;
+}
+
+fnc prefix_len(): int { return strings.len(strings.volume_prefix()); }
+
+pub fnc axp_guest_node_text_len(int state, int node): int {
+  if (node == 1) { return prefix_len() + ui.dec_len(volume(state)); } fi
+  if (node == 2) { return slider_len(volume(state), strings.volume_range()); } fi
+  if (node == 3) { return slider_len(big(state), strings.big_range()); } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_text_byte(int state, int node, int pos): int {
+  if (node == 1) { return label_byte(volume(state), pos); } fi
+  if (node == 2) { return slider_byte(volume(state), strings.volume_range(), pos); } fi
+  return slider_byte(big(state), strings.big_range(), pos);
+}
+
+fnc label_byte(int value, int pos): int {
+  if (pos < prefix_len()) { return strings.byte(strings.volume_prefix(), pos); } fi
+  return ui.dec_byte(value, pos - prefix_len());
+}
+
+// A slider's text is its value, then " <min> <max>" from strings.axp.
+fnc slider_len(int value, int range): int {
+  return ui.dec_len(value) + strings.len(range);
+}
+
+fnc slider_byte(int value, int range, int pos): int {
+  if (pos < ui.dec_len(value)) { return ui.dec_byte(value, pos); } fi
+  return strings.byte(range, pos - ui.dec_len(value));
+}

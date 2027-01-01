@@ -3,7 +3,7 @@
 AXP ?= axp
 # Apps `make regen` rebuilds. counter and navigation stay on their old build until
 # issue #7 is settled; to rebuild one anyway: make regen APPS=counter
-APPS ?= volume theme
+APPS ?= volume theme slider
 .PHONY: test test-compiled-guest regen clean
 test:
 	mkdir -p .build
@@ -12,14 +12,17 @@ test:
 	  clang -O$$level -Wno-override-module -x ir guest/navigation.ll -c -o .build/navigation_$$level.o; \
 	  clang -O$$level -Wno-override-module -x ir guest/volume.ll -c -o .build/volume_$$level.o; \
 	  clang -O$$level -Wno-override-module -x ir guest/theme.ll -c -o .build/theme_$$level.o; \
+	  clang -O$$level -Wno-override-module -x ir guest/slider.ll -c -o .build/slider_$$level.o; \
 	  clang -std=c11 -Wall -Wextra -Werror -UNDEBUG -DAPP_COUNTER tests/guest_abi_test.c .build/counter_$$level.o -o .build/counter_test_$$level; \
 	  clang -std=c11 -Wall -Wextra -Werror -UNDEBUG -DAPP_NAVIGATION tests/guest_abi_test.c .build/navigation_$$level.o -o .build/navigation_test_$$level; \
 	  clang -std=c11 -Wall -Wextra -Werror -UNDEBUG -DAPP_VOLUME tests/guest_abi_test.c .build/volume_$$level.o -o .build/volume_test_$$level; \
 	  clang -std=c11 -Wall -Wextra -Werror -UNDEBUG -DAPP_THEME tests/guest_abi_test.c .build/theme_$$level.o -o .build/theme_test_$$level; \
+	  clang -std=c11 -Wall -Wextra -Werror -UNDEBUG -DAPP_SLIDER tests/guest_abi_test.c .build/slider_$$level.o -o .build/slider_test_$$level; \
 	  .build/counter_test_$$level; \
 	  .build/navigation_test_$$level; \
 	  .build/volume_test_$$level; \
 	  .build/theme_test_$$level; \
+	  .build/slider_test_$$level; \
 	done
 	node --test tests/*.test.mjs
 # Requires pinned compiler/checkouts; never substitutes committed guest/*.ll.
