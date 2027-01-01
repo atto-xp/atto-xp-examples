@@ -13,6 +13,23 @@ define module ui as
   pub fnc toggle(): int { return 5; }
   // Its text is "value min max". See docs/SLIDER.md in atto-xp-abi.
   pub fnc slider(): int { return 6; }
+  // AXP_NODE_FIELD, one line the user can edit. Its text is "label\nrevision\ncontents".
+  // See docs/TEXT_FIELD.md in atto-xp-abi.
+  pub fnc field(): int { return 7; }
+
+  // For a field whose action is `field`. The runtime sends `field` when new text starts,
+  // then the text's bytes. field_byte gives the byte, 1 to 255, or 0 for other actions.
+  pub fnc field_byte(int field, int action): int {
+    if (action <= field + 1) { return 0; } fi
+    if (action > field + 256) { return 0; } fi
+    return action - field - 1;
+  }
+
+  // The action for the Enter key. A button may use it too.
+  pub fnc field_enter(int field): int { return field + 258; }
+
+  // Stands for all of the field's text. Return it as one byte of a text node.
+  pub fnc field_text(int field): int { return 0 - field; }
 
   // axp_guest_node_parent's answer for node 0.
   pub fnc root_parent(): int { return -1; }

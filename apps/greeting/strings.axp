@@ -1,0 +1,7 @@
+# A field's text is its label, its revision and its contents, one per line.
+field_label = "Your name\n"
+field_contents = "\n"
+question = "What is your name?"
+hi = "Hi "
+mark = "!"
+clear = "Clear"

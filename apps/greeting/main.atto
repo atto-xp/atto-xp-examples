@@ -1,0 +1,85 @@
+// Greeting: a text field written in Atto.
+//
+//   column
+//     field   "Your name"                         actions 1000 to 1258
+//     text    "What is your name?" or "Hi <name>!"
+//     button  "Clear"                             action 1258, the same as Enter
+//
+// The runtime keeps the name; see docs/TEXT_FIELD.md in atto-xp-abi. The state is the
+// field's revision: positive while the field has text, and negative while it is empty.
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+fnc field_action(): int { return 1000; }
+
+fnc revision(int state): int {
+  if (state < 0) { return 0 - state; } fi
+  return state;
+}
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return -1; }
+
+pub fnc axp_guest_update(int state, int action): int {
+  // New text starts. It is empty unless bytes follow.
+  if (action == field_action()) { return 0 - revision(state); } fi
+  if (ui.field_byte(field_action(), action) > 0) { return revision(state); } fi
+  // A new revision empties the field, because its contents are empty.
+  if (action == ui.field_enter(field_action()) && state > 0) { return 0 - state - 1; } fi
+  return state;
+}
+
+pub fnc axp_guest_node_count(int state): int { return 4; }
+
+pub fnc axp_guest_node_kind(int state, int node): int {
+  if (node == 0) { return ui.column(); } fi
+  if (node == 1) { return ui.field(); } fi
+  if (node == 2) { return ui.text(); } fi
+  return ui.button();
+}
+
+pub fnc axp_guest_node_parent(int state, int node): int {
+  if (node == 0) { return ui.root_parent(); } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_action(int state, int node): int {
+  if (node == 1) { return field_action(); } fi
+  if (node == 3) { return ui.field_enter(field_action()); } fi
+  return 0;
+}
+
+fnc label_len(): int { return strings.len(strings.field_label()); }
+fnc hi_len(): int { return strings.len(strings.hi()); }
+
+fnc greeting_len(int state): int {
+  if (state < 0) { return strings.len(strings.question()); } fi
+  return hi_len() + 1 + strings.len(strings.mark());
+}
+
+pub fnc axp_guest_node_text_len(int state, int node): int {
+  if (node == 1) { return label_len() + ui.dec_len(revision(state)) + strings.len(strings.field_contents()); } fi
+  if (node == 2) { return greeting_len(state); } fi
+  if (node == 3) { return strings.len(strings.clear()); } fi
+  return 0;
+}
+
+fnc field_node_byte(int state, int pos): int {
+  if (pos < label_len()) { return strings.byte(strings.field_label(), pos); } fi
+  if (pos < label_len() + ui.dec_len(revision(state))) { return ui.dec_byte(revision(state), pos - label_len()); } fi
+  return strings.byte(strings.field_contents(), pos - label_len() - ui.dec_len(revision(state)));
+}
+
+fnc greeting_byte(int state, int pos): int {
+  if (state < 0) { return strings.byte(strings.question(), pos); } fi
+  if (pos < hi_len()) { return strings.byte(strings.hi(), pos); } fi
+  if (pos == hi_len()) { return ui.field_text(field_action()); } fi
+  return strings.byte(strings.mark(), pos - hi_len() - 1);
+}
+
+pub fnc axp_guest_node_text_byte(int state, int node, int pos): int {
+  if (node == 1) { return field_node_byte(state, pos); } fi
+  if (node == 2) { return greeting_byte(state, pos); } fi
+  return strings.byte(strings.clear(), pos);
+}

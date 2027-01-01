@@ -55,7 +55,7 @@ roots=(
 flags=(--tree-shake)
 for item in "${roots[@]}"; do flags+=("--tree-shake-root=$item"); done
 includes=("-I$abi/include" "-I$runtime/include")
-for name in counter navigation volume theme; do
+for name in counter navigation volume theme greeting; do
   source="$root/apps/$name/main.atto"
   "$ATTOXP_COMPILER" "${flags[@]}" --target=host "$source" \
     >"$tmp/$name.ll" 2>"$tmp/$name.stderr" || {
