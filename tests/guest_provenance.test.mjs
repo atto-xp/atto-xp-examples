@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
-// volume, theme and greeting were compiled by a newer axp, which writes schema /3.
-const schemas={counter:1,navigation:1,volume:3,theme:3,greeting:3};
+// volume, theme, slider and greeting were compiled by a newer axp, which writes schema /3.
+const schemas={counter:1,navigation:1,volume:3,theme:3,slider:3,greeting:3};
 // A legacy /1 manifest is an integrity assertion, not proof of an official
 // compiler execution, UI-thread handling, or iOS/Android device validation.
 for (const app of Object.keys(schemas)) {

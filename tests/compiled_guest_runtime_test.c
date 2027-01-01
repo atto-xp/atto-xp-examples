@@ -1,7 +1,7 @@
 /* Compiler-produced .atto -> linked v1 guest ABI -> real native app runtime
  * -> recording host adapter. Host ABI evidence, NOT OS widgets or device.
- * Build separately with -DAPP_COUNTER, -DAPP_NAVIGATION, -DAPP_VOLUME, -DAPP_THEME
- * or -DAPP_GREETING and an LLVM guest.o.
+ * Build separately with -DAPP_COUNTER, -DAPP_NAVIGATION, -DAPP_VOLUME,
+ * -DAPP_THEME, -DAPP_SLIDER or -DAPP_GREETING and an LLVM guest.o.
  */
 #include "attoxp_app.h"
 #include "attoxp_guest_abi_v1.h"
@@ -15,7 +15,7 @@
 #error "Compiler guest runtime tests require active assertions"
 #endif
 #if (defined(APP_COUNTER) + defined(APP_NAVIGATION) + defined(APP_VOLUME) + \
-     defined(APP_THEME) + defined(APP_GREETING)) != 1
+     defined(APP_THEME) + defined(APP_SLIDER) + defined(APP_GREETING)) != 1
 #error "Choose exactly one real guest fixture"
 #endif
 
@@ -77,6 +77,7 @@ static void quarantined(void *ctx, axp_ui_result why) {
   (void)why; ((recorder *)ctx)->quarantined++;
 }
 
+#ifndef APP_SLIDER /* it has no button or switch */
 static void press_and_drain(axp_app *app, recorder *r, uint32_t node) {
   assert(r->nodes[node].live);
   assert(r->nodes[node].kind==AXP_NODE_BUTTON || r->nodes[node].kind==AXP_NODE_SWITCH);
@@ -88,6 +89,7 @@ static void press_and_drain(axp_app *app, recorder *r, uint32_t node) {
   assert(axp_app_revision(app)==before+1);
   assert(!r->quarantined);
 }
+#endif
 
 int main(void) {
   recorder r={0};
@@ -102,6 +104,8 @@ int main(void) {
   assert(axp_app_start(app)==AXP_UI_OK);
 #ifdef APP_VOLUME
   assert(axp_app_state(app)==30);
+#elif defined(APP_SLIDER)
+  assert(axp_app_state(app)==20);
 #elif defined(APP_GREETING)
   assert(axp_app_state(app)==-1);
 #else
@@ -152,6 +156,25 @@ int main(void) {
   press_and_drain(app,&r,6); /* Unlock */
   press_and_drain(app,&r,4); /* switch off */
   assert(axp_app_state(app)==0 && !strcmp(r.nodes[5].text,"Theme: light"));
+#elif defined(APP_SLIDER)
+  const axp_ui_handle_v1 stale=r.nodes[3].token, big=r.nodes[4].token;
+  assert(!strcmp(r.nodes[3].text,"0 -20 80"));
+  assert(axp_app_press_slider(app,stale,42)==AXP_UI_QUEUED);
+  assert(axp_app_drain(app)==AXP_UI_OK && !strcmp(r.nodes[3].text,"42 -20 80"));
+  const uint64_t picked_revision=axp_app_revision(app);
+  assert(axp_app_press_slider(app,stale,75)==AXP_UI_QUEUED); /* refused above 60 */
+  assert(axp_app_drain(app)==AXP_UI_OK && axp_app_revision(app)==picked_revision);
+  assert(!strcmp(r.nodes[2].text,"Volume: 42"));
+  assert(axp_app_press_slider(app,stale,81)==AXP_UI_STALE);
+  /* Neighbouring values above 2^53 stay distinct. */
+  for (int64_t v=INT64_C(9007199254740993);v<=INT64_C(9007199254741003);++v) {
+    char want[80];
+    assert(axp_app_press_slider(app,big,v)==AXP_UI_QUEUED);
+    assert(axp_app_drain(app)==AXP_UI_OK);
+    snprintf(want,sizeof want,"%lld 9007199254740993 9007199254741003",(long long)v);
+    assert(!strcmp(r.nodes[4].text,want));
+  }
+  assert(axp_app_press_slider(app,big,INT64_C(9007199254741004))==AXP_UI_STALE);
 #elif defined(APP_GREETING)
   const axp_ui_handle_v1 stale=r.nodes[2].token;
   assert(r.nodes[2].kind==AXP_NODE_FIELD && !strcmp(r.nodes[2].text,"Your name\n1\n"));

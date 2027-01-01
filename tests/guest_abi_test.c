@@ -1,6 +1,6 @@
 /* Drives one compiled guest's exports directly. Built once per guest, with
- * APP_COUNTER, APP_NAVIGATION, APP_VOLUME, APP_THEME or APP_GREETING, from the
- * committed IR in guest/. */
+ * APP_COUNTER, APP_NAVIGATION, APP_VOLUME, APP_THEME, APP_SLIDER or
+ * APP_GREETING, from the committed IR in guest/. */
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -147,6 +147,36 @@ static void app(void) {
     assert(axp_guest_update(s, axp_guest_node_action(s, 5)) == (s + 2) % 4);
     assert(axp_guest_update(s, 999) == s); /* unknown action is a no-op */
     check_shape(s);
+  }
+}
+#endif
+
+#ifdef APP_SLIDER
+static void app(void) {
+  const int64_t big_min = 9007199254740993; /* 2^53 + 1 */
+  assert(axp_guest_init() == 20 && axp_guest_node_count(20) == 4);
+  assert(axp_guest_node_kind(20, 2) == 6 && axp_guest_node_kind(20, 3) == 6);
+  const int64_t first = axp_guest_node_action(20, 2), big_first = axp_guest_node_action(20, 3);
+  for (int64_t big = 0; big <= 10; ++big) {
+    for (int64_t volume = -20; volume <= 60; ++volume) {
+      const int64_t s = (volume + 20) + 1000 * big;
+      char want[80];
+      snprintf(want, sizeof want, "Volume: %lld", (long long)volume);
+      assert(!strcmp(text(s, 1), want));
+      snprintf(want, sizeof want, "%lld -20 80", (long long)volume);
+      assert(!strcmp(text(s, 2), want));
+      snprintf(want, sizeof want, "%lld 9007199254740993 9007199254741003", (long long)(big_min + big));
+      assert(!strcmp(text(s, 3), want));
+      /* The host sends action + (value - min). Above 60 the app refuses. */
+      for (int64_t v = -20; v <= 80; ++v)
+        assert(axp_guest_update(s, first + v + 20) == (v > 60 ? s : (v + 20) + 1000 * big));
+      for (int64_t v = 0; v <= 10; ++v)
+        assert(axp_guest_update(s, big_first + v) == (volume + 20) + 1000 * v);
+      /* Actions just outside either slider's block change nothing. */
+      assert(axp_guest_update(s, first - 1) == s && axp_guest_update(s, first + 101) == s);
+      assert(axp_guest_update(s, big_first - 1) == s && axp_guest_update(s, big_first + 11) == s);
+      check_shape(s);
+    }
   }
 }
 #endif
