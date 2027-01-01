@@ -1,0 +1,7 @@
+dark_mode = "Dark mode"
+off = "0"
+on = "1"
+theme_light = "Theme: light"
+theme_dark = "Theme: dark"
+lock = "Lock"
+unlock = "Unlock"
