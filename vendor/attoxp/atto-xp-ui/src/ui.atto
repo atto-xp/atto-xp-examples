@@ -9,6 +9,10 @@ define module ui as
   pub fnc row(): int { return 2; }
   pub fnc text(): int { return 3; }
   pub fnc button(): int { return 4; }
+  // AXP_NODE_SWITCH. Its text is "0" or "1". `switch` is an Atto keyword.
+  pub fnc toggle(): int { return 5; }
+  // Its text is "value min max". See docs/SLIDER.md in atto-xp-abi.
+  pub fnc slider(): int { return 6; }
 
   // axp_guest_node_parent's answer for node 0.
   pub fnc root_parent(): int { return -1; }

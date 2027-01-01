@@ -9,9 +9,6 @@
 import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
 import module strings from "./strings";
 
-// AXP_NODE_SLIDER. atto-xp-ui has no name for it yet.
-fnc slider(): int { return 6; }
-
 fnc max_volume(): int { return 100; }
 fnc mute_action(): int { return 1; }
 fnc slider_action(): int { return 100; }
@@ -32,7 +29,7 @@ pub fnc axp_guest_node_count(int volume): int { return 4; }
 pub fnc axp_guest_node_kind(int volume, int node): int {
   if (node == 0) { return ui.column(); } fi
   if (node == 1) { return ui.text(); } fi
-  if (node == 2) { return slider(); } fi
+  if (node == 2) { return ui.slider(); } fi
   return ui.button();
 }
 

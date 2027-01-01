@@ -1,11 +1,6 @@
 ; ModuleID = 'oreslang-source'
 source_filename = "oreslang-source"
 
-define i64 @slider() {
-entry:
-  ret i64 6
-}
-
 define i64 @max_volume() {
 entry:
   ret i64 100
@@ -161,7 +156,7 @@ guard.next6:                                      ; preds = %guard.next
   br i1 %return.guard.cond.i111, label %guard.return12, label %guard.next13
 
 guard.return12:                                   ; preds = %guard.next6
-  %call14 = call i64 @slider()
+  %call14 = call i64 @__ores_module_1.slider()
   store i64 %call14, ptr %return.snapshot.slot, align 4
   br label %exit.cleanup
 
@@ -472,6 +467,11 @@ entry:
 define i64 @__ores_module_1.button() {
 entry:
   ret i64 4
+}
+
+define i64 @__ores_module_1.slider() {
+entry:
+  ret i64 6
 }
 
 define i64 @__ores_module_1.root_parent() {
