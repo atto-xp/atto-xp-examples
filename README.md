@@ -10,6 +10,9 @@ Small cross-target AttoLang guest programs for ABI and UI acceptance.
 ## Production compiler + native runtime verification
 
 `make test` continues to test committed LLVM IR as a reference fixture.
+`make regen` recompiles `apps/volume` into `guest/` and needs `axp` and
+`ATTOXP_COMPILER`. `counter` and `navigation` stay on their old build until
+issue #7 is settled, and the provenance test fails if they are rebuilt.
 `make test-compiled-guest` is a **distinct, fail-closed gate**: it compiles
 `main.atto` in `apps/counter`, `apps/navigation` and `apps/volume` with an
 operator-supplied official LLVM compiler, links each generated guest to the

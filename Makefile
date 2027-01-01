@@ -1,6 +1,9 @@
 # `make regen` needs the compiler; `make test` only needs clang and the committed IR.
 # ABI-link evidence from committed IR is not proof of a live UI or fresh compiler.
 AXP ?= axp
+# Apps `make regen` rebuilds. counter and navigation stay on their old build until
+# issue #7 is settled; to rebuild one anyway: make regen APPS=counter
+APPS ?= volume
 .PHONY: test test-compiled-guest regen clean
 test:
 	mkdir -p .build
@@ -20,8 +23,6 @@ test:
 test-compiled-guest:
 	bash scripts/test-compiled-guest-runtime.sh
 regen:
-	$(AXP) compile apps/counter --out guest
-	$(AXP) compile apps/navigation --out guest
-	$(AXP) compile apps/volume --out guest
+	AXP='$(AXP)' bash scripts/regen-guests.sh $(APPS)
 clean:
 	rm -rf .build
