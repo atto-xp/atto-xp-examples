@@ -45,7 +45,7 @@ test('unknown names, arity, recursion, unsupported operators and duplicates reje
     'pub fnc main(): int { return 42; } pub fnc f(bool x): int { return 0; }'
   ])assert.throws(()=>compileAttoScalar(source),/atto-llvm-scalar:/);
 });
-function nativeExit(source,opt='-O2'){
+function nativeRun(source,opt='-O2'){
   const ir=compileAttoScalar(source);
   const dir=mkdtempSync(join(tmpdir(),'attoxp-scalar-ext-'));
   try{
@@ -54,8 +54,16 @@ function nativeExit(source,opt='-O2'){
     const cc=spawnSync('clang',['-Wno-override-module',opt,'-x','ir',ll,'-o',exe],
       {encoding:'utf8',timeout:30000});
     assert.equal(cc.status,0,cc.stderr);
-    return spawnSync(exe,[],{encoding:'utf8',timeout:10000}).status;
+    const run=spawnSync(exe,[],{encoding:'utf8',timeout:10000});
+    assert.ifError(run.error); // a timeout is neither a result nor a trap
+    return run;
   } finally {rmSync(dir,{recursive:true,force:true});}
+}
+const nativeExit=(source,opt)=>nativeRun(source,opt).status;
+function assertTraps(source,opt){
+  const run=nativeRun(source,opt);
+  assert.equal(run.status,null,'exited instead of trapping');
+  assert.ok(['SIGILL','SIGTRAP','SIGABRT'].includes(run.signal),String(run.signal));
 }
 test('modulo, comparisons, if/else, while and mut/set compile to native guests',()=>{
   assert.equal(nativeExit('pub fnc main(): int { return 42 % 3; }'),0);
@@ -69,7 +77,7 @@ test('modulo, comparisons, if/else, while and mut/set compile to native guests',
   assert.equal(nativeExit('pub fnc main(): int { mut int i = 0; while i < 3 { set i = i + 1; } return i; }','-O0'),3);
 });
 test('modulo by zero traps; set of const/param and return inside if fail closed',()=>{
-  assert.notEqual(nativeExit('pub fnc main(): int { return 10 % 0; }'),0);
+  assertTraps('pub fnc main(): int { return 10 % 0; }');
   for(const source of [
     'pub fnc main(): int { const int x = 1; set x = 2; return x; }',
     'pub fnc f(int x): int { set x = 2; return x; } pub fnc main(): int { return f(1); }',
@@ -80,16 +88,5 @@ test('modulo by zero traps; set of const/param and return inside if fail closed'
   ])assert.throws(()=>compileAttoScalar(source),/atto-llvm-scalar:/);
 });
 test('compiled checked signed-i64 overflow traps rather than wrapping',()=>{
-  const ir=compileAttoScalar('pub fnc main(): int { return 9223372036854775807 + 1; }');
-  const dir=mkdtempSync(join(tmpdir(),'attoxp-llvm-overflow-'));
-  try{
-    const ll=join(dir,'overflow.ll'),exe=join(dir,'overflow');
-    writeFileSync(ll,ir);
-    const cc=spawnSync('clang',['-Wno-override-module','-x','ir',ll,'-o',exe],
-      {encoding:'utf8',timeout:30000});
-    assert.equal(cc.status,0,cc.stderr);
-    const process=spawnSync(exe,[],{encoding:'utf8',timeout:10000});
-    assert.notEqual(process.status,0);
-    assert.notEqual(process.status,42);
-  } finally {rmSync(dir,{recursive:true,force:true});}
+  assertTraps('pub fnc main(): int { return 9223372036854775807 + 1; }','-O0');
 });
