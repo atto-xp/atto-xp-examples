@@ -1,0 +1,8 @@
+# A field's text is its label, its revision and its contents, one per line.
+field_label = "Your name\n"
+field_contents = "\n"
+send = "Send"
+hi = "Hi "
+mark = "!"
+len_prefix = "len="
+sent_prefix = " sent="

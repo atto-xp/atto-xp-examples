@@ -1,6 +1,6 @@
 /* Drives one compiled guest's exports directly. Built once per guest, with
- * APP_COUNTER, APP_NAVIGATION, APP_VOLUME, APP_THEME, APP_SLIDER or
- * APP_GREETING, from the committed IR in guest/. */
+ * APP_COUNTER, APP_NAVIGATION, APP_VOLUME, APP_THEME, APP_SLIDER,
+ * APP_GREETING, APP_FIELD or APP_PRESS, from the committed IR in guest/. */
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -181,15 +181,17 @@ static void app(void) {
 }
 #endif
 
-#ifdef APP_GREETING
+#if defined(APP_GREETING) || defined(APP_FIELD)
 /* Sends new text the way the runtime does: start, one action per byte, end. */
 static int64_t type(int64_t state, const char *typed) {
-  const int64_t field = axp_guest_node_action(state, 1);
+  const int64_t field = 1000;
   state = axp_guest_update(state, field);
   for (; *typed; ++typed) state = axp_guest_update(state, field + 1 + (uint8_t)*typed);
   return axp_guest_update(state, field + 257);
 }
+#endif
 
+#ifdef APP_GREETING
 static void app(void) {
   int64_t s = axp_guest_init();
   const int64_t field = axp_guest_node_action(s, 1);
@@ -209,6 +211,50 @@ static void app(void) {
     assert(axp_guest_update(s, field - 1) == s && axp_guest_update(s, field + 259) == s);
     check_shape(s);
     s = axp_guest_update(s, field + 258);
+  }
+}
+#endif
+
+#ifdef APP_FIELD
+static void app(void) {
+  assert(axp_guest_init() == 0 && axp_guest_node_kind(0, 1) == 2 && axp_guest_node_kind(0, 2) == 7);
+  for (int64_t sent = 0; sent <= 1200; sent += sent < 12 ? 1 : 99) {
+    for (int64_t bytes = 0; bytes <= 256; ++bytes) { /* 256 is the longest text a field holds */
+      const int64_t s = 1000 * sent + bytes, extra = bytes >= 3;
+      const int64_t field = 2 + extra, send = 3 + extra;
+      char want[48];
+      assert(axp_guest_node_count(s) == 6 + extra);
+      assert(axp_guest_node_kind(s, field) == 7 && axp_guest_node_action(s, field) == 1000);
+      assert(axp_guest_node_parent(s, field) == 1 + extra && axp_guest_node_parent(s, send) == 1 + extra);
+      assert(!strcmp(text(s, send), "Send") && axp_guest_node_action(s, send) == 1258);
+      if (extra) assert(axp_guest_node_kind(s, 1) == 3 && axp_guest_node_text_len(s, 1) == 0);
+      snprintf(want, sizeof want, "Your name\n%lld\n", (long long)sent);
+      assert(!strcmp(text(s, field), want));
+      assert(axp_guest_node_text_len(s, send + 1) == 5 && axp_guest_node_text_byte(s, send + 1, 3) == -1000);
+      snprintf(want, sizeof want, "len=%lld sent=%lld", (long long)bytes, (long long)sent);
+      assert(!strcmp(text(s, send + 2), want));
+      assert(type(s, "") == 1000 * sent && type(s, "B\xC3\xB8") == 1000 * sent + 3);
+      assert(axp_guest_update(s, 1258) == 1000 * (sent + 1)); /* Enter or Send */
+      assert(axp_guest_update(s, 999) == s && axp_guest_update(s, 1259) == s);
+      check_shape(s);
+    }
+  }
+}
+#endif
+
+#ifdef APP_PRESS
+static void app(void) {
+  assert(axp_guest_init() == 0);
+  for (int64_t s = 0; s < 10; ++s) {
+    char want[32];
+    assert(axp_guest_node_count(s) == 5 && axp_guest_node_kind(s, 1) == 7 && axp_guest_node_kind(s, 2) == 4);
+    assert(!strcmp(text(s, 1), "Your name\n0\n") && !strcmp(text(s, 2), "Count"));
+    assert(axp_guest_node_text_len(s, 3) == 5 && axp_guest_node_text_byte(s, 3, 3) == -1000);
+    snprintf(want, sizeof want, "pressed=%lld", (long long)s);
+    assert(!strcmp(text(s, 4), want));
+    assert(axp_guest_update(s, axp_guest_node_action(s, 2)) == (s + 1) % 10);
+    for (int64_t a = 1000; a <= 1258; ++a) assert(axp_guest_update(s, a) == s); /* typing and Enter */
+    check_shape(s);
   }
 }
 #endif

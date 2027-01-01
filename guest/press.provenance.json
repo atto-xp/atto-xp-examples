@@ -1,0 +1,10 @@
+{
+  "schema": "attolang.atto-xp.guest-provenance/3",
+  "app": "press",
+  "compilerBackend": "llvm",
+  "compilerSourceCommit": "e8bbc80531e5f65206da6c8f16afd4700ac96c3c",
+  "compilerBinarySha256": "e0db188eedb823ceaf3a82d1687c608da825cc14bbb0eb3b815c0c94d836e87d",
+  "sourceHashFormat": "atto-xp-source-graph-v3",
+  "sourceSha256": "a49604a878ed67a64164bbce5c3eab6e5b0263f2b82734d6e867dc135df39a46",
+  "irSha256": "39f78d712647ee4a318dff60634c4f4431aab552876e2805b52a4ef099fd1811"
+}

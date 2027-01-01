@@ -1,0 +1,6 @@
+# A field's text is its label, its revision and its contents, one per line.
+field_text = "Your name\n0\n"
+count = "Count"
+hi = "Hi "
+mark = "!"
+pressed_prefix = "pressed="

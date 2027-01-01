@@ -1,0 +1,68 @@
+// Press: a test app the platform repositories run on their native text fields. It has a
+// button that leaves the field alone, so a press can end an unfinished word.
+//
+//   column
+//     field   "Your name"       actions 1000 to 1258, all ignored
+//     button  "Count"           action 1
+//     text    "Hi <field>!"
+//     text    "pressed=<n>"     n goes from 9 back to 0
+//
+// The state is n. The runtime keeps the field's text; see docs/TEXT_FIELD.md in atto-xp-abi.
+import module ui from "../../vendor/attoxp/atto-xp-ui/src/ui";
+import module strings from "./strings";
+
+fnc field_action(): int { return 1000; }
+
+pub fnc axp_guest_abi_major(): int { return 1; }
+pub fnc axp_guest_abi_minor(): int { return 0; }
+pub fnc axp_guest_init(): int { return 0; }
+
+pub fnc axp_guest_update(int state, int action): int {
+  if (action == 1) { return Integer.rem(state + 1, 10); } fi
+  return state;
+}
+
+pub fnc axp_guest_node_count(int state): int { return 5; }
+
+pub fnc axp_guest_node_kind(int state, int node): int {
+  if (node == 0) { return ui.column(); } fi
+  if (node == 1) { return ui.field(); } fi
+  if (node == 2) { return ui.button(); } fi
+  return ui.text();
+}
+
+pub fnc axp_guest_node_parent(int state, int node): int {
+  if (node == 0) { return ui.root_parent(); } fi
+  return 0;
+}
+
+pub fnc axp_guest_node_action(int state, int node): int {
+  if (node == 1) { return field_action(); } fi
+  if (node == 2) { return 1; } fi
+  return 0;
+}
+
+fnc hi_len(): int { return strings.len(strings.hi()); }
+fnc pressed_len(): int { return strings.len(strings.pressed_prefix()); }
+
+pub fnc axp_guest_node_text_len(int state, int node): int {
+  if (node == 1) { return strings.len(strings.field_text()); } fi
+  if (node == 2) { return strings.len(strings.count()); } fi
+  if (node == 3) { return hi_len() + 1 + strings.len(strings.mark()); } fi
+  if (node == 4) { return pressed_len() + 1; } fi
+  return 0;
+}
+
+fnc greeting_byte(int pos): int {
+  if (pos < hi_len()) { return strings.byte(strings.hi(), pos); } fi
+  if (pos == hi_len()) { return ui.field_text(field_action()); } fi
+  return strings.byte(strings.mark(), pos - hi_len() - 1);
+}
+
+pub fnc axp_guest_node_text_byte(int state, int node, int pos): int {
+  if (node == 1) { return strings.byte(strings.field_text(), pos); } fi
+  if (node == 2) { return strings.byte(strings.count(), pos); } fi
+  if (node == 3) { return greeting_byte(pos); } fi
+  if (pos < pressed_len()) { return strings.byte(strings.pressed_prefix(), pos); } fi
+  return ui.dec_byte(state, pos - pressed_len());
+}
