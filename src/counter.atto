@@ -12,7 +12,8 @@ define module counter as
 
   pub fnc self_check(): bool {
     return increment(41) == 42 && decrement(42) == 41 &&
-      decrement(increment(7)) == 7;
+      decrement(increment(7)) == 7 &&
+      main() == 42;
   }
 
   pub fnc main(): int {
