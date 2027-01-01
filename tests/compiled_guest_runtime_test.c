@@ -1,7 +1,7 @@
 /* Compiler-produced .atto -> linked v1 guest ABI -> real native app runtime
  * -> recording host adapter. Host ABI evidence, NOT OS widgets or device.
  * Build separately with -DAPP_COUNTER, -DAPP_NAVIGATION, -DAPP_VOLUME,
- * -DAPP_THEME or -DAPP_SLIDER and an LLVM guest.o.
+ * -DAPP_THEME, -DAPP_SLIDER or -DAPP_GREETING and an LLVM guest.o.
  */
 #include "attoxp_app.h"
 #include "attoxp_guest_abi_v1.h"
@@ -15,7 +15,7 @@
 #error "Compiler guest runtime tests require active assertions"
 #endif
 #if (defined(APP_COUNTER) + defined(APP_NAVIGATION) + defined(APP_VOLUME) + \
-     defined(APP_THEME) + defined(APP_SLIDER)) != 1
+     defined(APP_THEME) + defined(APP_SLIDER) + defined(APP_GREETING)) != 1
 #error "Choose exactly one real guest fixture"
 #endif
 
@@ -45,7 +45,8 @@ static axp_ui_result create_node(void *ctx, uint32_t id, uint32_t kind,
   assert(strlen(text) <= AXP_UI_MAX_TEXT_BYTES);
   n->live=1; n->kind=kind; n->parent=parent;
   strcpy(n->text,text);
-  if (kind==AXP_NODE_BUTTON || kind==AXP_NODE_SWITCH || kind==AXP_NODE_SLIDER) {
+  if (kind==AXP_NODE_BUTTON || kind==AXP_NODE_SWITCH || kind==AXP_NODE_SLIDER ||
+      kind==AXP_NODE_FIELD) {
     assert(token && token->generation);
     n->token=*token;
   } else assert(!token);
@@ -105,6 +106,8 @@ int main(void) {
   assert(axp_app_state(app)==30);
 #elif defined(APP_SLIDER)
   assert(axp_app_state(app)==20);
+#elif defined(APP_GREETING)
+  assert(axp_app_state(app)==-1);
 #else
   assert(axp_app_state(app)==0);
 #endif
@@ -172,6 +175,18 @@ int main(void) {
     assert(!strcmp(r.nodes[4].text,want));
   }
   assert(axp_app_press_slider(app,big,INT64_C(9007199254741004))==AXP_UI_STALE);
+#elif defined(APP_GREETING)
+  const axp_ui_handle_v1 stale=r.nodes[2].token;
+  assert(r.nodes[2].kind==AXP_NODE_FIELD && !strcmp(r.nodes[2].text,"Your name\n1\n"));
+  assert(axp_app_edit(app,stale,1,"B\xC3\xB8",3)==AXP_UI_QUEUED);
+  assert(axp_app_drain(app)==AXP_UI_OK && !strcmp(r.nodes[3].text,"Hi B\xC3\xB8!"));
+  assert(!strcmp(r.nodes[2].text,"Your name\n1\n")); /* typing does not rewrite the field */
+  press_and_drain(app,&r,4); /* Clear */
+  assert(!strcmp(r.nodes[2].text,"Your name\n2\n") && !strcmp(r.nodes[3].text,"What is your name?"));
+  assert(axp_app_edit(app,stale,1,"old",3)==AXP_UI_STALE);
+  assert(axp_app_edit(app,stale,2,"Ada",3)==AXP_UI_QUEUED);
+  assert(axp_app_press(app,stale)==AXP_UI_QUEUED); /* Enter */
+  assert(axp_app_drain(app)==AXP_UI_OK && axp_app_state(app)==-3);
 #else
   assert(!strcmp(r.nodes[2].text,"Home"));
   assert(!strcmp(r.nodes[3].text,"Visits: 0"));

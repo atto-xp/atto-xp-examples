@@ -1,6 +1,6 @@
 /* Drives one compiled guest's exports directly. Built once per guest, with
- * APP_COUNTER, APP_NAVIGATION, APP_VOLUME, APP_THEME or APP_SLIDER, from the
- * committed IR in guest/. */
+ * APP_COUNTER, APP_NAVIGATION, APP_VOLUME, APP_THEME, APP_SLIDER or
+ * APP_GREETING, from the committed IR in guest/. */
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -33,7 +33,7 @@ static void check_shape(int64_t state) {
   assert(axp_guest_node_parent(state, 0) == -1);
   for (int64_t n = 0; n < count; ++n) {
     const int64_t kind = axp_guest_node_kind(state, n);
-    assert(kind >= 1 && kind <= 6);
+    assert(kind >= 1 && kind <= 7);
     if (n) {
       const int64_t p = axp_guest_node_parent(state, n);
       assert(p >= 0 && p < n);
@@ -177,6 +177,38 @@ static void app(void) {
       assert(axp_guest_update(s, big_first - 1) == s && axp_guest_update(s, big_first + 11) == s);
       check_shape(s);
     }
+  }
+}
+#endif
+
+#ifdef APP_GREETING
+/* Sends new text the way the runtime does: start, one action per byte, end. */
+static int64_t type(int64_t state, const char *typed) {
+  const int64_t field = axp_guest_node_action(state, 1);
+  state = axp_guest_update(state, field);
+  for (; *typed; ++typed) state = axp_guest_update(state, field + 1 + (uint8_t)*typed);
+  return axp_guest_update(state, field + 257);
+}
+
+static void app(void) {
+  int64_t s = axp_guest_init();
+  const int64_t field = axp_guest_node_action(s, 1);
+  assert(field == 1000 && axp_guest_node_count(s) == 4 && axp_guest_node_kind(s, 1) == 7);
+  assert(!strcmp(text(s, 3), "Clear") && axp_guest_node_action(s, 3) == field + 258);
+  for (int64_t revision = 1; revision <= 1200; ++revision) {
+    char want[32];
+    snprintf(want, sizeof want, "Your name\n%lld\n", (long long)revision);
+    assert(!strcmp(text(s, 1), want) && !strcmp(text(s, 2), "What is your name?"));
+    assert(axp_guest_update(s, field + 258) == s); /* nothing to clear */
+    check_shape(s);
+    s = type(s, "B\xC3\xB8");
+    assert(!strcmp(text(s, 1), want)); /* typing must not replace the field's text */
+    assert(axp_guest_node_text_len(s, 2) == 5 && axp_guest_node_text_byte(s, 2, 3) == -field);
+    assert(axp_guest_node_text_byte(s, 2, 0) == 'H' && axp_guest_node_text_byte(s, 2, 4) == '!');
+    assert(type(s, "") == -s && type(type(s, ""), "x") == s);
+    assert(axp_guest_update(s, field - 1) == s && axp_guest_update(s, field + 259) == s);
+    check_shape(s);
+    s = axp_guest_update(s, field + 258);
   }
 }
 #endif
