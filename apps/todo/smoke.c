@@ -66,11 +66,11 @@ static const axp_screen_step STEPS[] = {
     {AXP_SCREEN_EXPECT, "settings", 2, "Remove the done ones"},
     {AXP_SCREEN_PRESS, "settings", 2, NULL},
     {AXP_SCREEN_EXPECT, "list", 7, "More"}, /* room again */
+    {AXP_SCREEN_PRESS, "settings", 4, NULL}, /* on a phone it covers the list */
+    {AXP_SCREEN_GONE, "settings", 0, NULL},
     {AXP_SCREEN_PRESS, "list", 4, NULL},
     {AXP_SCREEN_EXPECT, "list", 125, "One too many"},
     {AXP_SCREEN_EXPECT, "list", 3, ""},
-    {AXP_SCREEN_PRESS, "settings", 4, NULL},
-    {AXP_SCREEN_GONE, "settings", 0, NULL},
     {AXP_SCREEN_CLOSE, "list", 0, NULL}, /* then the app ends by itself */
     {AXP_SCREEN_DONE, NULL, 0, NULL},
 };
