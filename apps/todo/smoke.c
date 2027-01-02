@@ -84,6 +84,8 @@ static const axp_screen_step SECOND_START[] = {
     {AXP_SCREEN_EXPECT, "settings", 3, "Remove all"},
     {AXP_SCREEN_PRESS, "settings", 3, NULL},
     {AXP_SCREEN_EXPECT, "list", 5, "Settings"},
+    {AXP_SCREEN_PRESS, "settings", 4, NULL}, /* on a phone it covers the list */
+    {AXP_SCREEN_GONE, "settings", 0, NULL},
     {AXP_SCREEN_TYPE, "list", 3, "Milk 牛"},
     {AXP_SCREEN_PRESS, "list", 4, NULL},
     {AXP_SCREEN_EXPECT, "list", 7, "Milk 牛"},
