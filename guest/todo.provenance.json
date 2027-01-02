@@ -1,0 +1,12 @@
+{
+  "schema": "attolang.atto-xp.process-provenance/1",
+  "app": "todo",
+  "compilerBackend": "llvm",
+  "compilerSourceCommit": "1588750360c83828b4fe1fc0fd6239b13988cb28",
+  "compilerBinarySha256": "241246ac37c5670fefa5614ea11e9e2a68580430aac9b57009c9e01b6c611386",
+  "sources": {
+    "apps/todo/main.atto": "d5132e27d4e599d5361cef599e6c340483ca85ea3ab68bf25350eaa2d24e3bb1",
+    "vendor/attoxp/atto-xp-ui/src/process/screens.atto": "2d8bdaf038d8f11d05b498ba0f69a956f32224f91595e4d3dd6b4a7054a39a01"
+  },
+  "irSha256": "6f2f2a17bf0b499d47792ba6fe9d6d7149d2392a02da645da03339f49b7cfab7"
+}

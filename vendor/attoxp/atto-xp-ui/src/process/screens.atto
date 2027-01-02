@@ -1,0 +1,134 @@
+// AttoXP screens: how an app that is an Atto process talks to the platform.
+//
+// An app opens screens by name, gets events from them and answers each event with
+// everything the screen shows. Events and answers are lines on `stdio`, see
+// docs/APP_PROCESS.md in atto-xp-runtime. Any other line an app prints is a log line.
+
+// What the user did. `row` is the number the app gave that control. Use a number that
+// stays with the item, not its position: a list may change while the user presses.
+pub define enum Happened {
+  Opened,
+  Closed,
+  Pressed { name: String, row: int },
+  Picked { name: String, row: int, value: int },
+  Typed { name: String, row: int, text: String },
+  Entered { name: String, row: int }
+}
+
+pub define class Event as
+  pub val String screen;
+  pub val int number;
+  pub val Happened what;
+
+  // The same event once more, to hand it to another actor.
+  pub copied(): Event {
+    val Happened what = match self.what over
+      on Opened -> Happened.Opened
+      on Closed -> Happened.Closed
+      on Pressed { name, row } -> Happened.Pressed { name: name, row: row }
+      on Entered { name, row } -> Happened.Entered { name: name, row: row }
+      on Picked { name, row, value } -> Happened.Picked { name: name, row: row, value: value }
+      on Typed { name, row, text } -> Happened.Typed { name: name, row: row, text: text }
+    end;
+    return new Event(self.screen, self.number, take! what);
+  }
+  pub is_closed(): bool {
+    return match self.what over
+      on Closed -> true
+      on _ -> false
+    end;
+  }
+  // Whether this is a press of any control with this name.
+  pub is_press(String wanted): bool {
+    return match self.what over
+      on Pressed { name, row } -> name eq wanted
+      on _ -> false
+    end;
+  }
+  // Whether this is Enter in any field with this name.
+  pub is_enter(String wanted): bool {
+    return match self.what over
+      on Entered { name, row } -> name eq wanted
+      on _ -> false
+    end;
+  }
+end
+
+// One part of a screen. Row and Column hold the next `size` nodes. A screen is a column.
+pub define enum Node {
+  Row { size: int },
+  Column { size: int },
+  Text { text: String },
+  Button { name: String, row: int, label: String },
+  Switch { name: String, row: int, ticked: bool },
+  Slider { name: String, row: int, value: int, min: int, max: int },
+  Field { name: String, row: int, label: String, text: String }
+}
+
+fnc escaped(String text): String {
+  return text.replace_literal("%", "%25").replace_literal("\t", "%09").replace_literal("\n", "%0A").replace_literal("\r", "%0D");
+}
+fnc plain(String text): String {
+  return text.replace_literal("%09", "\t").replace_literal("%0A", "\n").replace_literal("%0D", "\r").replace_literal("%25", "%");
+}
+
+pub fnc open_screen(String name, String title): void {
+  stdio.println("axp1\topen\t" + escaped(name) + "\t" + escaped(title));
+}
+// The screen's Closed event follows, as when the user closes it.
+pub fnc close_screen(String name): void {
+  stdio.println("axp1\tclose\t" + escaped(name));
+}
+
+fnc node_line(Node node): String {
+  return match node over
+    on Row { size } -> "\trow\t" + to_string(size)
+    on Column { size } -> "\tcolumn\t" + to_string(size)
+    on Text { text } -> "\ttext\t" + escaped(text)
+    on Button { name, row, label } -> "\tbutton\t" + escaped(name) + "\t" + to_string(row) + "\t" + escaped(label)
+    on Switch { name, row, ticked } -> "\tswitch\t" + escaped(name) + "\t" + to_string(row) + (ticked ? "\t1" : "\t0")
+    on Slider { name, row, value, min, max } -> "\tslider\t" + escaped(name) + "\t" + to_string(row) + "\t" + to_string(value) + "\t" + to_string(min) + "\t" + to_string(max)
+    on Field { name, row, label, text } -> "\tfield\t" + escaped(name) + "\t" + to_string(row) + "\t" + escaped(label) + "\t" + escaped(text)
+  end;
+}
+fnc show_line(String screen, int number, Array<Node> nodes): void {
+  let String line = "axp1\tshow\t" + escaped(screen) + "\t" + to_string(number);
+  for (const node of nodes) { set line <- line + node_line(node); }
+  stdio.println(line);
+}
+// The whole screen, as an answer to an event.
+pub fnc show(Event event, Array<Node> nodes): void { show_line(event.screen, event.number, nodes); }
+// The whole screen, for any other reason.
+pub fnc redraw(String screen, Array<Node> nodes): void { show_line(screen, 0, nodes); }
+
+// The host writes whole numbers only, so a wrong character cannot happen here.
+fnc whole_number(String text): int {
+  let int value = 0;
+  let bool negative = false;
+  for (const point of text.codepoints()) {
+    if point == 45 do set negative <- true; fi
+    if point >= 48 && point <= 57 do set value <- value * 10 + point - 48; fi
+  }
+  return negative ? 0 - value : value;
+}
+
+// The event in a line from the host, or None for a line that is not one.
+pub fnc read_event(String line): Option<Event> {
+  val Array<String> part = line.split_literal("\t");
+  if part.size < 4 do return None; fi
+  if !(part.get(0) eq "axp1") do return None; fi
+  val int number = whole_number(part.get(1));
+  val String screen = plain(part.get(2));
+  val String what = part.get(3);
+  if what eq "opened" do return Some(new Event(screen, number, Happened.Opened)); fi
+  if what eq "closed" do return Some(new Event(screen, number, Happened.Closed)); fi
+  if part.size < 6 do return None; fi
+  val String name = plain(part.get(4));
+  val int row = whole_number(part.get(5));
+  if what eq "pressed" do return Some(new Event(screen, number, Happened.Pressed { name: name, row: row })); fi
+  if what eq "entered" do return Some(new Event(screen, number, Happened.Entered { name: name, row: row })); fi
+  if part.size < 7 do return None; fi
+  if what eq "picked" do return Some(new Event(screen, number, Happened.Picked { name: name, row: row, value: whole_number(part.get(6)) })); fi
+  if what eq "typed" do return Some(new Event(screen, number, Happened.Typed { name: name, row: row, text: plain(part.get(6)) })); fi
+  return None;
+}

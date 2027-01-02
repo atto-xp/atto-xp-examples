@@ -1,0 +1,7 @@
+schema_version = "1"
+[project]
+name = "attoxp_examples"
+version = "0.1.0"
+root = "."
+[source]
+roots = ["apps", "vendor"]

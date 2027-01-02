@@ -23,3 +23,18 @@ for (const app of Object.keys(schemas)) {
       'committed LLVM IR changed without updating compiler provenance');
   });
 }
+
+// Apps that are Atto processes name each source, so a stale guest shows here too.
+for (const app of ['todo']) {
+  test(app+' committed LLVM IR was made from the committed sources',()=>{
+    const read=path=>readFileSync(new URL('../'+path,import.meta.url));
+    const sha=path=>createHash('sha256').update(read(path)).digest('hex');
+    const manifest=JSON.parse(read('guest/'+app+'.provenance.json'));
+    assert.equal(manifest.schema,'attolang.atto-xp.process-provenance/1');
+    assert.match(manifest.compilerSourceCommit,/^[0-9a-f]{40}$/);
+    assert.match(manifest.compilerBinarySha256,/^[0-9a-f]{64}$/);
+    assert.equal(sha('guest/'+app+'.ll'),manifest.irSha256);
+    assert.ok(manifest.sources['apps/'+app+'/main.atto']);
+    for(const [path,digest] of Object.entries(manifest.sources)) assert.equal(sha(path),digest,path+' changed');
+  });
+}
