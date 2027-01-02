@@ -15,15 +15,19 @@ define enum Removal { Done, All }
 // A view has at most 127 nodes. Each to-do takes three, and the rest of the list five.
 fnc most_todos(): int { return 40; }
 
-// Each to-do has a number that never changes, so a press always means the right one, even
-// if the list changed while the user pressed.
+// `id` never changes, so a press always means the right to-do, even if the list changed
+// while the user pressed.
+define inverted class Todo as
+  pub val int id;
+  pub val String title;
+  pub let bool done;
+  pub constructor(int id, String title) { self.id = id; self.title = title; self.done = false; }
+end
+
 define actor ListScreen receives Event | Removal as
   state {
     let String draft = "";
-    // One title on each line. This becomes a list of texts when an actor can hold one.
-    let String titles = "";
-    let Array<int> ids = new Array<int>();
-    let Array<bool> done = new Array<bool>();
+    let InvertedArray<Todo> todos = new InvertedArray<Todo>();
     let int last_id = 0;
   }
 
@@ -36,65 +40,53 @@ define actor ListScreen receives Event | Removal as
             on Typed { name, row, text } -> { set s.draft <- text; }
             on Pressed { name, row } -> {
               if name eq "done" do
-                for (let int i = 0; i < s.ids.size; set i <- i + 1) {
-                  if s.ids.get(i) == row do s.done.set(i, !s.done.get(i)); fi
+                for (borrow! mut todo of s.todos) {
+                  if todo.id == row do set todo.done <- !todo.done; fi
                 }
               fi
             }
             on _ -> { }
           end
-          if adds && s.draft.length > 0 && s.ids.size < most_todos() do
-            set s.titles <- s.titles + s.draft + "\n";
+          if adds && s.draft.length > 0 && s.todos.size < most_todos() do
             set s.last_id <- s.last_id + 1;
-            s.ids.add(s.last_id);
-            s.done.add(false);
+            s.todos.push(new Todo(s.last_id, s.draft));
             set s.draft <- "";
           fi
         });
-        show(event, self.handle_state(critical-read |s| -> list_view(s.draft, s.titles, s.ids, s.done)));
+        show(event, self.handle_state(critical-read |s| -> list_view(s.draft, s.todos)));
       }
       on is Removal as val removal -> {
         val bool all = match removal over on All -> true on Done -> false end;
         self.handle_state(critical-write |s| -> {
-          val title = s.titles.split_literal("\n");
-          val ids = new Array<int>();
-          val done = new Array<bool>();
-          let String titles = "";
-          for (let int i = 0; i < s.ids.size; set i <- i + 1) {
-            if !all && !s.done.get(i) do
-              set titles <- titles + title.get(i) + "\n";
-              ids.add(s.ids.get(i));
-              done.add(false);
-            fi
+          const mut kept = new InvertedArray<Todo>();
+          for (const todo of s.todos) {
+            if !all && !todo.done do kept.push(new Todo(todo.id, todo.title)); fi
           }
-          set s.titles <- titles;
-          set s.ids <- take! ids;
-          set s.done <- take! done;
+          set s.todos <- take! kept;
         });
-        redraw("list", self.handle_state(critical-read |s| -> list_view(s.draft, s.titles, s.ids, s.done)));
+        redraw("list", self.handle_state(critical-read |s| -> list_view(s.draft, s.todos)));
       }
     end
   }
 end
 
-fnc list_view(String draft, String titles, Array<int> ids, Array<bool> done): Array<Node> {
+fnc list_view(String draft, InvertedArray<Todo> todos): Array<Node> {
   val Array<Node> nodes = new Array<Node>();
   nodes.add(Node.Row { size: 2 });
   nodes.add(Node.Field { name: "draft", row: 0, label: "New to-do", text: draft });
   nodes.add(Node.Button { name: "add", row: 0, label: "Add" });
-  if ids.size >= most_todos() do nodes.add(Node.Text { text: "The list is full. Remove a to-do to add another." }); fi
-  val title = titles.split_literal("\n");
-  for (let int i = 0; i < ids.size; set i <- i + 1) {
+  if todos.size >= most_todos() do nodes.add(Node.Text { text: "The list is full. Remove a to-do to add another." }); fi
+  for (const todo of todos) {
     nodes.add(Node.Row { size: 2 });
-    nodes.add(Node.Switch { name: "done", row: ids.get(i), ticked: done.get(i) });
-    nodes.add(Node.Text { text: title.get(i) });
+    nodes.add(Node.Switch { name: "done", row: todo.id, ticked: todo.done });
+    nodes.add(Node.Text { text: todo.title });
   }
   nodes.add(Node.Button { name: "settings", row: 0, label: "Settings" });
   return nodes;
 }
 
 define actor SettingsScreen as
-  val ActorRef<ListScreen> list;
+  state { let ActorRef<ListScreen> list; }
   init(ActorRef<ListScreen> list): void using state.write {
     self.handle_state(critical-write |s| -> { set s.list <- list; });
   }
@@ -115,8 +107,10 @@ end
 define enum Settings { NotOpen, Open { screen: ActorRef<SettingsScreen> } }
 
 define actor Navigator as
-  val ActorRef<ListScreen> list;
-  state { let Settings settings = Settings.NotOpen; }
+  state {
+    let ActorRef<ListScreen> list;
+    let Settings settings = Settings.NotOpen;
+  }
   init(ActorRef<ListScreen> list): void using state.write {
     self.handle_state(critical-write |s| -> { set s.list <- list; });
     open_screen("list", "To-do");
