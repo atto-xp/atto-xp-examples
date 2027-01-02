@@ -12,6 +12,9 @@ import enum Happened, Node from "../../vendor/attoxp/atto-xp-ui/src/process/scre
 
 define enum Removal { Done, All }
 
+// A view has at most 127 nodes. Each to-do takes three, and the rest of the list five.
+fnc most_todos(): int { return 40; }
+
 // Each to-do has a number that never changes, so a press always means the right one, even
 // if the list changed while the user pressed.
 define actor ListScreen receives Event | Removal as
@@ -40,7 +43,7 @@ define actor ListScreen receives Event | Removal as
             }
             on _ -> { }
           end
-          if adds && s.draft.length > 0 do
+          if adds && s.draft.length > 0 && s.ids.size < most_todos() do
             set s.titles <- s.titles + s.draft + "\n";
             set s.last_id <- s.last_id + 1;
             s.ids.add(s.last_id);
@@ -79,6 +82,7 @@ fnc list_view(String draft, String titles, Array<int> ids, Array<bool> done): Ar
   nodes.add(Node.Row { size: 2 });
   nodes.add(Node.Field { name: "draft", row: 0, label: "New to-do", text: draft });
   nodes.add(Node.Button { name: "add", row: 0, label: "Add" });
+  if ids.size >= most_todos() do nodes.add(Node.Text { text: "The list is full. Remove a to-do to add another." }); fi
   val title = titles.split_literal("\n");
   for (let int i = 0; i < ids.size; set i <- i + 1) {
     nodes.add(Node.Row { size: 2 });

@@ -23,30 +23,31 @@
 @atto_nominal_text_21 = internal constant [10 x i8] c"\52\65\6D\6F\76\65\20\61\6C\6C", align 1
 @atto_nominal_text_22 = internal constant [20 x i8] c"\52\65\6D\6F\76\65\20\74\68\65\20\64\6F\6E\65\20\6F\6E\65\73", align 1
 @atto_nominal_text_23 = internal constant [8 x i8] c"\53\65\74\74\69\6E\67\73", align 1
-@atto_nominal_text_24 = internal constant [5 x i8] c"\54\6F\2D\64\6F", align 1
-@atto_nominal_text_25 = internal constant [3 x i8] c"\61\64\64", align 1
-@atto_nominal_text_26 = internal constant [4 x i8] c"\61\78\70\31", align 1
-@atto_nominal_text_27 = internal constant [11 x i8] c"\61\78\70\31\09\63\6C\6F\73\65\09", align 1
-@atto_nominal_text_28 = internal constant [10 x i8] c"\61\78\70\31\09\6F\70\65\6E\09", align 1
-@atto_nominal_text_29 = internal constant [10 x i8] c"\61\78\70\31\09\73\68\6F\77\09", align 1
-@atto_nominal_text_30 = internal constant [4 x i8] c"\62\61\63\6B", align 1
-@atto_nominal_text_31 = internal constant [6 x i8] c"\63\6C\6F\73\65\64", align 1
-@atto_nominal_text_32 = internal constant [16 x i8] c"\64\69\76\69\73\69\6F\6E\20\62\79\20\7A\65\72\6F", align 1
-@atto_nominal_text_33 = internal constant [4 x i8] c"\64\6F\6E\65", align 1
-@atto_nominal_text_34 = internal constant [5 x i8] c"\64\72\61\66\74", align 1
-@atto_nominal_text_35 = internal constant [7 x i8] c"\65\6E\74\65\72\65\64", align 1
-@atto_nominal_text_36 = internal constant [16 x i8] c"\69\6E\74\65\67\65\72\20\6F\76\65\72\66\6C\6F\77", align 1
-@atto_nominal_text_37 = internal constant [17 x i8] c"\69\6E\76\61\6C\69\64\20\6D\61\74\63\68\20\74\61\67", align 1
-@atto_nominal_text_38 = internal constant [4 x i8] c"\6C\69\73\74", align 1
-@atto_nominal_text_39 = internal constant [6 x i8] c"\6F\70\65\6E\65\64", align 1
-@atto_nominal_text_40 = internal constant [6 x i8] c"\70\69\63\6B\65\64", align 1
-@atto_nominal_text_41 = internal constant [7 x i8] c"\70\72\65\73\73\65\64", align 1
-@atto_nominal_text_42 = internal constant [10 x i8] c"\72\65\6D\6F\76\65\5F\61\6C\6C", align 1
-@atto_nominal_text_43 = internal constant [11 x i8] c"\72\65\6D\6F\76\65\5F\64\6F\6E\65", align 1
-@atto_nominal_text_44 = internal constant [8 x i8] c"\73\65\74\74\69\6E\67\73", align 1
-@atto_nominal_text_45 = internal constant [24 x i8] c"\73\68\69\66\74\20\63\6F\75\6E\74\20\6F\75\74\20\6F\66\20\72\61\6E\67\65", align 1
-@atto_nominal_text_46 = internal constant [22 x i8] c"\73\6F\75\72\63\65\20\63\61\6C\6C\61\62\6C\65\20\66\61\69\6C\65\64", align 1
-@atto_nominal_text_47 = internal constant [5 x i8] c"\74\79\70\65\64", align 1
+@atto_nominal_text_24 = internal constant [48 x i8] c"\54\68\65\20\6C\69\73\74\20\69\73\20\66\75\6C\6C\2E\20\52\65\6D\6F\76\65\20\61\20\74\6F\2D\64\6F\20\74\6F\20\61\64\64\20\61\6E\6F\74\68\65\72\2E", align 1
+@atto_nominal_text_25 = internal constant [5 x i8] c"\54\6F\2D\64\6F", align 1
+@atto_nominal_text_26 = internal constant [3 x i8] c"\61\64\64", align 1
+@atto_nominal_text_27 = internal constant [4 x i8] c"\61\78\70\31", align 1
+@atto_nominal_text_28 = internal constant [11 x i8] c"\61\78\70\31\09\63\6C\6F\73\65\09", align 1
+@atto_nominal_text_29 = internal constant [10 x i8] c"\61\78\70\31\09\6F\70\65\6E\09", align 1
+@atto_nominal_text_30 = internal constant [10 x i8] c"\61\78\70\31\09\73\68\6F\77\09", align 1
+@atto_nominal_text_31 = internal constant [4 x i8] c"\62\61\63\6B", align 1
+@atto_nominal_text_32 = internal constant [6 x i8] c"\63\6C\6F\73\65\64", align 1
+@atto_nominal_text_33 = internal constant [16 x i8] c"\64\69\76\69\73\69\6F\6E\20\62\79\20\7A\65\72\6F", align 1
+@atto_nominal_text_34 = internal constant [4 x i8] c"\64\6F\6E\65", align 1
+@atto_nominal_text_35 = internal constant [5 x i8] c"\64\72\61\66\74", align 1
+@atto_nominal_text_36 = internal constant [7 x i8] c"\65\6E\74\65\72\65\64", align 1
+@atto_nominal_text_37 = internal constant [16 x i8] c"\69\6E\74\65\67\65\72\20\6F\76\65\72\66\6C\6F\77", align 1
+@atto_nominal_text_38 = internal constant [17 x i8] c"\69\6E\76\61\6C\69\64\20\6D\61\74\63\68\20\74\61\67", align 1
+@atto_nominal_text_39 = internal constant [4 x i8] c"\6C\69\73\74", align 1
+@atto_nominal_text_40 = internal constant [6 x i8] c"\6F\70\65\6E\65\64", align 1
+@atto_nominal_text_41 = internal constant [6 x i8] c"\70\69\63\6B\65\64", align 1
+@atto_nominal_text_42 = internal constant [7 x i8] c"\70\72\65\73\73\65\64", align 1
+@atto_nominal_text_43 = internal constant [10 x i8] c"\72\65\6D\6F\76\65\5F\61\6C\6C", align 1
+@atto_nominal_text_44 = internal constant [11 x i8] c"\72\65\6D\6F\76\65\5F\64\6F\6E\65", align 1
+@atto_nominal_text_45 = internal constant [8 x i8] c"\73\65\74\74\69\6E\67\73", align 1
+@atto_nominal_text_46 = internal constant [24 x i8] c"\73\68\69\66\74\20\63\6F\75\6E\74\20\6F\75\74\20\6F\66\20\72\61\6E\67\65", align 1
+@atto_nominal_text_47 = internal constant [22 x i8] c"\73\6F\75\72\63\65\20\63\61\6C\6C\61\62\6C\65\20\66\61\69\6C\65\64", align 1
+@atto_nominal_text_48 = internal constant [5 x i8] c"\74\79\70\65\64", align 1
 @atto_v2_nodes_0 = internal constant [40 x i8] c"\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00", align 8
 @atto_v2_edges_0 = internal constant [8 x i8] c"\00\00\00\00\00\00\00\00", align 8
 @atto_v2_layout_0 = internal constant <{ ptr, [8 x i8], ptr, [16 x i8] }> <{ ptr @atto_v2_nodes_0, [8 x i8] c"\01\00\00\00\00\00\00\00", ptr @atto_v2_edges_0, [16 x i8] c"\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00" }>, align 8
@@ -876,7 +877,7 @@ edge0_0:
 edge0_1:
   br label %b1
 b4:
-  %t3 = getelementptr i8, ptr @atto_nominal_text_28, i64 0
+  %t3 = getelementptr i8, ptr @atto_nominal_text_29, i64 0
   %v10 = ptrtoint ptr %t3 to i64
   %v11 = add i64 0, 10
   %v12 = call i64 @ores_string_literal(i64 %v10, i64 %v11)
@@ -1094,7 +1095,7 @@ edge0_0:
 edge0_1:
   br label %b1
 b4:
-  %t3 = getelementptr i8, ptr @atto_nominal_text_27, i64 0
+  %t3 = getelementptr i8, ptr @atto_nominal_text_28, i64 0
   %v9 = ptrtoint ptr %t3 to i64
   %v10 = add i64 0, 11
   %v11 = call i64 @ores_string_literal(i64 %v9, i64 %v10)
@@ -3433,7 +3434,7 @@ edge0_0:
 edge0_1:
   br label %b1
 b4:
-  %t3 = getelementptr i8, ptr @atto_nominal_text_29, i64 0
+  %t3 = getelementptr i8, ptr @atto_nominal_text_30, i64 0
   %v11 = ptrtoint ptr %t3 to i64
   %v12 = add i64 0, 10
   %v13 = call i64 @ores_string_literal(i64 %v11, i64 %v12)
@@ -4894,7 +4895,7 @@ edge32_1:
 b33:
   %t110 = inttoptr i64 %v187 to ptr
   %v191 = load i64, ptr %t110, align 1, !tbaa !2
-  %t111 = getelementptr i8, ptr @atto_nominal_text_26, i64 0
+  %t111 = getelementptr i8, ptr @atto_nominal_text_27, i64 0
   %v192 = ptrtoint ptr %t111 to i64
   %v193 = add i64 0, 4
   %v194 = call i64 @ores_string_literal(i64 %v192, i64 %v193)
@@ -5304,7 +5305,7 @@ edge60_1:
 b61:
   %t199 = inttoptr i64 %v342 to ptr
   %v346 = load i64, ptr %t199, align 1, !tbaa !2
-  %t200 = getelementptr i8, ptr @atto_nominal_text_39, i64 0
+  %t200 = getelementptr i8, ptr @atto_nominal_text_40, i64 0
   %v347 = ptrtoint ptr %t200 to i64
   %v348 = add i64 0, 6
   %v349 = call i64 @ores_string_literal(i64 %v347, i64 %v348)
@@ -5482,7 +5483,7 @@ b66:
 edge66_0:
   br label %b67
 b67:
-  %t244 = getelementptr i8, ptr @atto_nominal_text_31, i64 0
+  %t244 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
   %v397 = ptrtoint ptr %t244 to i64
   %v398 = add i64 0, 6
   %v399 = call i64 @ores_string_literal(i64 %v397, i64 %v398)
@@ -6020,7 +6021,7 @@ edge111_0:
 edge111_1:
   br label %b1
 b109:
-  %t367 = getelementptr i8, ptr @atto_nominal_text_41, i64 0
+  %t367 = getelementptr i8, ptr @atto_nominal_text_42, i64 0
   %v586 = ptrtoint ptr %t367 to i64
   %v587 = add i64 0, 7
   %v588 = call i64 @ores_string_literal(i64 %v586, i64 %v587)
@@ -6172,7 +6173,7 @@ b116:
 edge116_0:
   br label %b117
 b117:
-  %t406 = getelementptr i8, ptr @atto_nominal_text_35, i64 0
+  %t406 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
   %v627 = ptrtoint ptr %t406 to i64
   %v628 = add i64 0, 7
   %v629 = call i64 @ores_string_literal(i64 %v627, i64 %v628)
@@ -6440,7 +6441,7 @@ b139:
 edge139_0:
   br label %b140
 b140:
-  %t470 = getelementptr i8, ptr @atto_nominal_text_40, i64 0
+  %t470 = getelementptr i8, ptr @atto_nominal_text_41, i64 0
   %v713 = ptrtoint ptr %t470 to i64
   %v714 = add i64 0, 6
   %v715 = call i64 @ores_string_literal(i64 %v713, i64 %v714)
@@ -6713,7 +6714,7 @@ b146:
 edge146_0:
   br label %b147
 b147:
-  %t536 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
+  %t536 = getelementptr i8, ptr @atto_nominal_text_48, i64 0
   %v800 = ptrtoint ptr %t536 to i64
   %v801 = add i64 0, 5
   %v802 = call i64 @ores_string_literal(i64 %v800, i64 %v801)
@@ -8574,18 +8575,46 @@ b1:
   ret { i64, i32 } %t24
 }
 
-define internal { i64, i32 } @atto_nominal_function_14(i64 %v2, i64 %v3, i64 %v4, i64 %v5, i64 %v6, i64 %v7) {
+define internal { i64, i32 } @atto_nominal_function_14(i64 %v2, i64 %v3) {
+b0:
+  %v4 = add i64 0, 4294967295
+  %v5 = and i64 %v2, %v4
+  %v6 = add i64 0, 512
+  %t1 = icmp ule i64 %v5, %v6
+  %v7 = zext i1 %t1 to i8
+  %t2 = icmp ne i8 %v7, 0
+  br i1 %t2, label %edge0_0, label %edge0_1
+edge0_0:
+  br label %b4
+edge0_1:
+  br label %b1
+b4:
+  %v8 = add i64 0, 40
+  %v9 = add i32 0, 0
+  %t3 = insertvalue { i64, i32 } poison, i64 %v8, 0
+  %t4 = insertvalue { i64, i32 } %t3, i32 %v9, 1
+  ret { i64, i32 } %t4
+b1:
+  %v10 = add i64 0, 0
+  %v11 = add i32 0, 1
+  %t5 = insertvalue { i64, i32 } poison, i64 %v10, 0
+  %t6 = insertvalue { i64, i32 } %t5, i32 %v11, 1
+  ret { i64, i32 } %t6
+}
+
+define internal { i64, i32 } @atto_nominal_function_15(i64 %v2, i64 %v3, i64 %v4, i64 %v5, i64 %v6, i64 %v7) {
 b0:
   %slot0 = alloca i8, i64 64, align 8
   %slot1 = alloca i8, i64 64, align 8
   %slot2 = alloca i8, i64 64, align 8
   %slot3 = alloca i8, i64 64, align 8
-  %slot4 = alloca i8, i64 8, align 8
+  %slot4 = alloca i8, i64 64, align 8
   %slot5 = alloca i8, i64 8, align 8
-  %slot6 = alloca i8, i64 64, align 8
-  %slot7 = alloca i8, i64 8, align 8
-  %slot8 = alloca i8, i64 64, align 8
+  %slot6 = alloca i8, i64 8, align 8
+  %slot7 = alloca i8, i64 64, align 8
+  %slot8 = alloca i8, i64 8, align 8
   %slot9 = alloca i8, i64 64, align 8
+  %slot10 = alloca i8, i64 64, align 8
   %v8 = add i64 0, 4294967295
   %v9 = and i64 %v2, %v8
   %v10 = add i64 0, 512
@@ -8922,7 +8951,7 @@ b22:
   %v131 = add i64 0, 0
   %v132 = add i64 0, 6
   %v133 = add i64 0, 0
-  %t88 = getelementptr i8, ptr @atto_nominal_text_34, i64 0
+  %t88 = getelementptr i8, ptr @atto_nominal_text_35, i64 0
   %v134 = ptrtoint ptr %t88 to i64
   %v135 = add i64 0, 5
   %v136 = call i64 @ores_string_literal(i64 %v134, i64 %v135)
@@ -9123,7 +9152,7 @@ b33:
   %v204 = add i64 0, 0
   %v205 = add i64 0, 3
   %v206 = add i64 0, 0
-  %t143 = getelementptr i8, ptr @atto_nominal_text_25, i64 0
+  %t143 = getelementptr i8, ptr @atto_nominal_text_26, i64 0
   %v207 = ptrtoint ptr %t143 to i64
   %v208 = add i64 0, 3
   %v209 = call i64 @ores_string_literal(i64 %v207, i64 %v208)
@@ -9347,1531 +9376,1888 @@ edge45_1:
   br label %b1
 b46:
   %v284 = add i64 0, 0
-  %t203 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
-  %v286 = ptrtoint ptr %t203 to i64
-  %v287 = add i64 0, 1
-  %v288 = call i64 @ores_string_literal(i64 %v286, i64 %v287)
-  %v289 = add i64 0, 0
-  %t204 = icmp ne i64 %v288, %v289
-  %v290 = zext i1 %t204 to i8
-  %t205 = icmp ne i8 %v290, 0
+  %v286 = add i64 0, 17
+  %t203 = and i64 %v286, 63
+  %v287 = lshr i64 %v6, %t203
+  %v288 = add i64 0, 131071
+  %v289 = and i64 %v6, %v288
+  %v290 = add i64 0, 0
+  %t204 = icmp ne i64 %v289, %v290
+  %v291 = zext i1 %t204 to i8
+  %t205 = icmp ne i8 %v291, 0
   br i1 %t205, label %edge46_0, label %edge46_1
 edge46_0:
   br label %b47
 edge46_1:
   br label %b1
 b47:
-  %v291 = call i32 @ores_string_region_is_healthy()
-  %v292 = add i32 0, 0
-  %t206 = icmp ne i32 %v291, %v292
-  %v293 = zext i1 %t206 to i8
-  %t207 = icmp ne i8 %v293, 0
-  br i1 %t207, label %edge47_0, label %edge47_1
+  %t206 = inttoptr i64 %v3 to ptr
+  %v292 = load i64, ptr %t206, align 1, !tbaa !2
+  %t207 = icmp ule i64 %v289, %v292
+  %v293 = zext i1 %t207 to i8
+  %t208 = icmp ne i8 %v293, 0
+  br i1 %t208, label %edge47_0, label %edge47_1
 edge47_0:
   br label %b48
 edge47_1:
   br label %b1
 b48:
-  %v294 = call i64 @ores_string_scalar_length(i64 %v288)
-  %v295 = call i32 @ores_string_region_is_healthy()
-  %v296 = add i32 0, 0
-  %t208 = icmp ne i32 %v295, %v296
-  %v297 = zext i1 %t208 to i8
-  %t209 = icmp ne i8 %v297, 0
-  br i1 %t209, label %edge48_0, label %edge48_1
+  %v294 = add i64 0, -1
+  %v295 = add i64 %v289, %v294
+  %v296 = add i64 0, 33328
+  %v297 = add i64 %v3, %v296
+  %v298 = add i64 0, 3
+  %t209 = and i64 %v298, 63
+  %v299 = shl i64 %v295, %t209
+  %v300 = add i64 %v297, %v299
+  %t210 = inttoptr i64 %v300 to ptr
+  %v301 = load i64, ptr %t210, align 1, !tbaa !2
+  %t211 = icmp eq i64 %v287, %v301
+  %v302 = zext i1 %t211 to i8
+  %t212 = icmp ne i8 %v302, 0
+  br i1 %t212, label %edge48_0, label %edge48_1
 edge48_0:
   br label %b49
 edge48_1:
   br label %b1
 b49:
-  %v298 = add i64 0, 0
-  %t210 = icmp ne i64 %v294, %v298
-  %v299 = zext i1 %t210 to i8
-  %t211 = icmp ne i8 %v299, 0
-  br i1 %t211, label %edge49_0, label %edge49_1
+  %v303 = add i64 0, 6
+  %t213 = and i64 %v303, 63
+  %v304 = lshr i64 %v295, %t213
+  %v305 = add i64 0, 48
+  %v306 = add i64 %v3, %v305
+  %v307 = add i64 0, 3
+  %t214 = and i64 %v307, 63
+  %v308 = shl i64 %v304, %t214
+  %v309 = add i64 %v306, %v308
+  %t215 = inttoptr i64 %v309 to ptr
+  %v310 = load i64, ptr %t215, align 1, !tbaa !2
+  %v311 = add i64 0, 560
+  %v312 = add i64 %v3, %v311
+  %v313 = add i64 0, 3
+  %t216 = and i64 %v313, 63
+  %v314 = shl i64 %v295, %t216
+  %v315 = add i64 %v312, %v314
+  %t217 = inttoptr i64 %v315 to ptr
+  %v316 = load i64, ptr %t217, align 1, !tbaa !2
+  %v317 = add i64 0, 0
+  %t218 = icmp ne i64 %v316, %v317
+  %v318 = zext i1 %t218 to i8
+  %t219 = icmp ne i8 %v318, 0
+  br i1 %t219, label %edge49_0, label %edge49_1
 edge49_0:
   br label %b50
 edge49_1:
   br label %b1
 b50:
-  %t212 = inttoptr i64 %v3 to ptr
-  %v300 = load i64, ptr %t212, align 1, !tbaa !2
-  %v301 = add i64 0, 4096
-  %t213 = icmp ult i64 %v300, %v301
-  %v302 = zext i1 %t213 to i8
-  %t214 = icmp ne i8 %v302, 0
-  br i1 %t214, label %edge50_0, label %edge50_1
+  %v319 = call i64 @oreslang_int_array_length(i64 %v310, i64 %v316)
+  %v320 = add i64 0, 1
+  %v321 = add i64 %v2, %v320
+  %t220 = call { i64, i32 } @atto_nominal_function_14(i64 %v321, i64 %v3)
+  %v322 = extractvalue { i64, i32 } %t220, 0
+  %v323 = extractvalue { i64, i32 } %t220, 1
+  %t221 = icmp ne i32 %v323, 0
+  br i1 %t221, label %edge50_0, label %edge50_1
 edge50_0:
-  br label %b51
-edge50_1:
-  br label %b1
-b51:
-  %v303 = add i64 0, 6
-  %t215 = and i64 %v303, 63
-  %v304 = lshr i64 %v300, %t215
-  %v305 = add i64 0, 48
-  %v306 = add i64 %v3, %v305
-  %v307 = add i64 0, 3
-  %t216 = and i64 %v307, 63
-  %v308 = shl i64 %v304, %t216
-  %v309 = add i64 %v306, %v308
-  %v310 = add i64 0, 6
-  %t217 = and i64 %v310, 63
-  %v311 = lshr i64 %v300, %t217
-  %t218 = inttoptr i64 %v3 to ptr
-  %t219 = getelementptr i8, ptr %t218, i64 8
-  %v312 = load i64, ptr %t219, align 1, !tbaa !2
-  %t220 = icmp ult i64 %v311, %v312
-  %v313 = zext i1 %t220 to i8
-  %t221 = icmp ne i8 %v313, 0
-  br i1 %t221, label %edge51_0, label %edge51_1
-edge51_0:
   br label %b52
-edge51_1:
+edge50_1:
+  br label %b51
+b52:
+  %v324 = add i32 0, 2
+  %t222 = icmp eq i32 %v323, %v324
+  %v325 = zext i1 %t222 to i8
+  %t223 = icmp ne i8 %v325, 0
+  br i1 %t223, label %edge52_0, label %edge52_1
+edge52_0:
+  br label %b2
+edge52_1:
   br label %b53
 b53:
-  %v314 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v309)
-  %v315 = add i32 0, 0
-  %t222 = icmp eq i32 %v314, %v315
-  %v316 = zext i1 %t222 to i8
-  %t223 = icmp ne i8 %v316, 0
-  br i1 %t223, label %edge53_0, label %edge53_1
+  %v326 = add i32 0, 3
+  %t224 = icmp eq i32 %v323, %v326
+  %v327 = zext i1 %t224 to i8
+  %t225 = icmp ne i8 %v327, 0
+  br i1 %t225, label %edge53_0, label %edge53_1
 edge53_0:
-  br label %b54
+  br label %b3
 edge53_1:
   br label %b1
-b54:
-  %v317 = add i64 0, 1
-  %v318 = add i64 %v312, %v317
-  %t224 = inttoptr i64 %v3 to ptr
-  %t225 = getelementptr i8, ptr %t224, i64 8
-  store i64 %v318, ptr %t225, align 1, !tbaa !2
-  br label %edge54_0
-edge54_0:
-  br label %b52
-b52:
-  %t226 = inttoptr i64 %v309 to ptr
-  %v319 = load i64, ptr %t226, align 1, !tbaa !2
-  %v320 = add i64 0, 560
-  %v321 = add i64 %v3, %v320
-  %v322 = add i64 0, 3
-  %t227 = and i64 %v322, 63
-  %v323 = shl i64 %v300, %t227
-  %v324 = add i64 %v321, %v323
-  %v325 = call i32 @oreslang_int_array_try_new(i64 %v319, i64 %v324)
-  %v326 = add i32 0, 0
-  %t228 = icmp eq i32 %v325, %v326
-  %v327 = zext i1 %t228 to i8
-  %t229 = icmp ne i8 %v327, 0
-  br i1 %t229, label %edge52_0, label %edge52_1
-edge52_0:
+b51:
+  %t226 = icmp sge i64 %v319, %v322
+  %v328 = zext i1 %t226 to i8
+  %v329 = zext i8 %v328 to i64
+  %t227 = icmp ne i64 %v329, 0
+  br i1 %t227, label %edge51_0, label %edge51_1
+edge51_0:
+  br label %b54
+edge51_1:
   br label %b55
-edge52_1:
-  br label %b1
-b55:
-  %t230 = inttoptr i64 %v324 to ptr
-  %v328 = load i64, ptr %t230, align 1, !tbaa !2
-  %t231 = inttoptr i64 %v3 to ptr
-  %t232 = getelementptr i8, ptr %t231, i64 16
-  %v329 = load i64, ptr %t232, align 1, !tbaa !2
-  %v330 = add i64 0, 33328
-  %v331 = add i64 %v3, %v330
-  %v332 = add i64 0, 3
-  %t233 = and i64 %v332, 63
-  %v333 = shl i64 %v300, %t233
-  %v334 = add i64 %v331, %v333
-  %t234 = inttoptr i64 %v334 to ptr
-  store i64 %v329, ptr %t234, align 1, !tbaa !2
-  %v335 = add i64 0, 1
-  %v336 = add i64 %v300, %v335
-  %t235 = inttoptr i64 %v3 to ptr
-  store i64 %v336, ptr %t235, align 1, !tbaa !2
-  %v337 = add i64 0, 17
-  %t236 = and i64 %v337, 63
-  %v338 = shl i64 %v329, %t236
-  %v339 = or i64 %v338, %v336
-  %v340 = add i64 0, 17
-  %t237 = and i64 %v340, 63
-  %v341 = lshr i64 %v339, %t237
-  %v342 = add i64 0, 131071
-  %v343 = and i64 %v339, %v342
-  %v344 = add i64 0, 0
-  %t238 = icmp ne i64 %v343, %v344
-  %v345 = zext i1 %t238 to i8
-  %t239 = icmp ne i8 %v345, 0
-  br i1 %t239, label %edge55_0, label %edge55_1
-edge55_0:
-  br label %b56
-edge55_1:
-  br label %b1
-b56:
-  %t240 = inttoptr i64 %v3 to ptr
-  %v346 = load i64, ptr %t240, align 1, !tbaa !2
-  %t241 = icmp ule i64 %v343, %v346
-  %v347 = zext i1 %t241 to i8
-  %t242 = icmp ne i8 %v347, 0
-  br i1 %t242, label %edge56_0, label %edge56_1
-edge56_0:
+b54:
+  %v330 = add i64 0, 2
+  %v331 = add i64 0, 0
+  %t228 = getelementptr i8, ptr @atto_nominal_text_24, i64 0
+  %v332 = ptrtoint ptr %t228 to i64
+  %v333 = add i64 0, 48
+  %v334 = call i64 @ores_string_literal(i64 %v332, i64 %v333)
+  %v335 = add i64 0, 0
+  %t229 = icmp ne i64 %v334, %v335
+  %v336 = zext i1 %t229 to i8
+  %t230 = icmp ne i8 %v336, 0
+  br i1 %t230, label %edge54_0, label %edge54_1
+edge54_0:
   br label %b57
-edge56_1:
+edge54_1:
   br label %b1
 b57:
-  %v348 = add i64 0, -1
-  %v349 = add i64 %v343, %v348
-  %v350 = add i64 0, 33328
-  %v351 = add i64 %v3, %v350
-  %v352 = add i64 0, 3
-  %t243 = and i64 %v352, 63
-  %v353 = shl i64 %v349, %t243
-  %v354 = add i64 %v351, %v353
-  %t244 = inttoptr i64 %v354 to ptr
-  %v355 = load i64, ptr %t244, align 1, !tbaa !2
-  %t245 = icmp eq i64 %v341, %v355
-  %v356 = zext i1 %t245 to i8
-  %t246 = icmp ne i8 %v356, 0
-  br i1 %t246, label %edge57_0, label %edge57_1
+  %v337 = call i32 @ores_string_region_is_healthy()
+  %v338 = add i32 0, 0
+  %t231 = icmp ne i32 %v337, %v338
+  %v339 = zext i1 %t231 to i8
+  %t232 = icmp ne i8 %v339, 0
+  br i1 %t232, label %edge57_0, label %edge57_1
 edge57_0:
   br label %b58
 edge57_1:
   br label %b1
 b58:
-  %v357 = add i64 0, 6
-  %t247 = and i64 %v357, 63
-  %v358 = lshr i64 %v349, %t247
-  %v359 = add i64 0, 48
-  %v360 = add i64 %v3, %v359
-  %v361 = add i64 0, 3
-  %t248 = and i64 %v361, 63
-  %v362 = shl i64 %v358, %t248
-  %v363 = add i64 %v360, %v362
-  %t249 = inttoptr i64 %v363 to ptr
-  %v364 = load i64, ptr %t249, align 1, !tbaa !2
-  %v365 = add i64 0, 560
-  %v366 = add i64 %v3, %v365
-  %v367 = add i64 0, 3
-  %t250 = and i64 %v367, 63
-  %v368 = shl i64 %v349, %t250
-  %v369 = add i64 %v366, %v368
-  %t251 = inttoptr i64 %v369 to ptr
-  %v370 = load i64, ptr %t251, align 1, !tbaa !2
-  %v371 = add i64 0, 0
-  %t252 = icmp ne i64 %v370, %v371
-  %v372 = zext i1 %t252 to i8
-  %t253 = icmp ne i8 %v372, 0
-  br i1 %t253, label %edge58_0, label %edge58_1
+  %t233 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v340 = ptrtoint ptr %t233 to i64
+  %v341 = add i64 0, 0
+  %v342 = call i64 @ores_string_literal(i64 %v340, i64 %v341)
+  %v343 = add i64 0, 0
+  %t234 = icmp ne i64 %v342, %v343
+  %v344 = zext i1 %t234 to i8
+  %t235 = icmp ne i8 %v344, 0
+  br i1 %t235, label %edge58_0, label %edge58_1
 edge58_0:
   br label %b59
 edge58_1:
   br label %b1
 b59:
-  %t254 = inttoptr i64 %v3 to ptr
-  %t255 = getelementptr i8, ptr %t254, i64 40
-  %v373 = load i64, ptr %t255, align 1, !tbaa !2
-  %v374 = add i64 0, 0
-  %t256 = icmp eq i64 %v373, %v374
-  %v375 = zext i1 %t256 to i8
-  %v376 = add i64 0, 17
-  %t257 = and i64 %v376, 63
-  %v377 = lshr i64 %v339, %t257
-  %t258 = inttoptr i64 %v3 to ptr
-  %t259 = getelementptr i8, ptr %t258, i64 66120
-  %v378 = load i64, ptr %t259, align 1, !tbaa !2
-  %t260 = icmp uge i64 %v377, %v378
-  %v379 = zext i1 %t260 to i8
-  %v380 = or i8 %v375, %v379
-  %t261 = icmp ne i8 %v380, 0
-  br i1 %t261, label %edge59_0, label %edge59_1
+  %v345 = call i32 @ores_string_region_is_healthy()
+  %v346 = add i32 0, 0
+  %t236 = icmp ne i32 %v345, %v346
+  %v347 = zext i1 %t236 to i8
+  %t237 = icmp ne i8 %v347, 0
+  br i1 %t237, label %edge59_0, label %edge59_1
 edge59_0:
   br label %b60
 edge59_1:
   br label %b1
 b60:
-  %v381 = call i32 @ores_string_split_literal(i64 %v364, i64 %v370, i64 %v5, i64 %v288)
-  %v382 = add i32 0, 0
-  %t262 = icmp eq i32 %v381, %v382
-  %v383 = zext i1 %t262 to i8
-  %t263 = icmp ne i8 %v383, 0
-  br i1 %t263, label %edge60_0, label %edge60_1
+  %v348 = add i64 0, 0
+  %v349 = add i64 0, 0
+  %v350 = add i64 0, 0
+  %t238 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v351 = ptrtoint ptr %t238 to i64
+  %v352 = add i64 0, 0
+  %v353 = call i64 @ores_string_literal(i64 %v351, i64 %v352)
+  %v354 = add i64 0, 0
+  %t239 = icmp ne i64 %v353, %v354
+  %v355 = zext i1 %t239 to i8
+  %t240 = icmp ne i8 %v355, 0
+  br i1 %t240, label %edge60_0, label %edge60_1
 edge60_0:
   br label %b61
 edge60_1:
   br label %b1
 b61:
-  %v384 = add i64 0, 0
-  br label %edge61_0
+  %v356 = call i32 @ores_string_region_is_healthy()
+  %v357 = add i32 0, 0
+  %t241 = icmp ne i32 %v356, %v357
+  %v358 = zext i1 %t241 to i8
+  %t242 = icmp ne i8 %v358, 0
+  br i1 %t242, label %edge61_0, label %edge61_1
 edge61_0:
   br label %b62
+edge61_1:
+  br label %b1
 b62:
-  %v385 = phi i64 [ %v384, %edge61_0 ], [ %v771, %edge122_0 ]
-  %v387 = add i64 0, 17
-  %t264 = and i64 %v387, 63
-  %v388 = lshr i64 %v6, %t264
-  %v389 = add i64 0, 131071
-  %v390 = and i64 %v6, %v389
-  %v391 = add i64 0, 0
-  %t265 = icmp ne i64 %v390, %v391
-  %v392 = zext i1 %t265 to i8
-  %t266 = icmp ne i8 %v392, 0
-  br i1 %t266, label %edge62_0, label %edge62_1
+  %t243 = getelementptr i8, ptr %slot3, i64 0
+  %v359 = ptrtoint ptr %t243 to i64
+  %t244 = inttoptr i64 %v359 to ptr
+  store i64 %v330, ptr %t244, align 1, !tbaa !2
+  %t245 = inttoptr i64 %v359 to ptr
+  %t246 = getelementptr i8, ptr %t245, i64 8
+  store i64 %v331, ptr %t246, align 1, !tbaa !2
+  %t247 = inttoptr i64 %v359 to ptr
+  %t248 = getelementptr i8, ptr %t247, i64 16
+  store i64 %v334, ptr %t248, align 1, !tbaa !2
+  %t249 = inttoptr i64 %v359 to ptr
+  %t250 = getelementptr i8, ptr %t249, i64 24
+  store i64 %v342, ptr %t250, align 1, !tbaa !2
+  %t251 = inttoptr i64 %v359 to ptr
+  %t252 = getelementptr i8, ptr %t251, i64 32
+  store i64 %v348, ptr %t252, align 1, !tbaa !2
+  %t253 = inttoptr i64 %v359 to ptr
+  %t254 = getelementptr i8, ptr %t253, i64 40
+  store i64 %v349, ptr %t254, align 1, !tbaa !2
+  %t255 = inttoptr i64 %v359 to ptr
+  %t256 = getelementptr i8, ptr %t255, i64 48
+  store i64 %v350, ptr %t256, align 1, !tbaa !2
+  %t257 = inttoptr i64 %v359 to ptr
+  %t258 = getelementptr i8, ptr %t257, i64 56
+  store i64 %v353, ptr %t258, align 1, !tbaa !2
+  %v360 = add i64 0, 134217729
+  %v361 = add i64 0, 8
+  %v362 = call i64 @ores_record_new(i64 %v360, i64 %v361, i64 %v359)
+  %v363 = add i64 0, 0
+  %t259 = icmp ne i64 %v362, %v363
+  %v364 = zext i1 %t259 to i8
+  %t260 = icmp ne i8 %v364, 0
+  br i1 %t260, label %edge62_0, label %edge62_1
 edge62_0:
-  br label %b65
+  br label %b63
 edge62_1:
   br label %b1
+b63:
+  %v365 = add i64 0, 17
+  %t261 = and i64 %v365, 63
+  %v366 = lshr i64 %v51, %t261
+  %v367 = add i64 0, 131071
+  %v368 = and i64 %v51, %v367
+  %v369 = add i64 0, 0
+  %t262 = icmp ne i64 %v368, %v369
+  %v370 = zext i1 %t262 to i8
+  %t263 = icmp ne i8 %v370, 0
+  br i1 %t263, label %edge63_0, label %edge63_1
+edge63_0:
+  br label %b64
+edge63_1:
+  br label %b1
+b64:
+  %t264 = inttoptr i64 %v3 to ptr
+  %v371 = load i64, ptr %t264, align 1, !tbaa !2
+  %t265 = icmp ule i64 %v368, %v371
+  %v372 = zext i1 %t265 to i8
+  %t266 = icmp ne i8 %v372, 0
+  br i1 %t266, label %edge64_0, label %edge64_1
+edge64_0:
+  br label %b65
+edge64_1:
+  br label %b1
 b65:
-  %t267 = inttoptr i64 %v3 to ptr
-  %v393 = load i64, ptr %t267, align 1, !tbaa !2
-  %t268 = icmp ule i64 %v390, %v393
-  %v394 = zext i1 %t268 to i8
-  %t269 = icmp ne i8 %v394, 0
-  br i1 %t269, label %edge65_0, label %edge65_1
+  %v373 = add i64 0, -1
+  %v374 = add i64 %v368, %v373
+  %v375 = add i64 0, 33328
+  %v376 = add i64 %v3, %v375
+  %v377 = add i64 0, 3
+  %t267 = and i64 %v377, 63
+  %v378 = shl i64 %v374, %t267
+  %v379 = add i64 %v376, %v378
+  %t268 = inttoptr i64 %v379 to ptr
+  %v380 = load i64, ptr %t268, align 1, !tbaa !2
+  %t269 = icmp eq i64 %v366, %v380
+  %v381 = zext i1 %t269 to i8
+  %t270 = icmp ne i8 %v381, 0
+  br i1 %t270, label %edge65_0, label %edge65_1
 edge65_0:
   br label %b66
 edge65_1:
   br label %b1
 b66:
-  %v395 = add i64 0, -1
-  %v396 = add i64 %v390, %v395
-  %v397 = add i64 0, 33328
-  %v398 = add i64 %v3, %v397
-  %v399 = add i64 0, 3
-  %t270 = and i64 %v399, 63
-  %v400 = shl i64 %v396, %t270
-  %v401 = add i64 %v398, %v400
-  %t271 = inttoptr i64 %v401 to ptr
-  %v402 = load i64, ptr %t271, align 1, !tbaa !2
-  %t272 = icmp eq i64 %v388, %v402
-  %v403 = zext i1 %t272 to i8
-  %t273 = icmp ne i8 %v403, 0
-  br i1 %t273, label %edge66_0, label %edge66_1
+  %v382 = add i64 0, 6
+  %t271 = and i64 %v382, 63
+  %v383 = lshr i64 %v374, %t271
+  %v384 = add i64 0, 48
+  %v385 = add i64 %v3, %v384
+  %v386 = add i64 0, 3
+  %t272 = and i64 %v386, 63
+  %v387 = shl i64 %v383, %t272
+  %v388 = add i64 %v385, %v387
+  %t273 = inttoptr i64 %v388 to ptr
+  %v389 = load i64, ptr %t273, align 1, !tbaa !2
+  %v390 = add i64 0, 560
+  %v391 = add i64 %v3, %v390
+  %v392 = add i64 0, 3
+  %t274 = and i64 %v392, 63
+  %v393 = shl i64 %v374, %t274
+  %v394 = add i64 %v391, %v393
+  %t275 = inttoptr i64 %v394 to ptr
+  %v395 = load i64, ptr %t275, align 1, !tbaa !2
+  %v396 = add i64 0, 0
+  %t276 = icmp ne i64 %v395, %v396
+  %v397 = zext i1 %t276 to i8
+  %t277 = icmp ne i8 %v397, 0
+  br i1 %t277, label %edge66_0, label %edge66_1
 edge66_0:
   br label %b67
 edge66_1:
   br label %b1
 b67:
-  %v404 = add i64 0, 6
-  %t274 = and i64 %v404, 63
-  %v405 = lshr i64 %v396, %t274
-  %v406 = add i64 0, 48
-  %v407 = add i64 %v3, %v406
-  %v408 = add i64 0, 3
-  %t275 = and i64 %v408, 63
-  %v409 = shl i64 %v405, %t275
-  %v410 = add i64 %v407, %v409
-  %t276 = inttoptr i64 %v410 to ptr
-  %v411 = load i64, ptr %t276, align 1, !tbaa !2
-  %v412 = add i64 0, 560
-  %v413 = add i64 %v3, %v412
-  %v414 = add i64 0, 3
-  %t277 = and i64 %v414, 63
-  %v415 = shl i64 %v396, %t277
-  %v416 = add i64 %v413, %v415
-  %t278 = inttoptr i64 %v416 to ptr
-  %v417 = load i64, ptr %t278, align 1, !tbaa !2
-  %v418 = add i64 0, 0
-  %t279 = icmp ne i64 %v417, %v418
-  %v419 = zext i1 %t279 to i8
-  %t280 = icmp ne i8 %v419, 0
-  br i1 %t280, label %edge67_0, label %edge67_1
+  %t278 = inttoptr i64 %v3 to ptr
+  %t279 = getelementptr i8, ptr %t278, i64 40
+  %v398 = load i64, ptr %t279, align 1, !tbaa !2
+  %v399 = add i64 0, 0
+  %t280 = icmp eq i64 %v398, %v399
+  %v400 = zext i1 %t280 to i8
+  %v401 = add i64 0, 17
+  %t281 = and i64 %v401, 63
+  %v402 = lshr i64 %v51, %t281
+  %t282 = inttoptr i64 %v3 to ptr
+  %t283 = getelementptr i8, ptr %t282, i64 66120
+  %v403 = load i64, ptr %t283, align 1, !tbaa !2
+  %t284 = icmp uge i64 %v402, %v403
+  %v404 = zext i1 %t284 to i8
+  %v405 = or i8 %v400, %v404
+  %t285 = icmp ne i8 %v405, 0
+  br i1 %t285, label %edge67_0, label %edge67_1
 edge67_0:
   br label %b68
 edge67_1:
   br label %b1
 b68:
-  %v420 = call i64 @oreslang_int_array_length(i64 %v411, i64 %v417)
-  %t281 = icmp slt i64 %v385, %v420
-  %v421 = zext i1 %t281 to i8
-  %v422 = zext i8 %v421 to i64
-  %t282 = icmp ne i64 %v422, 0
-  br i1 %t282, label %edge68_0, label %edge68_1
+  %v406 = call i32 @oreslang_int_array_try_add(i64 %v389, i64 %v395, i64 %v362)
+  %v407 = add i32 0, 0
+  %t286 = icmp eq i32 %v406, %v407
+  %v408 = zext i1 %t286 to i8
+  %t287 = icmp ne i8 %v408, 0
+  br i1 %t287, label %edge68_0, label %edge68_1
 edge68_0:
-  br label %b63
+  br label %b69
 edge68_1:
-  br label %b64
-b63:
-  %v424 = add i64 0, 0
-  %v425 = add i64 0, 2
-  %t283 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v426 = ptrtoint ptr %t283 to i64
-  %v427 = add i64 0, 0
-  %v428 = call i64 @ores_string_literal(i64 %v426, i64 %v427)
-  %v429 = add i64 0, 0
-  %t284 = icmp ne i64 %v428, %v429
-  %v430 = zext i1 %t284 to i8
-  %t285 = icmp ne i8 %v430, 0
-  br i1 %t285, label %edge63_0, label %edge63_1
-edge63_0:
+  br label %b1
+b69:
+  %v409 = add i64 0, 0
+  br label %edge69_0
+edge69_0:
+  br label %b56
+b55:
+  br label %edge55_0
+edge55_0:
+  br label %b56
+b56:
+  %t288 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
+  %v412 = ptrtoint ptr %t288 to i64
+  %v413 = add i64 0, 1
+  %v414 = call i64 @ores_string_literal(i64 %v412, i64 %v413)
+  %v415 = add i64 0, 0
+  %t289 = icmp ne i64 %v414, %v415
+  %v416 = zext i1 %t289 to i8
+  %t290 = icmp ne i8 %v416, 0
+  br i1 %t290, label %edge56_0, label %edge56_1
+edge56_0:
   br label %b70
-edge63_1:
+edge56_1:
   br label %b1
 b70:
-  %v431 = call i32 @ores_string_region_is_healthy()
-  %v432 = add i32 0, 0
-  %t286 = icmp ne i32 %v431, %v432
-  %v433 = zext i1 %t286 to i8
-  %t287 = icmp ne i8 %v433, 0
-  br i1 %t287, label %edge70_0, label %edge70_1
+  %v417 = call i32 @ores_string_region_is_healthy()
+  %v418 = add i32 0, 0
+  %t291 = icmp ne i32 %v417, %v418
+  %v419 = zext i1 %t291 to i8
+  %t292 = icmp ne i8 %v419, 0
+  br i1 %t292, label %edge70_0, label %edge70_1
 edge70_0:
   br label %b71
 edge70_1:
   br label %b1
 b71:
-  %t288 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v434 = ptrtoint ptr %t288 to i64
-  %v435 = add i64 0, 0
-  %v436 = call i64 @ores_string_literal(i64 %v434, i64 %v435)
-  %v437 = add i64 0, 0
-  %t289 = icmp ne i64 %v436, %v437
-  %v438 = zext i1 %t289 to i8
-  %t290 = icmp ne i8 %v438, 0
-  br i1 %t290, label %edge71_0, label %edge71_1
+  %v420 = call i64 @ores_string_scalar_length(i64 %v414)
+  %v421 = call i32 @ores_string_region_is_healthy()
+  %v422 = add i32 0, 0
+  %t293 = icmp ne i32 %v421, %v422
+  %v423 = zext i1 %t293 to i8
+  %t294 = icmp ne i8 %v423, 0
+  br i1 %t294, label %edge71_0, label %edge71_1
 edge71_0:
   br label %b72
 edge71_1:
   br label %b1
 b72:
-  %v439 = call i32 @ores_string_region_is_healthy()
-  %v440 = add i32 0, 0
-  %t291 = icmp ne i32 %v439, %v440
-  %v441 = zext i1 %t291 to i8
-  %t292 = icmp ne i8 %v441, 0
-  br i1 %t292, label %edge72_0, label %edge72_1
+  %v424 = add i64 0, 0
+  %t295 = icmp ne i64 %v420, %v424
+  %v425 = zext i1 %t295 to i8
+  %t296 = icmp ne i8 %v425, 0
+  br i1 %t296, label %edge72_0, label %edge72_1
 edge72_0:
   br label %b73
 edge72_1:
   br label %b1
 b73:
-  %v442 = add i64 0, 0
-  %v443 = add i64 0, 0
-  %v444 = add i64 0, 0
-  %t293 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v445 = ptrtoint ptr %t293 to i64
-  %v446 = add i64 0, 0
-  %v447 = call i64 @ores_string_literal(i64 %v445, i64 %v446)
-  %v448 = add i64 0, 0
-  %t294 = icmp ne i64 %v447, %v448
-  %v449 = zext i1 %t294 to i8
-  %t295 = icmp ne i8 %v449, 0
-  br i1 %t295, label %edge73_0, label %edge73_1
+  %t297 = inttoptr i64 %v3 to ptr
+  %v426 = load i64, ptr %t297, align 1, !tbaa !2
+  %v427 = add i64 0, 4096
+  %t298 = icmp ult i64 %v426, %v427
+  %v428 = zext i1 %t298 to i8
+  %t299 = icmp ne i8 %v428, 0
+  br i1 %t299, label %edge73_0, label %edge73_1
 edge73_0:
   br label %b74
 edge73_1:
   br label %b1
 b74:
-  %v450 = call i32 @ores_string_region_is_healthy()
-  %v451 = add i32 0, 0
-  %t296 = icmp ne i32 %v450, %v451
-  %v452 = zext i1 %t296 to i8
-  %t297 = icmp ne i8 %v452, 0
-  br i1 %t297, label %edge74_0, label %edge74_1
+  %v429 = add i64 0, 6
+  %t300 = and i64 %v429, 63
+  %v430 = lshr i64 %v426, %t300
+  %v431 = add i64 0, 48
+  %v432 = add i64 %v3, %v431
+  %v433 = add i64 0, 3
+  %t301 = and i64 %v433, 63
+  %v434 = shl i64 %v430, %t301
+  %v435 = add i64 %v432, %v434
+  %v436 = add i64 0, 6
+  %t302 = and i64 %v436, 63
+  %v437 = lshr i64 %v426, %t302
+  %t303 = inttoptr i64 %v3 to ptr
+  %t304 = getelementptr i8, ptr %t303, i64 8
+  %v438 = load i64, ptr %t304, align 1, !tbaa !2
+  %t305 = icmp ult i64 %v437, %v438
+  %v439 = zext i1 %t305 to i8
+  %t306 = icmp ne i8 %v439, 0
+  br i1 %t306, label %edge74_0, label %edge74_1
 edge74_0:
   br label %b75
 edge74_1:
-  br label %b1
-b75:
-  %t298 = getelementptr i8, ptr %slot3, i64 0
-  %v453 = ptrtoint ptr %t298 to i64
-  %t299 = inttoptr i64 %v453 to ptr
-  store i64 %v424, ptr %t299, align 1, !tbaa !2
-  %t300 = inttoptr i64 %v453 to ptr
-  %t301 = getelementptr i8, ptr %t300, i64 8
-  store i64 %v425, ptr %t301, align 1, !tbaa !2
-  %t302 = inttoptr i64 %v453 to ptr
-  %t303 = getelementptr i8, ptr %t302, i64 16
-  store i64 %v428, ptr %t303, align 1, !tbaa !2
-  %t304 = inttoptr i64 %v453 to ptr
-  %t305 = getelementptr i8, ptr %t304, i64 24
-  store i64 %v436, ptr %t305, align 1, !tbaa !2
-  %t306 = inttoptr i64 %v453 to ptr
-  %t307 = getelementptr i8, ptr %t306, i64 32
-  store i64 %v442, ptr %t307, align 1, !tbaa !2
-  %t308 = inttoptr i64 %v453 to ptr
-  %t309 = getelementptr i8, ptr %t308, i64 40
-  store i64 %v443, ptr %t309, align 1, !tbaa !2
-  %t310 = inttoptr i64 %v453 to ptr
-  %t311 = getelementptr i8, ptr %t310, i64 48
-  store i64 %v444, ptr %t311, align 1, !tbaa !2
-  %t312 = inttoptr i64 %v453 to ptr
-  %t313 = getelementptr i8, ptr %t312, i64 56
-  store i64 %v447, ptr %t313, align 1, !tbaa !2
-  %v454 = add i64 0, 134217729
-  %v455 = add i64 0, 8
-  %v456 = call i64 @ores_record_new(i64 %v454, i64 %v455, i64 %v453)
-  %v457 = add i64 0, 0
-  %t314 = icmp ne i64 %v456, %v457
-  %v458 = zext i1 %t314 to i8
-  %t315 = icmp ne i8 %v458, 0
-  br i1 %t315, label %edge75_0, label %edge75_1
-edge75_0:
   br label %b76
-edge75_1:
-  br label %b1
 b76:
-  %v459 = add i64 0, 17
-  %t316 = and i64 %v459, 63
-  %v460 = lshr i64 %v51, %t316
-  %v461 = add i64 0, 131071
-  %v462 = and i64 %v51, %v461
-  %v463 = add i64 0, 0
-  %t317 = icmp ne i64 %v462, %v463
-  %v464 = zext i1 %t317 to i8
-  %t318 = icmp ne i8 %v464, 0
-  br i1 %t318, label %edge76_0, label %edge76_1
+  %v440 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v435)
+  %v441 = add i32 0, 0
+  %t307 = icmp eq i32 %v440, %v441
+  %v442 = zext i1 %t307 to i8
+  %t308 = icmp ne i8 %v442, 0
+  br i1 %t308, label %edge76_0, label %edge76_1
 edge76_0:
   br label %b77
 edge76_1:
   br label %b1
 b77:
-  %t319 = inttoptr i64 %v3 to ptr
-  %v465 = load i64, ptr %t319, align 1, !tbaa !2
-  %t320 = icmp ule i64 %v462, %v465
-  %v466 = zext i1 %t320 to i8
-  %t321 = icmp ne i8 %v466, 0
-  br i1 %t321, label %edge77_0, label %edge77_1
+  %v443 = add i64 0, 1
+  %v444 = add i64 %v438, %v443
+  %t309 = inttoptr i64 %v3 to ptr
+  %t310 = getelementptr i8, ptr %t309, i64 8
+  store i64 %v444, ptr %t310, align 1, !tbaa !2
+  br label %edge77_0
 edge77_0:
+  br label %b75
+b75:
+  %t311 = inttoptr i64 %v435 to ptr
+  %v445 = load i64, ptr %t311, align 1, !tbaa !2
+  %v446 = add i64 0, 560
+  %v447 = add i64 %v3, %v446
+  %v448 = add i64 0, 3
+  %t312 = and i64 %v448, 63
+  %v449 = shl i64 %v426, %t312
+  %v450 = add i64 %v447, %v449
+  %v451 = call i32 @oreslang_int_array_try_new(i64 %v445, i64 %v450)
+  %v452 = add i32 0, 0
+  %t313 = icmp eq i32 %v451, %v452
+  %v453 = zext i1 %t313 to i8
+  %t314 = icmp ne i8 %v453, 0
+  br i1 %t314, label %edge75_0, label %edge75_1
+edge75_0:
   br label %b78
-edge77_1:
+edge75_1:
   br label %b1
 b78:
-  %v467 = add i64 0, -1
-  %v468 = add i64 %v462, %v467
-  %v469 = add i64 0, 33328
-  %v470 = add i64 %v3, %v469
-  %v471 = add i64 0, 3
-  %t322 = and i64 %v471, 63
-  %v472 = shl i64 %v468, %t322
-  %v473 = add i64 %v470, %v472
-  %t323 = inttoptr i64 %v473 to ptr
-  %v474 = load i64, ptr %t323, align 1, !tbaa !2
-  %t324 = icmp eq i64 %v460, %v474
-  %v475 = zext i1 %t324 to i8
-  %t325 = icmp ne i8 %v475, 0
-  br i1 %t325, label %edge78_0, label %edge78_1
+  %t315 = inttoptr i64 %v450 to ptr
+  %v454 = load i64, ptr %t315, align 1, !tbaa !2
+  %t316 = inttoptr i64 %v3 to ptr
+  %t317 = getelementptr i8, ptr %t316, i64 16
+  %v455 = load i64, ptr %t317, align 1, !tbaa !2
+  %v456 = add i64 0, 33328
+  %v457 = add i64 %v3, %v456
+  %v458 = add i64 0, 3
+  %t318 = and i64 %v458, 63
+  %v459 = shl i64 %v426, %t318
+  %v460 = add i64 %v457, %v459
+  %t319 = inttoptr i64 %v460 to ptr
+  store i64 %v455, ptr %t319, align 1, !tbaa !2
+  %v461 = add i64 0, 1
+  %v462 = add i64 %v426, %v461
+  %t320 = inttoptr i64 %v3 to ptr
+  store i64 %v462, ptr %t320, align 1, !tbaa !2
+  %v463 = add i64 0, 17
+  %t321 = and i64 %v463, 63
+  %v464 = shl i64 %v455, %t321
+  %v465 = or i64 %v464, %v462
+  %v466 = add i64 0, 17
+  %t322 = and i64 %v466, 63
+  %v467 = lshr i64 %v465, %t322
+  %v468 = add i64 0, 131071
+  %v469 = and i64 %v465, %v468
+  %v470 = add i64 0, 0
+  %t323 = icmp ne i64 %v469, %v470
+  %v471 = zext i1 %t323 to i8
+  %t324 = icmp ne i8 %v471, 0
+  br i1 %t324, label %edge78_0, label %edge78_1
 edge78_0:
   br label %b79
 edge78_1:
   br label %b1
 b79:
-  %v476 = add i64 0, 6
-  %t326 = and i64 %v476, 63
-  %v477 = lshr i64 %v468, %t326
-  %v478 = add i64 0, 48
-  %v479 = add i64 %v3, %v478
-  %v480 = add i64 0, 3
-  %t327 = and i64 %v480, 63
-  %v481 = shl i64 %v477, %t327
-  %v482 = add i64 %v479, %v481
-  %t328 = inttoptr i64 %v482 to ptr
-  %v483 = load i64, ptr %t328, align 1, !tbaa !2
-  %v484 = add i64 0, 560
-  %v485 = add i64 %v3, %v484
-  %v486 = add i64 0, 3
-  %t329 = and i64 %v486, 63
-  %v487 = shl i64 %v468, %t329
-  %v488 = add i64 %v485, %v487
-  %t330 = inttoptr i64 %v488 to ptr
-  %v489 = load i64, ptr %t330, align 1, !tbaa !2
-  %v490 = add i64 0, 0
-  %t331 = icmp ne i64 %v489, %v490
-  %v491 = zext i1 %t331 to i8
-  %t332 = icmp ne i8 %v491, 0
-  br i1 %t332, label %edge79_0, label %edge79_1
+  %t325 = inttoptr i64 %v3 to ptr
+  %v472 = load i64, ptr %t325, align 1, !tbaa !2
+  %t326 = icmp ule i64 %v469, %v472
+  %v473 = zext i1 %t326 to i8
+  %t327 = icmp ne i8 %v473, 0
+  br i1 %t327, label %edge79_0, label %edge79_1
 edge79_0:
   br label %b80
 edge79_1:
   br label %b1
 b80:
-  %t333 = inttoptr i64 %v3 to ptr
-  %t334 = getelementptr i8, ptr %t333, i64 40
-  %v492 = load i64, ptr %t334, align 1, !tbaa !2
-  %v493 = add i64 0, 0
-  %t335 = icmp eq i64 %v492, %v493
-  %v494 = zext i1 %t335 to i8
-  %v495 = add i64 0, 17
-  %t336 = and i64 %v495, 63
-  %v496 = lshr i64 %v51, %t336
-  %t337 = inttoptr i64 %v3 to ptr
-  %t338 = getelementptr i8, ptr %t337, i64 66120
-  %v497 = load i64, ptr %t338, align 1, !tbaa !2
-  %t339 = icmp uge i64 %v496, %v497
-  %v498 = zext i1 %t339 to i8
-  %v499 = or i8 %v494, %v498
-  %t340 = icmp ne i8 %v499, 0
-  br i1 %t340, label %edge80_0, label %edge80_1
+  %v474 = add i64 0, -1
+  %v475 = add i64 %v469, %v474
+  %v476 = add i64 0, 33328
+  %v477 = add i64 %v3, %v476
+  %v478 = add i64 0, 3
+  %t328 = and i64 %v478, 63
+  %v479 = shl i64 %v475, %t328
+  %v480 = add i64 %v477, %v479
+  %t329 = inttoptr i64 %v480 to ptr
+  %v481 = load i64, ptr %t329, align 1, !tbaa !2
+  %t330 = icmp eq i64 %v467, %v481
+  %v482 = zext i1 %t330 to i8
+  %t331 = icmp ne i8 %v482, 0
+  br i1 %t331, label %edge80_0, label %edge80_1
 edge80_0:
   br label %b81
 edge80_1:
   br label %b1
 b81:
-  %v500 = call i32 @oreslang_int_array_try_add(i64 %v483, i64 %v489, i64 %v456)
-  %v501 = add i32 0, 0
-  %t341 = icmp eq i32 %v500, %v501
-  %v502 = zext i1 %t341 to i8
-  %t342 = icmp ne i8 %v502, 0
-  br i1 %t342, label %edge81_0, label %edge81_1
+  %v483 = add i64 0, 6
+  %t332 = and i64 %v483, 63
+  %v484 = lshr i64 %v475, %t332
+  %v485 = add i64 0, 48
+  %v486 = add i64 %v3, %v485
+  %v487 = add i64 0, 3
+  %t333 = and i64 %v487, 63
+  %v488 = shl i64 %v484, %t333
+  %v489 = add i64 %v486, %v488
+  %t334 = inttoptr i64 %v489 to ptr
+  %v490 = load i64, ptr %t334, align 1, !tbaa !2
+  %v491 = add i64 0, 560
+  %v492 = add i64 %v3, %v491
+  %v493 = add i64 0, 3
+  %t335 = and i64 %v493, 63
+  %v494 = shl i64 %v475, %t335
+  %v495 = add i64 %v492, %v494
+  %t336 = inttoptr i64 %v495 to ptr
+  %v496 = load i64, ptr %t336, align 1, !tbaa !2
+  %v497 = add i64 0, 0
+  %t337 = icmp ne i64 %v496, %v497
+  %v498 = zext i1 %t337 to i8
+  %t338 = icmp ne i8 %v498, 0
+  br i1 %t338, label %edge81_0, label %edge81_1
 edge81_0:
   br label %b82
 edge81_1:
   br label %b1
 b82:
-  %v503 = add i64 0, 0
-  %v504 = add i64 0, 17
-  %t343 = and i64 %v504, 63
-  %v505 = lshr i64 %v6, %t343
-  %v506 = add i64 0, 131071
-  %v507 = and i64 %v6, %v506
-  %v508 = add i64 0, 0
-  %t344 = icmp ne i64 %v507, %v508
-  %v509 = zext i1 %t344 to i8
-  %t345 = icmp ne i8 %v509, 0
-  br i1 %t345, label %edge82_0, label %edge82_1
+  %t339 = inttoptr i64 %v3 to ptr
+  %t340 = getelementptr i8, ptr %t339, i64 40
+  %v499 = load i64, ptr %t340, align 1, !tbaa !2
+  %v500 = add i64 0, 0
+  %t341 = icmp eq i64 %v499, %v500
+  %v501 = zext i1 %t341 to i8
+  %v502 = add i64 0, 17
+  %t342 = and i64 %v502, 63
+  %v503 = lshr i64 %v465, %t342
+  %t343 = inttoptr i64 %v3 to ptr
+  %t344 = getelementptr i8, ptr %t343, i64 66120
+  %v504 = load i64, ptr %t344, align 1, !tbaa !2
+  %t345 = icmp uge i64 %v503, %v504
+  %v505 = zext i1 %t345 to i8
+  %v506 = or i8 %v501, %v505
+  %t346 = icmp ne i8 %v506, 0
+  br i1 %t346, label %edge82_0, label %edge82_1
 edge82_0:
   br label %b83
 edge82_1:
   br label %b1
 b83:
-  %t346 = inttoptr i64 %v3 to ptr
-  %v510 = load i64, ptr %t346, align 1, !tbaa !2
-  %t347 = icmp ule i64 %v507, %v510
-  %v511 = zext i1 %t347 to i8
-  %t348 = icmp ne i8 %v511, 0
+  %v507 = call i32 @ores_string_split_literal(i64 %v490, i64 %v496, i64 %v5, i64 %v414)
+  %v508 = add i32 0, 0
+  %t347 = icmp eq i32 %v507, %v508
+  %v509 = zext i1 %t347 to i8
+  %t348 = icmp ne i8 %v509, 0
   br i1 %t348, label %edge83_0, label %edge83_1
 edge83_0:
   br label %b84
 edge83_1:
   br label %b1
 b84:
-  %v512 = add i64 0, -1
-  %v513 = add i64 %v507, %v512
-  %v514 = add i64 0, 33328
-  %v515 = add i64 %v3, %v514
-  %v516 = add i64 0, 3
-  %t349 = and i64 %v516, 63
-  %v517 = shl i64 %v513, %t349
-  %v518 = add i64 %v515, %v517
-  %t350 = inttoptr i64 %v518 to ptr
-  %v519 = load i64, ptr %t350, align 1, !tbaa !2
-  %t351 = icmp eq i64 %v505, %v519
-  %v520 = zext i1 %t351 to i8
-  %t352 = icmp ne i8 %v520, 0
-  br i1 %t352, label %edge84_0, label %edge84_1
+  %v510 = add i64 0, 0
+  br label %edge84_0
 edge84_0:
   br label %b85
-edge84_1:
-  br label %b1
 b85:
-  %v521 = add i64 0, 6
-  %t353 = and i64 %v521, 63
-  %v522 = lshr i64 %v513, %t353
-  %v523 = add i64 0, 48
-  %v524 = add i64 %v3, %v523
-  %v525 = add i64 0, 3
-  %t354 = and i64 %v525, 63
-  %v526 = shl i64 %v522, %t354
-  %v527 = add i64 %v524, %v526
-  %t355 = inttoptr i64 %v527 to ptr
-  %v528 = load i64, ptr %t355, align 1, !tbaa !2
-  %v529 = add i64 0, 560
-  %v530 = add i64 %v3, %v529
-  %v531 = add i64 0, 3
-  %t356 = and i64 %v531, 63
-  %v532 = shl i64 %v513, %t356
-  %v533 = add i64 %v530, %v532
-  %t357 = inttoptr i64 %v533 to ptr
-  %v534 = load i64, ptr %t357, align 1, !tbaa !2
-  %v535 = add i64 0, 0
-  %t358 = icmp ne i64 %v534, %v535
-  %v536 = zext i1 %t358 to i8
-  %t359 = icmp ne i8 %v536, 0
-  br i1 %t359, label %edge85_0, label %edge85_1
+  %v511 = phi i64 [ %v510, %edge84_0 ], [ %v897, %edge145_0 ]
+  %v513 = add i64 0, 17
+  %t349 = and i64 %v513, 63
+  %v514 = lshr i64 %v6, %t349
+  %v515 = add i64 0, 131071
+  %v516 = and i64 %v6, %v515
+  %v517 = add i64 0, 0
+  %t350 = icmp ne i64 %v516, %v517
+  %v518 = zext i1 %t350 to i8
+  %t351 = icmp ne i8 %v518, 0
+  br i1 %t351, label %edge85_0, label %edge85_1
 edge85_0:
-  br label %b86
+  br label %b88
 edge85_1:
   br label %b1
-b86:
-  %t360 = getelementptr i8, ptr %slot4, i64 0
-  %v537 = ptrtoint ptr %t360 to i64
-  %v538 = call i32 @oreslang_int_array_try_get_copy(i64 %v528, i64 %v534, i64 %v385, i64 %v537)
-  %v539 = add i32 0, 0
-  %t361 = icmp ne i32 %v538, %v539
-  %v540 = zext i1 %t361 to i8
-  %t362 = icmp ne i8 %v540, 0
-  br i1 %t362, label %edge86_0, label %edge86_1
-edge86_0:
-  br label %b87
-edge86_1:
-  br label %b1
-b87:
-  %t363 = inttoptr i64 %v537 to ptr
-  %v541 = load i64, ptr %t363, align 1, !tbaa !2
-  %v543 = add i64 0, 17
-  %t364 = and i64 %v543, 63
-  %v544 = lshr i64 %v7, %t364
-  %v545 = add i64 0, 131071
-  %v546 = and i64 %v7, %v545
-  %v547 = add i64 0, 0
-  %t365 = icmp ne i64 %v546, %v547
-  %v548 = zext i1 %t365 to i8
-  %t366 = icmp ne i8 %v548, 0
-  br i1 %t366, label %edge87_0, label %edge87_1
-edge87_0:
-  br label %b88
-edge87_1:
-  br label %b1
 b88:
-  %t367 = inttoptr i64 %v3 to ptr
-  %v549 = load i64, ptr %t367, align 1, !tbaa !2
-  %t368 = icmp ule i64 %v546, %v549
-  %v550 = zext i1 %t368 to i8
-  %t369 = icmp ne i8 %v550, 0
-  br i1 %t369, label %edge88_0, label %edge88_1
+  %t352 = inttoptr i64 %v3 to ptr
+  %v519 = load i64, ptr %t352, align 1, !tbaa !2
+  %t353 = icmp ule i64 %v516, %v519
+  %v520 = zext i1 %t353 to i8
+  %t354 = icmp ne i8 %v520, 0
+  br i1 %t354, label %edge88_0, label %edge88_1
 edge88_0:
   br label %b89
 edge88_1:
   br label %b1
 b89:
-  %v551 = add i64 0, -1
-  %v552 = add i64 %v546, %v551
-  %v553 = add i64 0, 33328
-  %v554 = add i64 %v3, %v553
-  %v555 = add i64 0, 3
-  %t370 = and i64 %v555, 63
-  %v556 = shl i64 %v552, %t370
-  %v557 = add i64 %v554, %v556
-  %t371 = inttoptr i64 %v557 to ptr
-  %v558 = load i64, ptr %t371, align 1, !tbaa !2
-  %t372 = icmp eq i64 %v544, %v558
-  %v559 = zext i1 %t372 to i8
-  %t373 = icmp ne i8 %v559, 0
-  br i1 %t373, label %edge89_0, label %edge89_1
+  %v521 = add i64 0, -1
+  %v522 = add i64 %v516, %v521
+  %v523 = add i64 0, 33328
+  %v524 = add i64 %v3, %v523
+  %v525 = add i64 0, 3
+  %t355 = and i64 %v525, 63
+  %v526 = shl i64 %v522, %t355
+  %v527 = add i64 %v524, %v526
+  %t356 = inttoptr i64 %v527 to ptr
+  %v528 = load i64, ptr %t356, align 1, !tbaa !2
+  %t357 = icmp eq i64 %v514, %v528
+  %v529 = zext i1 %t357 to i8
+  %t358 = icmp ne i8 %v529, 0
+  br i1 %t358, label %edge89_0, label %edge89_1
 edge89_0:
   br label %b90
 edge89_1:
   br label %b1
 b90:
-  %v560 = add i64 0, 6
-  %t374 = and i64 %v560, 63
-  %v561 = lshr i64 %v552, %t374
-  %v562 = add i64 0, 48
-  %v563 = add i64 %v3, %v562
-  %v564 = add i64 0, 3
-  %t375 = and i64 %v564, 63
-  %v565 = shl i64 %v561, %t375
-  %v566 = add i64 %v563, %v565
-  %t376 = inttoptr i64 %v566 to ptr
-  %v567 = load i64, ptr %t376, align 1, !tbaa !2
-  %v568 = add i64 0, 560
-  %v569 = add i64 %v3, %v568
-  %v570 = add i64 0, 3
-  %t377 = and i64 %v570, 63
-  %v571 = shl i64 %v552, %t377
-  %v572 = add i64 %v569, %v571
-  %t378 = inttoptr i64 %v572 to ptr
-  %v573 = load i64, ptr %t378, align 1, !tbaa !2
-  %v574 = add i64 0, 0
-  %t379 = icmp ne i64 %v573, %v574
-  %v575 = zext i1 %t379 to i8
-  %t380 = icmp ne i8 %v575, 0
-  br i1 %t380, label %edge90_0, label %edge90_1
+  %v530 = add i64 0, 6
+  %t359 = and i64 %v530, 63
+  %v531 = lshr i64 %v522, %t359
+  %v532 = add i64 0, 48
+  %v533 = add i64 %v3, %v532
+  %v534 = add i64 0, 3
+  %t360 = and i64 %v534, 63
+  %v535 = shl i64 %v531, %t360
+  %v536 = add i64 %v533, %v535
+  %t361 = inttoptr i64 %v536 to ptr
+  %v537 = load i64, ptr %t361, align 1, !tbaa !2
+  %v538 = add i64 0, 560
+  %v539 = add i64 %v3, %v538
+  %v540 = add i64 0, 3
+  %t362 = and i64 %v540, 63
+  %v541 = shl i64 %v522, %t362
+  %v542 = add i64 %v539, %v541
+  %t363 = inttoptr i64 %v542 to ptr
+  %v543 = load i64, ptr %t363, align 1, !tbaa !2
+  %v544 = add i64 0, 0
+  %t364 = icmp ne i64 %v543, %v544
+  %v545 = zext i1 %t364 to i8
+  %t365 = icmp ne i8 %v545, 0
+  br i1 %t365, label %edge90_0, label %edge90_1
 edge90_0:
   br label %b91
 edge90_1:
   br label %b1
 b91:
-  %t381 = getelementptr i8, ptr %slot5, i64 0
-  %v576 = ptrtoint ptr %t381 to i64
-  %v577 = call i32 @oreslang_int_array_try_get_copy(i64 %v567, i64 %v573, i64 %v385, i64 %v576)
-  %v578 = add i32 0, 0
-  %t382 = icmp ne i32 %v577, %v578
-  %v579 = zext i1 %t382 to i8
-  %t383 = icmp ne i8 %v579, 0
-  br i1 %t383, label %edge91_0, label %edge91_1
+  %v546 = call i64 @oreslang_int_array_length(i64 %v537, i64 %v543)
+  %t366 = icmp slt i64 %v511, %v546
+  %v547 = zext i1 %t366 to i8
+  %v548 = zext i8 %v547 to i64
+  %t367 = icmp ne i64 %v548, 0
+  br i1 %t367, label %edge91_0, label %edge91_1
 edge91_0:
-  br label %b92
+  br label %b86
 edge91_1:
-  br label %b1
-b92:
-  %t384 = inttoptr i64 %v576 to ptr
-  %v580 = load i64, ptr %t384, align 1, !tbaa !2
-  %v581 = add i64 0, 4
-  %t385 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
-  %v582 = ptrtoint ptr %t385 to i64
-  %v583 = add i64 0, 4
-  %v584 = call i64 @ores_string_literal(i64 %v582, i64 %v583)
-  %v585 = add i64 0, 0
-  %t386 = icmp ne i64 %v584, %v585
-  %v586 = zext i1 %t386 to i8
-  %t387 = icmp ne i8 %v586, 0
-  br i1 %t387, label %edge92_0, label %edge92_1
-edge92_0:
+  br label %b87
+b86:
+  %v550 = add i64 0, 0
+  %v551 = add i64 0, 2
+  %t368 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v552 = ptrtoint ptr %t368 to i64
+  %v553 = add i64 0, 0
+  %v554 = call i64 @ores_string_literal(i64 %v552, i64 %v553)
+  %v555 = add i64 0, 0
+  %t369 = icmp ne i64 %v554, %v555
+  %v556 = zext i1 %t369 to i8
+  %t370 = icmp ne i8 %v556, 0
+  br i1 %t370, label %edge86_0, label %edge86_1
+edge86_0:
   br label %b93
-edge92_1:
+edge86_1:
   br label %b1
 b93:
-  %v587 = call i32 @ores_string_region_is_healthy()
-  %v588 = add i32 0, 0
-  %t388 = icmp ne i32 %v587, %v588
-  %v589 = zext i1 %t388 to i8
-  %t389 = icmp ne i8 %v589, 0
-  br i1 %t389, label %edge93_0, label %edge93_1
+  %v557 = call i32 @ores_string_region_is_healthy()
+  %v558 = add i32 0, 0
+  %t371 = icmp ne i32 %v557, %v558
+  %v559 = zext i1 %t371 to i8
+  %t372 = icmp ne i8 %v559, 0
+  br i1 %t372, label %edge93_0, label %edge93_1
 edge93_0:
   br label %b94
 edge93_1:
   br label %b1
 b94:
-  %t390 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v590 = ptrtoint ptr %t390 to i64
-  %v591 = add i64 0, 0
-  %v592 = call i64 @ores_string_literal(i64 %v590, i64 %v591)
-  %v593 = add i64 0, 0
-  %t391 = icmp ne i64 %v592, %v593
-  %v594 = zext i1 %t391 to i8
-  %t392 = icmp ne i8 %v594, 0
-  br i1 %t392, label %edge94_0, label %edge94_1
+  %t373 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v560 = ptrtoint ptr %t373 to i64
+  %v561 = add i64 0, 0
+  %v562 = call i64 @ores_string_literal(i64 %v560, i64 %v561)
+  %v563 = add i64 0, 0
+  %t374 = icmp ne i64 %v562, %v563
+  %v564 = zext i1 %t374 to i8
+  %t375 = icmp ne i8 %v564, 0
+  br i1 %t375, label %edge94_0, label %edge94_1
 edge94_0:
   br label %b95
 edge94_1:
   br label %b1
 b95:
-  %v595 = call i32 @ores_string_region_is_healthy()
-  %v596 = add i32 0, 0
-  %t393 = icmp ne i32 %v595, %v596
-  %v597 = zext i1 %t393 to i8
-  %t394 = icmp ne i8 %v597, 0
-  br i1 %t394, label %edge95_0, label %edge95_1
+  %v565 = call i32 @ores_string_region_is_healthy()
+  %v566 = add i32 0, 0
+  %t376 = icmp ne i32 %v565, %v566
+  %v567 = zext i1 %t376 to i8
+  %t377 = icmp ne i8 %v567, 0
+  br i1 %t377, label %edge95_0, label %edge95_1
 edge95_0:
   br label %b96
 edge95_1:
   br label %b1
 b96:
-  %v598 = add i64 0, 0
-  %v599 = add i64 0, 0
-  %t395 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v600 = ptrtoint ptr %t395 to i64
-  %v601 = add i64 0, 0
-  %v602 = call i64 @ores_string_literal(i64 %v600, i64 %v601)
-  %v603 = add i64 0, 0
-  %t396 = icmp ne i64 %v602, %v603
-  %v604 = zext i1 %t396 to i8
-  %t397 = icmp ne i8 %v604, 0
-  br i1 %t397, label %edge96_0, label %edge96_1
+  %v568 = add i64 0, 0
+  %v569 = add i64 0, 0
+  %v570 = add i64 0, 0
+  %t378 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v571 = ptrtoint ptr %t378 to i64
+  %v572 = add i64 0, 0
+  %v573 = call i64 @ores_string_literal(i64 %v571, i64 %v572)
+  %v574 = add i64 0, 0
+  %t379 = icmp ne i64 %v573, %v574
+  %v575 = zext i1 %t379 to i8
+  %t380 = icmp ne i8 %v575, 0
+  br i1 %t380, label %edge96_0, label %edge96_1
 edge96_0:
   br label %b97
 edge96_1:
   br label %b1
 b97:
-  %v605 = call i32 @ores_string_region_is_healthy()
-  %v606 = add i32 0, 0
-  %t398 = icmp ne i32 %v605, %v606
-  %v607 = zext i1 %t398 to i8
-  %t399 = icmp ne i8 %v607, 0
-  br i1 %t399, label %edge97_0, label %edge97_1
+  %v576 = call i32 @ores_string_region_is_healthy()
+  %v577 = add i32 0, 0
+  %t381 = icmp ne i32 %v576, %v577
+  %v578 = zext i1 %t381 to i8
+  %t382 = icmp ne i8 %v578, 0
+  br i1 %t382, label %edge97_0, label %edge97_1
 edge97_0:
   br label %b98
 edge97_1:
   br label %b1
 b98:
-  %t400 = getelementptr i8, ptr %slot6, i64 0
-  %v608 = ptrtoint ptr %t400 to i64
-  %t401 = inttoptr i64 %v608 to ptr
-  store i64 %v581, ptr %t401, align 1, !tbaa !2
-  %t402 = inttoptr i64 %v608 to ptr
-  %t403 = getelementptr i8, ptr %t402, i64 8
-  store i64 %v541, ptr %t403, align 1, !tbaa !2
-  %t404 = inttoptr i64 %v608 to ptr
-  %t405 = getelementptr i8, ptr %t404, i64 16
-  store i64 %v584, ptr %t405, align 1, !tbaa !2
-  %t406 = inttoptr i64 %v608 to ptr
-  %t407 = getelementptr i8, ptr %t406, i64 24
-  store i64 %v592, ptr %t407, align 1, !tbaa !2
-  %t408 = inttoptr i64 %v608 to ptr
-  %t409 = getelementptr i8, ptr %t408, i64 32
-  store i64 %v580, ptr %t409, align 1, !tbaa !2
-  %t410 = inttoptr i64 %v608 to ptr
-  %t411 = getelementptr i8, ptr %t410, i64 40
-  store i64 %v598, ptr %t411, align 1, !tbaa !2
-  %t412 = inttoptr i64 %v608 to ptr
-  %t413 = getelementptr i8, ptr %t412, i64 48
-  store i64 %v599, ptr %t413, align 1, !tbaa !2
-  %t414 = inttoptr i64 %v608 to ptr
-  %t415 = getelementptr i8, ptr %t414, i64 56
-  store i64 %v602, ptr %t415, align 1, !tbaa !2
-  %v609 = add i64 0, 134217729
-  %v610 = add i64 0, 8
-  %v611 = call i64 @ores_record_new(i64 %v609, i64 %v610, i64 %v608)
-  %v612 = add i64 0, 0
-  %t416 = icmp ne i64 %v611, %v612
-  %v613 = zext i1 %t416 to i8
-  %t417 = icmp ne i8 %v613, 0
-  br i1 %t417, label %edge98_0, label %edge98_1
+  %t383 = getelementptr i8, ptr %slot4, i64 0
+  %v579 = ptrtoint ptr %t383 to i64
+  %t384 = inttoptr i64 %v579 to ptr
+  store i64 %v550, ptr %t384, align 1, !tbaa !2
+  %t385 = inttoptr i64 %v579 to ptr
+  %t386 = getelementptr i8, ptr %t385, i64 8
+  store i64 %v551, ptr %t386, align 1, !tbaa !2
+  %t387 = inttoptr i64 %v579 to ptr
+  %t388 = getelementptr i8, ptr %t387, i64 16
+  store i64 %v554, ptr %t388, align 1, !tbaa !2
+  %t389 = inttoptr i64 %v579 to ptr
+  %t390 = getelementptr i8, ptr %t389, i64 24
+  store i64 %v562, ptr %t390, align 1, !tbaa !2
+  %t391 = inttoptr i64 %v579 to ptr
+  %t392 = getelementptr i8, ptr %t391, i64 32
+  store i64 %v568, ptr %t392, align 1, !tbaa !2
+  %t393 = inttoptr i64 %v579 to ptr
+  %t394 = getelementptr i8, ptr %t393, i64 40
+  store i64 %v569, ptr %t394, align 1, !tbaa !2
+  %t395 = inttoptr i64 %v579 to ptr
+  %t396 = getelementptr i8, ptr %t395, i64 48
+  store i64 %v570, ptr %t396, align 1, !tbaa !2
+  %t397 = inttoptr i64 %v579 to ptr
+  %t398 = getelementptr i8, ptr %t397, i64 56
+  store i64 %v573, ptr %t398, align 1, !tbaa !2
+  %v580 = add i64 0, 134217729
+  %v581 = add i64 0, 8
+  %v582 = call i64 @ores_record_new(i64 %v580, i64 %v581, i64 %v579)
+  %v583 = add i64 0, 0
+  %t399 = icmp ne i64 %v582, %v583
+  %v584 = zext i1 %t399 to i8
+  %t400 = icmp ne i8 %v584, 0
+  br i1 %t400, label %edge98_0, label %edge98_1
 edge98_0:
   br label %b99
 edge98_1:
   br label %b1
 b99:
-  %v614 = add i64 0, 17
-  %t418 = and i64 %v614, 63
-  %v615 = lshr i64 %v51, %t418
-  %v616 = add i64 0, 131071
-  %v617 = and i64 %v51, %v616
-  %v618 = add i64 0, 0
-  %t419 = icmp ne i64 %v617, %v618
-  %v619 = zext i1 %t419 to i8
-  %t420 = icmp ne i8 %v619, 0
-  br i1 %t420, label %edge99_0, label %edge99_1
+  %v585 = add i64 0, 17
+  %t401 = and i64 %v585, 63
+  %v586 = lshr i64 %v51, %t401
+  %v587 = add i64 0, 131071
+  %v588 = and i64 %v51, %v587
+  %v589 = add i64 0, 0
+  %t402 = icmp ne i64 %v588, %v589
+  %v590 = zext i1 %t402 to i8
+  %t403 = icmp ne i8 %v590, 0
+  br i1 %t403, label %edge99_0, label %edge99_1
 edge99_0:
   br label %b100
 edge99_1:
   br label %b1
 b100:
-  %t421 = inttoptr i64 %v3 to ptr
-  %v620 = load i64, ptr %t421, align 1, !tbaa !2
-  %t422 = icmp ule i64 %v617, %v620
-  %v621 = zext i1 %t422 to i8
-  %t423 = icmp ne i8 %v621, 0
-  br i1 %t423, label %edge100_0, label %edge100_1
+  %t404 = inttoptr i64 %v3 to ptr
+  %v591 = load i64, ptr %t404, align 1, !tbaa !2
+  %t405 = icmp ule i64 %v588, %v591
+  %v592 = zext i1 %t405 to i8
+  %t406 = icmp ne i8 %v592, 0
+  br i1 %t406, label %edge100_0, label %edge100_1
 edge100_0:
   br label %b101
 edge100_1:
   br label %b1
 b101:
-  %v622 = add i64 0, -1
-  %v623 = add i64 %v617, %v622
-  %v624 = add i64 0, 33328
-  %v625 = add i64 %v3, %v624
-  %v626 = add i64 0, 3
-  %t424 = and i64 %v626, 63
-  %v627 = shl i64 %v623, %t424
-  %v628 = add i64 %v625, %v627
-  %t425 = inttoptr i64 %v628 to ptr
-  %v629 = load i64, ptr %t425, align 1, !tbaa !2
-  %t426 = icmp eq i64 %v615, %v629
-  %v630 = zext i1 %t426 to i8
-  %t427 = icmp ne i8 %v630, 0
-  br i1 %t427, label %edge101_0, label %edge101_1
+  %v593 = add i64 0, -1
+  %v594 = add i64 %v588, %v593
+  %v595 = add i64 0, 33328
+  %v596 = add i64 %v3, %v595
+  %v597 = add i64 0, 3
+  %t407 = and i64 %v597, 63
+  %v598 = shl i64 %v594, %t407
+  %v599 = add i64 %v596, %v598
+  %t408 = inttoptr i64 %v599 to ptr
+  %v600 = load i64, ptr %t408, align 1, !tbaa !2
+  %t409 = icmp eq i64 %v586, %v600
+  %v601 = zext i1 %t409 to i8
+  %t410 = icmp ne i8 %v601, 0
+  br i1 %t410, label %edge101_0, label %edge101_1
 edge101_0:
   br label %b102
 edge101_1:
   br label %b1
 b102:
-  %v631 = add i64 0, 6
-  %t428 = and i64 %v631, 63
-  %v632 = lshr i64 %v623, %t428
-  %v633 = add i64 0, 48
-  %v634 = add i64 %v3, %v633
-  %v635 = add i64 0, 3
-  %t429 = and i64 %v635, 63
-  %v636 = shl i64 %v632, %t429
-  %v637 = add i64 %v634, %v636
-  %t430 = inttoptr i64 %v637 to ptr
-  %v638 = load i64, ptr %t430, align 1, !tbaa !2
-  %v639 = add i64 0, 560
-  %v640 = add i64 %v3, %v639
-  %v641 = add i64 0, 3
-  %t431 = and i64 %v641, 63
-  %v642 = shl i64 %v623, %t431
-  %v643 = add i64 %v640, %v642
-  %t432 = inttoptr i64 %v643 to ptr
-  %v644 = load i64, ptr %t432, align 1, !tbaa !2
-  %v645 = add i64 0, 0
-  %t433 = icmp ne i64 %v644, %v645
-  %v646 = zext i1 %t433 to i8
-  %t434 = icmp ne i8 %v646, 0
-  br i1 %t434, label %edge102_0, label %edge102_1
+  %v602 = add i64 0, 6
+  %t411 = and i64 %v602, 63
+  %v603 = lshr i64 %v594, %t411
+  %v604 = add i64 0, 48
+  %v605 = add i64 %v3, %v604
+  %v606 = add i64 0, 3
+  %t412 = and i64 %v606, 63
+  %v607 = shl i64 %v603, %t412
+  %v608 = add i64 %v605, %v607
+  %t413 = inttoptr i64 %v608 to ptr
+  %v609 = load i64, ptr %t413, align 1, !tbaa !2
+  %v610 = add i64 0, 560
+  %v611 = add i64 %v3, %v610
+  %v612 = add i64 0, 3
+  %t414 = and i64 %v612, 63
+  %v613 = shl i64 %v594, %t414
+  %v614 = add i64 %v611, %v613
+  %t415 = inttoptr i64 %v614 to ptr
+  %v615 = load i64, ptr %t415, align 1, !tbaa !2
+  %v616 = add i64 0, 0
+  %t416 = icmp ne i64 %v615, %v616
+  %v617 = zext i1 %t416 to i8
+  %t417 = icmp ne i8 %v617, 0
+  br i1 %t417, label %edge102_0, label %edge102_1
 edge102_0:
   br label %b103
 edge102_1:
   br label %b1
 b103:
-  %t435 = inttoptr i64 %v3 to ptr
-  %t436 = getelementptr i8, ptr %t435, i64 40
-  %v647 = load i64, ptr %t436, align 1, !tbaa !2
-  %v648 = add i64 0, 0
-  %t437 = icmp eq i64 %v647, %v648
-  %v649 = zext i1 %t437 to i8
-  %v650 = add i64 0, 17
-  %t438 = and i64 %v650, 63
-  %v651 = lshr i64 %v51, %t438
-  %t439 = inttoptr i64 %v3 to ptr
-  %t440 = getelementptr i8, ptr %t439, i64 66120
-  %v652 = load i64, ptr %t440, align 1, !tbaa !2
-  %t441 = icmp uge i64 %v651, %v652
-  %v653 = zext i1 %t441 to i8
-  %v654 = or i8 %v649, %v653
-  %t442 = icmp ne i8 %v654, 0
-  br i1 %t442, label %edge103_0, label %edge103_1
+  %t418 = inttoptr i64 %v3 to ptr
+  %t419 = getelementptr i8, ptr %t418, i64 40
+  %v618 = load i64, ptr %t419, align 1, !tbaa !2
+  %v619 = add i64 0, 0
+  %t420 = icmp eq i64 %v618, %v619
+  %v620 = zext i1 %t420 to i8
+  %v621 = add i64 0, 17
+  %t421 = and i64 %v621, 63
+  %v622 = lshr i64 %v51, %t421
+  %t422 = inttoptr i64 %v3 to ptr
+  %t423 = getelementptr i8, ptr %t422, i64 66120
+  %v623 = load i64, ptr %t423, align 1, !tbaa !2
+  %t424 = icmp uge i64 %v622, %v623
+  %v624 = zext i1 %t424 to i8
+  %v625 = or i8 %v620, %v624
+  %t425 = icmp ne i8 %v625, 0
+  br i1 %t425, label %edge103_0, label %edge103_1
 edge103_0:
   br label %b104
 edge103_1:
   br label %b1
 b104:
-  %v655 = call i32 @oreslang_int_array_try_add(i64 %v638, i64 %v644, i64 %v611)
-  %v656 = add i32 0, 0
-  %t443 = icmp eq i32 %v655, %v656
-  %v657 = zext i1 %t443 to i8
-  %t444 = icmp ne i8 %v657, 0
-  br i1 %t444, label %edge104_0, label %edge104_1
+  %v626 = call i32 @oreslang_int_array_try_add(i64 %v609, i64 %v615, i64 %v582)
+  %v627 = add i32 0, 0
+  %t426 = icmp eq i32 %v626, %v627
+  %v628 = zext i1 %t426 to i8
+  %t427 = icmp ne i8 %v628, 0
+  br i1 %t427, label %edge104_0, label %edge104_1
 edge104_0:
   br label %b105
 edge104_1:
   br label %b1
 b105:
-  %v658 = add i64 0, 0
-  %v660 = add i64 0, 17
-  %t445 = and i64 %v660, 63
-  %v661 = lshr i64 %v339, %t445
-  %v662 = add i64 0, 131071
-  %v663 = and i64 %v339, %v662
-  %v664 = add i64 0, 0
-  %t446 = icmp ne i64 %v663, %v664
-  %v665 = zext i1 %t446 to i8
-  %t447 = icmp ne i8 %v665, 0
-  br i1 %t447, label %edge105_0, label %edge105_1
+  %v629 = add i64 0, 0
+  %v630 = add i64 0, 17
+  %t428 = and i64 %v630, 63
+  %v631 = lshr i64 %v6, %t428
+  %v632 = add i64 0, 131071
+  %v633 = and i64 %v6, %v632
+  %v634 = add i64 0, 0
+  %t429 = icmp ne i64 %v633, %v634
+  %v635 = zext i1 %t429 to i8
+  %t430 = icmp ne i8 %v635, 0
+  br i1 %t430, label %edge105_0, label %edge105_1
 edge105_0:
   br label %b106
 edge105_1:
   br label %b1
 b106:
-  %t448 = inttoptr i64 %v3 to ptr
-  %v666 = load i64, ptr %t448, align 1, !tbaa !2
-  %t449 = icmp ule i64 %v663, %v666
-  %v667 = zext i1 %t449 to i8
-  %t450 = icmp ne i8 %v667, 0
-  br i1 %t450, label %edge106_0, label %edge106_1
+  %t431 = inttoptr i64 %v3 to ptr
+  %v636 = load i64, ptr %t431, align 1, !tbaa !2
+  %t432 = icmp ule i64 %v633, %v636
+  %v637 = zext i1 %t432 to i8
+  %t433 = icmp ne i8 %v637, 0
+  br i1 %t433, label %edge106_0, label %edge106_1
 edge106_0:
   br label %b107
 edge106_1:
   br label %b1
 b107:
-  %v668 = add i64 0, -1
-  %v669 = add i64 %v663, %v668
-  %v670 = add i64 0, 33328
-  %v671 = add i64 %v3, %v670
-  %v672 = add i64 0, 3
-  %t451 = and i64 %v672, 63
-  %v673 = shl i64 %v669, %t451
-  %v674 = add i64 %v671, %v673
-  %t452 = inttoptr i64 %v674 to ptr
-  %v675 = load i64, ptr %t452, align 1, !tbaa !2
-  %t453 = icmp eq i64 %v661, %v675
-  %v676 = zext i1 %t453 to i8
-  %t454 = icmp ne i8 %v676, 0
-  br i1 %t454, label %edge107_0, label %edge107_1
+  %v638 = add i64 0, -1
+  %v639 = add i64 %v633, %v638
+  %v640 = add i64 0, 33328
+  %v641 = add i64 %v3, %v640
+  %v642 = add i64 0, 3
+  %t434 = and i64 %v642, 63
+  %v643 = shl i64 %v639, %t434
+  %v644 = add i64 %v641, %v643
+  %t435 = inttoptr i64 %v644 to ptr
+  %v645 = load i64, ptr %t435, align 1, !tbaa !2
+  %t436 = icmp eq i64 %v631, %v645
+  %v646 = zext i1 %t436 to i8
+  %t437 = icmp ne i8 %v646, 0
+  br i1 %t437, label %edge107_0, label %edge107_1
 edge107_0:
   br label %b108
 edge107_1:
   br label %b1
 b108:
-  %v677 = add i64 0, 6
-  %t455 = and i64 %v677, 63
-  %v678 = lshr i64 %v669, %t455
-  %v679 = add i64 0, 48
-  %v680 = add i64 %v3, %v679
-  %v681 = add i64 0, 3
-  %t456 = and i64 %v681, 63
-  %v682 = shl i64 %v678, %t456
-  %v683 = add i64 %v680, %v682
-  %t457 = inttoptr i64 %v683 to ptr
-  %v684 = load i64, ptr %t457, align 1, !tbaa !2
-  %v685 = add i64 0, 560
-  %v686 = add i64 %v3, %v685
-  %v687 = add i64 0, 3
-  %t458 = and i64 %v687, 63
-  %v688 = shl i64 %v669, %t458
-  %v689 = add i64 %v686, %v688
-  %t459 = inttoptr i64 %v689 to ptr
-  %v690 = load i64, ptr %t459, align 1, !tbaa !2
-  %v691 = add i64 0, 0
-  %t460 = icmp ne i64 %v690, %v691
-  %v692 = zext i1 %t460 to i8
-  %t461 = icmp ne i8 %v692, 0
-  br i1 %t461, label %edge108_0, label %edge108_1
+  %v647 = add i64 0, 6
+  %t438 = and i64 %v647, 63
+  %v648 = lshr i64 %v639, %t438
+  %v649 = add i64 0, 48
+  %v650 = add i64 %v3, %v649
+  %v651 = add i64 0, 3
+  %t439 = and i64 %v651, 63
+  %v652 = shl i64 %v648, %t439
+  %v653 = add i64 %v650, %v652
+  %t440 = inttoptr i64 %v653 to ptr
+  %v654 = load i64, ptr %t440, align 1, !tbaa !2
+  %v655 = add i64 0, 560
+  %v656 = add i64 %v3, %v655
+  %v657 = add i64 0, 3
+  %t441 = and i64 %v657, 63
+  %v658 = shl i64 %v639, %t441
+  %v659 = add i64 %v656, %v658
+  %t442 = inttoptr i64 %v659 to ptr
+  %v660 = load i64, ptr %t442, align 1, !tbaa !2
+  %v661 = add i64 0, 0
+  %t443 = icmp ne i64 %v660, %v661
+  %v662 = zext i1 %t443 to i8
+  %t444 = icmp ne i8 %v662, 0
+  br i1 %t444, label %edge108_0, label %edge108_1
 edge108_0:
   br label %b109
 edge108_1:
   br label %b1
 b109:
-  %t462 = getelementptr i8, ptr %slot7, i64 0
-  %v693 = ptrtoint ptr %t462 to i64
-  %v694 = call i32 @oreslang_int_array_try_get_copy(i64 %v684, i64 %v690, i64 %v385, i64 %v693)
-  %v695 = add i32 0, 0
-  %t463 = icmp ne i32 %v694, %v695
-  %v696 = zext i1 %t463 to i8
-  %t464 = icmp ne i8 %v696, 0
-  br i1 %t464, label %edge109_0, label %edge109_1
+  %t445 = getelementptr i8, ptr %slot5, i64 0
+  %v663 = ptrtoint ptr %t445 to i64
+  %v664 = call i32 @oreslang_int_array_try_get_copy(i64 %v654, i64 %v660, i64 %v511, i64 %v663)
+  %v665 = add i32 0, 0
+  %t446 = icmp ne i32 %v664, %v665
+  %v666 = zext i1 %t446 to i8
+  %t447 = icmp ne i8 %v666, 0
+  br i1 %t447, label %edge109_0, label %edge109_1
 edge109_0:
   br label %b110
 edge109_1:
   br label %b1
 b110:
-  %t465 = inttoptr i64 %v693 to ptr
-  %v697 = load i64, ptr %t465, align 1, !tbaa !2
-  %v698 = add i64 0, 2
-  %v699 = add i64 0, 0
-  %t466 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v700 = ptrtoint ptr %t466 to i64
-  %v701 = add i64 0, 0
-  %v702 = call i64 @ores_string_literal(i64 %v700, i64 %v701)
-  %v703 = add i64 0, 0
-  %t467 = icmp ne i64 %v702, %v703
-  %v704 = zext i1 %t467 to i8
-  %t468 = icmp ne i8 %v704, 0
-  br i1 %t468, label %edge110_0, label %edge110_1
+  %t448 = inttoptr i64 %v663 to ptr
+  %v667 = load i64, ptr %t448, align 1, !tbaa !2
+  %v669 = add i64 0, 17
+  %t449 = and i64 %v669, 63
+  %v670 = lshr i64 %v7, %t449
+  %v671 = add i64 0, 131071
+  %v672 = and i64 %v7, %v671
+  %v673 = add i64 0, 0
+  %t450 = icmp ne i64 %v672, %v673
+  %v674 = zext i1 %t450 to i8
+  %t451 = icmp ne i8 %v674, 0
+  br i1 %t451, label %edge110_0, label %edge110_1
 edge110_0:
   br label %b111
 edge110_1:
   br label %b1
 b111:
-  %v705 = call i32 @ores_string_region_is_healthy()
-  %v706 = add i32 0, 0
-  %t469 = icmp ne i32 %v705, %v706
-  %v707 = zext i1 %t469 to i8
-  %t470 = icmp ne i8 %v707, 0
-  br i1 %t470, label %edge111_0, label %edge111_1
+  %t452 = inttoptr i64 %v3 to ptr
+  %v675 = load i64, ptr %t452, align 1, !tbaa !2
+  %t453 = icmp ule i64 %v672, %v675
+  %v676 = zext i1 %t453 to i8
+  %t454 = icmp ne i8 %v676, 0
+  br i1 %t454, label %edge111_0, label %edge111_1
 edge111_0:
   br label %b112
 edge111_1:
   br label %b1
 b112:
-  %v708 = add i64 0, 0
-  %v709 = add i64 0, 0
-  %v710 = add i64 0, 0
-  %t471 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v711 = ptrtoint ptr %t471 to i64
-  %v712 = add i64 0, 0
-  %v713 = call i64 @ores_string_literal(i64 %v711, i64 %v712)
-  %v714 = add i64 0, 0
-  %t472 = icmp ne i64 %v713, %v714
-  %v715 = zext i1 %t472 to i8
-  %t473 = icmp ne i8 %v715, 0
-  br i1 %t473, label %edge112_0, label %edge112_1
+  %v677 = add i64 0, -1
+  %v678 = add i64 %v672, %v677
+  %v679 = add i64 0, 33328
+  %v680 = add i64 %v3, %v679
+  %v681 = add i64 0, 3
+  %t455 = and i64 %v681, 63
+  %v682 = shl i64 %v678, %t455
+  %v683 = add i64 %v680, %v682
+  %t456 = inttoptr i64 %v683 to ptr
+  %v684 = load i64, ptr %t456, align 1, !tbaa !2
+  %t457 = icmp eq i64 %v670, %v684
+  %v685 = zext i1 %t457 to i8
+  %t458 = icmp ne i8 %v685, 0
+  br i1 %t458, label %edge112_0, label %edge112_1
 edge112_0:
   br label %b113
 edge112_1:
   br label %b1
 b113:
-  %v716 = call i32 @ores_string_region_is_healthy()
-  %v717 = add i32 0, 0
-  %t474 = icmp ne i32 %v716, %v717
-  %v718 = zext i1 %t474 to i8
-  %t475 = icmp ne i8 %v718, 0
-  br i1 %t475, label %edge113_0, label %edge113_1
+  %v686 = add i64 0, 6
+  %t459 = and i64 %v686, 63
+  %v687 = lshr i64 %v678, %t459
+  %v688 = add i64 0, 48
+  %v689 = add i64 %v3, %v688
+  %v690 = add i64 0, 3
+  %t460 = and i64 %v690, 63
+  %v691 = shl i64 %v687, %t460
+  %v692 = add i64 %v689, %v691
+  %t461 = inttoptr i64 %v692 to ptr
+  %v693 = load i64, ptr %t461, align 1, !tbaa !2
+  %v694 = add i64 0, 560
+  %v695 = add i64 %v3, %v694
+  %v696 = add i64 0, 3
+  %t462 = and i64 %v696, 63
+  %v697 = shl i64 %v678, %t462
+  %v698 = add i64 %v695, %v697
+  %t463 = inttoptr i64 %v698 to ptr
+  %v699 = load i64, ptr %t463, align 1, !tbaa !2
+  %v700 = add i64 0, 0
+  %t464 = icmp ne i64 %v699, %v700
+  %v701 = zext i1 %t464 to i8
+  %t465 = icmp ne i8 %v701, 0
+  br i1 %t465, label %edge113_0, label %edge113_1
 edge113_0:
   br label %b114
 edge113_1:
   br label %b1
 b114:
-  %t476 = getelementptr i8, ptr %slot8, i64 0
-  %v719 = ptrtoint ptr %t476 to i64
-  %t477 = inttoptr i64 %v719 to ptr
-  store i64 %v698, ptr %t477, align 1, !tbaa !2
-  %t478 = inttoptr i64 %v719 to ptr
-  %t479 = getelementptr i8, ptr %t478, i64 8
-  store i64 %v699, ptr %t479, align 1, !tbaa !2
-  %t480 = inttoptr i64 %v719 to ptr
-  %t481 = getelementptr i8, ptr %t480, i64 16
-  store i64 %v697, ptr %t481, align 1, !tbaa !2
-  %t482 = inttoptr i64 %v719 to ptr
-  %t483 = getelementptr i8, ptr %t482, i64 24
-  store i64 %v702, ptr %t483, align 1, !tbaa !2
-  %t484 = inttoptr i64 %v719 to ptr
-  %t485 = getelementptr i8, ptr %t484, i64 32
-  store i64 %v708, ptr %t485, align 1, !tbaa !2
-  %t486 = inttoptr i64 %v719 to ptr
-  %t487 = getelementptr i8, ptr %t486, i64 40
-  store i64 %v709, ptr %t487, align 1, !tbaa !2
-  %t488 = inttoptr i64 %v719 to ptr
-  %t489 = getelementptr i8, ptr %t488, i64 48
-  store i64 %v710, ptr %t489, align 1, !tbaa !2
-  %t490 = inttoptr i64 %v719 to ptr
-  %t491 = getelementptr i8, ptr %t490, i64 56
-  store i64 %v713, ptr %t491, align 1, !tbaa !2
-  %v720 = add i64 0, 134217729
-  %v721 = add i64 0, 8
-  %v722 = call i64 @ores_record_new(i64 %v720, i64 %v721, i64 %v719)
-  %v723 = add i64 0, 0
-  %t492 = icmp ne i64 %v722, %v723
-  %v724 = zext i1 %t492 to i8
-  %t493 = icmp ne i8 %v724, 0
-  br i1 %t493, label %edge114_0, label %edge114_1
+  %t466 = getelementptr i8, ptr %slot6, i64 0
+  %v702 = ptrtoint ptr %t466 to i64
+  %v703 = call i32 @oreslang_int_array_try_get_copy(i64 %v693, i64 %v699, i64 %v511, i64 %v702)
+  %v704 = add i32 0, 0
+  %t467 = icmp ne i32 %v703, %v704
+  %v705 = zext i1 %t467 to i8
+  %t468 = icmp ne i8 %v705, 0
+  br i1 %t468, label %edge114_0, label %edge114_1
 edge114_0:
   br label %b115
 edge114_1:
   br label %b1
 b115:
-  %v725 = add i64 0, 17
-  %t494 = and i64 %v725, 63
-  %v726 = lshr i64 %v51, %t494
-  %v727 = add i64 0, 131071
-  %v728 = and i64 %v51, %v727
-  %v729 = add i64 0, 0
-  %t495 = icmp ne i64 %v728, %v729
-  %v730 = zext i1 %t495 to i8
-  %t496 = icmp ne i8 %v730, 0
-  br i1 %t496, label %edge115_0, label %edge115_1
+  %t469 = inttoptr i64 %v702 to ptr
+  %v706 = load i64, ptr %t469, align 1, !tbaa !2
+  %v707 = add i64 0, 4
+  %t470 = getelementptr i8, ptr @atto_nominal_text_34, i64 0
+  %v708 = ptrtoint ptr %t470 to i64
+  %v709 = add i64 0, 4
+  %v710 = call i64 @ores_string_literal(i64 %v708, i64 %v709)
+  %v711 = add i64 0, 0
+  %t471 = icmp ne i64 %v710, %v711
+  %v712 = zext i1 %t471 to i8
+  %t472 = icmp ne i8 %v712, 0
+  br i1 %t472, label %edge115_0, label %edge115_1
 edge115_0:
   br label %b116
 edge115_1:
   br label %b1
 b116:
-  %t497 = inttoptr i64 %v3 to ptr
-  %v731 = load i64, ptr %t497, align 1, !tbaa !2
-  %t498 = icmp ule i64 %v728, %v731
-  %v732 = zext i1 %t498 to i8
-  %t499 = icmp ne i8 %v732, 0
-  br i1 %t499, label %edge116_0, label %edge116_1
+  %v713 = call i32 @ores_string_region_is_healthy()
+  %v714 = add i32 0, 0
+  %t473 = icmp ne i32 %v713, %v714
+  %v715 = zext i1 %t473 to i8
+  %t474 = icmp ne i8 %v715, 0
+  br i1 %t474, label %edge116_0, label %edge116_1
 edge116_0:
   br label %b117
 edge116_1:
   br label %b1
 b117:
-  %v733 = add i64 0, -1
-  %v734 = add i64 %v728, %v733
-  %v735 = add i64 0, 33328
-  %v736 = add i64 %v3, %v735
-  %v737 = add i64 0, 3
-  %t500 = and i64 %v737, 63
-  %v738 = shl i64 %v734, %t500
-  %v739 = add i64 %v736, %v738
-  %t501 = inttoptr i64 %v739 to ptr
-  %v740 = load i64, ptr %t501, align 1, !tbaa !2
-  %t502 = icmp eq i64 %v726, %v740
-  %v741 = zext i1 %t502 to i8
-  %t503 = icmp ne i8 %v741, 0
-  br i1 %t503, label %edge117_0, label %edge117_1
+  %t475 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v716 = ptrtoint ptr %t475 to i64
+  %v717 = add i64 0, 0
+  %v718 = call i64 @ores_string_literal(i64 %v716, i64 %v717)
+  %v719 = add i64 0, 0
+  %t476 = icmp ne i64 %v718, %v719
+  %v720 = zext i1 %t476 to i8
+  %t477 = icmp ne i8 %v720, 0
+  br i1 %t477, label %edge117_0, label %edge117_1
 edge117_0:
   br label %b118
 edge117_1:
   br label %b1
 b118:
-  %v742 = add i64 0, 6
-  %t504 = and i64 %v742, 63
-  %v743 = lshr i64 %v734, %t504
-  %v744 = add i64 0, 48
-  %v745 = add i64 %v3, %v744
-  %v746 = add i64 0, 3
-  %t505 = and i64 %v746, 63
-  %v747 = shl i64 %v743, %t505
-  %v748 = add i64 %v745, %v747
-  %t506 = inttoptr i64 %v748 to ptr
-  %v749 = load i64, ptr %t506, align 1, !tbaa !2
-  %v750 = add i64 0, 560
-  %v751 = add i64 %v3, %v750
-  %v752 = add i64 0, 3
-  %t507 = and i64 %v752, 63
-  %v753 = shl i64 %v734, %t507
-  %v754 = add i64 %v751, %v753
-  %t508 = inttoptr i64 %v754 to ptr
-  %v755 = load i64, ptr %t508, align 1, !tbaa !2
-  %v756 = add i64 0, 0
-  %t509 = icmp ne i64 %v755, %v756
-  %v757 = zext i1 %t509 to i8
-  %t510 = icmp ne i8 %v757, 0
-  br i1 %t510, label %edge118_0, label %edge118_1
+  %v721 = call i32 @ores_string_region_is_healthy()
+  %v722 = add i32 0, 0
+  %t478 = icmp ne i32 %v721, %v722
+  %v723 = zext i1 %t478 to i8
+  %t479 = icmp ne i8 %v723, 0
+  br i1 %t479, label %edge118_0, label %edge118_1
 edge118_0:
   br label %b119
 edge118_1:
   br label %b1
 b119:
-  %t511 = inttoptr i64 %v3 to ptr
-  %t512 = getelementptr i8, ptr %t511, i64 40
-  %v758 = load i64, ptr %t512, align 1, !tbaa !2
-  %v759 = add i64 0, 0
-  %t513 = icmp eq i64 %v758, %v759
-  %v760 = zext i1 %t513 to i8
-  %v761 = add i64 0, 17
-  %t514 = and i64 %v761, 63
-  %v762 = lshr i64 %v51, %t514
-  %t515 = inttoptr i64 %v3 to ptr
-  %t516 = getelementptr i8, ptr %t515, i64 66120
-  %v763 = load i64, ptr %t516, align 1, !tbaa !2
-  %t517 = icmp uge i64 %v762, %v763
-  %v764 = zext i1 %t517 to i8
-  %v765 = or i8 %v760, %v764
-  %t518 = icmp ne i8 %v765, 0
-  br i1 %t518, label %edge119_0, label %edge119_1
+  %v724 = add i64 0, 0
+  %v725 = add i64 0, 0
+  %t480 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v726 = ptrtoint ptr %t480 to i64
+  %v727 = add i64 0, 0
+  %v728 = call i64 @ores_string_literal(i64 %v726, i64 %v727)
+  %v729 = add i64 0, 0
+  %t481 = icmp ne i64 %v728, %v729
+  %v730 = zext i1 %t481 to i8
+  %t482 = icmp ne i8 %v730, 0
+  br i1 %t482, label %edge119_0, label %edge119_1
 edge119_0:
   br label %b120
 edge119_1:
   br label %b1
 b120:
-  %v766 = call i32 @oreslang_int_array_try_add(i64 %v749, i64 %v755, i64 %v722)
-  %v767 = add i32 0, 0
-  %t519 = icmp eq i32 %v766, %v767
-  %v768 = zext i1 %t519 to i8
-  %t520 = icmp ne i8 %v768, 0
-  br i1 %t520, label %edge120_0, label %edge120_1
+  %v731 = call i32 @ores_string_region_is_healthy()
+  %v732 = add i32 0, 0
+  %t483 = icmp ne i32 %v731, %v732
+  %v733 = zext i1 %t483 to i8
+  %t484 = icmp ne i8 %v733, 0
+  br i1 %t484, label %edge120_0, label %edge120_1
 edge120_0:
   br label %b121
 edge120_1:
   br label %b1
 b121:
-  %v769 = add i64 0, 0
-  br label %edge121_0
+  %t485 = getelementptr i8, ptr %slot7, i64 0
+  %v734 = ptrtoint ptr %t485 to i64
+  %t486 = inttoptr i64 %v734 to ptr
+  store i64 %v707, ptr %t486, align 1, !tbaa !2
+  %t487 = inttoptr i64 %v734 to ptr
+  %t488 = getelementptr i8, ptr %t487, i64 8
+  store i64 %v667, ptr %t488, align 1, !tbaa !2
+  %t489 = inttoptr i64 %v734 to ptr
+  %t490 = getelementptr i8, ptr %t489, i64 16
+  store i64 %v710, ptr %t490, align 1, !tbaa !2
+  %t491 = inttoptr i64 %v734 to ptr
+  %t492 = getelementptr i8, ptr %t491, i64 24
+  store i64 %v718, ptr %t492, align 1, !tbaa !2
+  %t493 = inttoptr i64 %v734 to ptr
+  %t494 = getelementptr i8, ptr %t493, i64 32
+  store i64 %v706, ptr %t494, align 1, !tbaa !2
+  %t495 = inttoptr i64 %v734 to ptr
+  %t496 = getelementptr i8, ptr %t495, i64 40
+  store i64 %v724, ptr %t496, align 1, !tbaa !2
+  %t497 = inttoptr i64 %v734 to ptr
+  %t498 = getelementptr i8, ptr %t497, i64 48
+  store i64 %v725, ptr %t498, align 1, !tbaa !2
+  %t499 = inttoptr i64 %v734 to ptr
+  %t500 = getelementptr i8, ptr %t499, i64 56
+  store i64 %v728, ptr %t500, align 1, !tbaa !2
+  %v735 = add i64 0, 134217729
+  %v736 = add i64 0, 8
+  %v737 = call i64 @ores_record_new(i64 %v735, i64 %v736, i64 %v734)
+  %v738 = add i64 0, 0
+  %t501 = icmp ne i64 %v737, %v738
+  %v739 = zext i1 %t501 to i8
+  %t502 = icmp ne i8 %v739, 0
+  br i1 %t502, label %edge121_0, label %edge121_1
 edge121_0:
-  br label %b69
-b69:
-  %v770 = add i64 0, 1
-  %t521 = call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %v385, i64 %v770)
-  %v771 = extractvalue { i64, i1 } %t521, 0
-  %t522 = extractvalue { i64, i1 } %t521, 1
-  %v772 = zext i1 %t522 to i8
-  %v773 = add i8 0, 0
-  %t523 = icmp eq i8 %v772, %v773
-  %v774 = zext i1 %t523 to i8
-  %v775 = add i64 0, -1
-  %t524 = icmp ne i8 %v774, 0
-  br i1 %t524, label %edge69_0, label %edge69_1
-edge69_0:
   br label %b122
-edge69_1:
-  br label %b2
+edge121_1:
+  br label %b1
 b122:
-  br label %edge122_0
+  %v740 = add i64 0, 17
+  %t503 = and i64 %v740, 63
+  %v741 = lshr i64 %v51, %t503
+  %v742 = add i64 0, 131071
+  %v743 = and i64 %v51, %v742
+  %v744 = add i64 0, 0
+  %t504 = icmp ne i64 %v743, %v744
+  %v745 = zext i1 %t504 to i8
+  %t505 = icmp ne i8 %v745, 0
+  br i1 %t505, label %edge122_0, label %edge122_1
 edge122_0:
-  br label %b62
-b64:
-  %v781 = add i64 0, 3
-  %v782 = add i64 0, 0
-  %t525 = getelementptr i8, ptr @atto_nominal_text_44, i64 0
-  %v783 = ptrtoint ptr %t525 to i64
-  %v784 = add i64 0, 8
-  %v785 = call i64 @ores_string_literal(i64 %v783, i64 %v784)
-  %v786 = add i64 0, 0
-  %t526 = icmp ne i64 %v785, %v786
-  %v787 = zext i1 %t526 to i8
-  %t527 = icmp ne i8 %v787, 0
-  br i1 %t527, label %edge64_0, label %edge64_1
-edge64_0:
   br label %b123
-edge64_1:
+edge122_1:
   br label %b1
 b123:
-  %v788 = call i32 @ores_string_region_is_healthy()
-  %v789 = add i32 0, 0
-  %t528 = icmp ne i32 %v788, %v789
-  %v790 = zext i1 %t528 to i8
-  %t529 = icmp ne i8 %v790, 0
-  br i1 %t529, label %edge123_0, label %edge123_1
+  %t506 = inttoptr i64 %v3 to ptr
+  %v746 = load i64, ptr %t506, align 1, !tbaa !2
+  %t507 = icmp ule i64 %v743, %v746
+  %v747 = zext i1 %t507 to i8
+  %t508 = icmp ne i8 %v747, 0
+  br i1 %t508, label %edge123_0, label %edge123_1
 edge123_0:
   br label %b124
 edge123_1:
   br label %b1
 b124:
-  %t530 = getelementptr i8, ptr @atto_nominal_text_23, i64 0
-  %v791 = ptrtoint ptr %t530 to i64
-  %v792 = add i64 0, 8
-  %v793 = call i64 @ores_string_literal(i64 %v791, i64 %v792)
-  %v794 = add i64 0, 0
-  %t531 = icmp ne i64 %v793, %v794
-  %v795 = zext i1 %t531 to i8
-  %t532 = icmp ne i8 %v795, 0
-  br i1 %t532, label %edge124_0, label %edge124_1
+  %v748 = add i64 0, -1
+  %v749 = add i64 %v743, %v748
+  %v750 = add i64 0, 33328
+  %v751 = add i64 %v3, %v750
+  %v752 = add i64 0, 3
+  %t509 = and i64 %v752, 63
+  %v753 = shl i64 %v749, %t509
+  %v754 = add i64 %v751, %v753
+  %t510 = inttoptr i64 %v754 to ptr
+  %v755 = load i64, ptr %t510, align 1, !tbaa !2
+  %t511 = icmp eq i64 %v741, %v755
+  %v756 = zext i1 %t511 to i8
+  %t512 = icmp ne i8 %v756, 0
+  br i1 %t512, label %edge124_0, label %edge124_1
 edge124_0:
   br label %b125
 edge124_1:
   br label %b1
 b125:
-  %v796 = call i32 @ores_string_region_is_healthy()
-  %v797 = add i32 0, 0
-  %t533 = icmp ne i32 %v796, %v797
-  %v798 = zext i1 %t533 to i8
-  %t534 = icmp ne i8 %v798, 0
-  br i1 %t534, label %edge125_0, label %edge125_1
+  %v757 = add i64 0, 6
+  %t513 = and i64 %v757, 63
+  %v758 = lshr i64 %v749, %t513
+  %v759 = add i64 0, 48
+  %v760 = add i64 %v3, %v759
+  %v761 = add i64 0, 3
+  %t514 = and i64 %v761, 63
+  %v762 = shl i64 %v758, %t514
+  %v763 = add i64 %v760, %v762
+  %t515 = inttoptr i64 %v763 to ptr
+  %v764 = load i64, ptr %t515, align 1, !tbaa !2
+  %v765 = add i64 0, 560
+  %v766 = add i64 %v3, %v765
+  %v767 = add i64 0, 3
+  %t516 = and i64 %v767, 63
+  %v768 = shl i64 %v749, %t516
+  %v769 = add i64 %v766, %v768
+  %t517 = inttoptr i64 %v769 to ptr
+  %v770 = load i64, ptr %t517, align 1, !tbaa !2
+  %v771 = add i64 0, 0
+  %t518 = icmp ne i64 %v770, %v771
+  %v772 = zext i1 %t518 to i8
+  %t519 = icmp ne i8 %v772, 0
+  br i1 %t519, label %edge125_0, label %edge125_1
 edge125_0:
   br label %b126
 edge125_1:
   br label %b1
 b126:
-  %v799 = add i64 0, 0
-  %v800 = add i64 0, 0
-  %v801 = add i64 0, 0
-  %t535 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v802 = ptrtoint ptr %t535 to i64
-  %v803 = add i64 0, 0
-  %v804 = call i64 @ores_string_literal(i64 %v802, i64 %v803)
-  %v805 = add i64 0, 0
-  %t536 = icmp ne i64 %v804, %v805
-  %v806 = zext i1 %t536 to i8
-  %t537 = icmp ne i8 %v806, 0
-  br i1 %t537, label %edge126_0, label %edge126_1
+  %t520 = inttoptr i64 %v3 to ptr
+  %t521 = getelementptr i8, ptr %t520, i64 40
+  %v773 = load i64, ptr %t521, align 1, !tbaa !2
+  %v774 = add i64 0, 0
+  %t522 = icmp eq i64 %v773, %v774
+  %v775 = zext i1 %t522 to i8
+  %v776 = add i64 0, 17
+  %t523 = and i64 %v776, 63
+  %v777 = lshr i64 %v51, %t523
+  %t524 = inttoptr i64 %v3 to ptr
+  %t525 = getelementptr i8, ptr %t524, i64 66120
+  %v778 = load i64, ptr %t525, align 1, !tbaa !2
+  %t526 = icmp uge i64 %v777, %v778
+  %v779 = zext i1 %t526 to i8
+  %v780 = or i8 %v775, %v779
+  %t527 = icmp ne i8 %v780, 0
+  br i1 %t527, label %edge126_0, label %edge126_1
 edge126_0:
   br label %b127
 edge126_1:
   br label %b1
 b127:
-  %v807 = call i32 @ores_string_region_is_healthy()
-  %v808 = add i32 0, 0
-  %t538 = icmp ne i32 %v807, %v808
-  %v809 = zext i1 %t538 to i8
-  %t539 = icmp ne i8 %v809, 0
-  br i1 %t539, label %edge127_0, label %edge127_1
+  %v781 = call i32 @oreslang_int_array_try_add(i64 %v764, i64 %v770, i64 %v737)
+  %v782 = add i32 0, 0
+  %t528 = icmp eq i32 %v781, %v782
+  %v783 = zext i1 %t528 to i8
+  %t529 = icmp ne i8 %v783, 0
+  br i1 %t529, label %edge127_0, label %edge127_1
 edge127_0:
   br label %b128
 edge127_1:
   br label %b1
 b128:
-  %t540 = getelementptr i8, ptr %slot9, i64 0
-  %v810 = ptrtoint ptr %t540 to i64
-  %t541 = inttoptr i64 %v810 to ptr
-  store i64 %v781, ptr %t541, align 1, !tbaa !2
-  %t542 = inttoptr i64 %v810 to ptr
-  %t543 = getelementptr i8, ptr %t542, i64 8
-  store i64 %v782, ptr %t543, align 1, !tbaa !2
-  %t544 = inttoptr i64 %v810 to ptr
-  %t545 = getelementptr i8, ptr %t544, i64 16
-  store i64 %v785, ptr %t545, align 1, !tbaa !2
-  %t546 = inttoptr i64 %v810 to ptr
-  %t547 = getelementptr i8, ptr %t546, i64 24
-  store i64 %v793, ptr %t547, align 1, !tbaa !2
-  %t548 = inttoptr i64 %v810 to ptr
-  %t549 = getelementptr i8, ptr %t548, i64 32
-  store i64 %v799, ptr %t549, align 1, !tbaa !2
-  %t550 = inttoptr i64 %v810 to ptr
-  %t551 = getelementptr i8, ptr %t550, i64 40
-  store i64 %v800, ptr %t551, align 1, !tbaa !2
-  %t552 = inttoptr i64 %v810 to ptr
-  %t553 = getelementptr i8, ptr %t552, i64 48
-  store i64 %v801, ptr %t553, align 1, !tbaa !2
-  %t554 = inttoptr i64 %v810 to ptr
-  %t555 = getelementptr i8, ptr %t554, i64 56
-  store i64 %v804, ptr %t555, align 1, !tbaa !2
-  %v811 = add i64 0, 134217729
-  %v812 = add i64 0, 8
-  %v813 = call i64 @ores_record_new(i64 %v811, i64 %v812, i64 %v810)
-  %v814 = add i64 0, 0
-  %t556 = icmp ne i64 %v813, %v814
-  %v815 = zext i1 %t556 to i8
-  %t557 = icmp ne i8 %v815, 0
-  br i1 %t557, label %edge128_0, label %edge128_1
+  %v784 = add i64 0, 0
+  %v786 = add i64 0, 17
+  %t530 = and i64 %v786, 63
+  %v787 = lshr i64 %v465, %t530
+  %v788 = add i64 0, 131071
+  %v789 = and i64 %v465, %v788
+  %v790 = add i64 0, 0
+  %t531 = icmp ne i64 %v789, %v790
+  %v791 = zext i1 %t531 to i8
+  %t532 = icmp ne i8 %v791, 0
+  br i1 %t532, label %edge128_0, label %edge128_1
 edge128_0:
   br label %b129
 edge128_1:
   br label %b1
 b129:
-  %v816 = add i64 0, 17
-  %t558 = and i64 %v816, 63
-  %v817 = lshr i64 %v51, %t558
-  %v818 = add i64 0, 131071
-  %v819 = and i64 %v51, %v818
-  %v820 = add i64 0, 0
-  %t559 = icmp ne i64 %v819, %v820
-  %v821 = zext i1 %t559 to i8
-  %t560 = icmp ne i8 %v821, 0
-  br i1 %t560, label %edge129_0, label %edge129_1
+  %t533 = inttoptr i64 %v3 to ptr
+  %v792 = load i64, ptr %t533, align 1, !tbaa !2
+  %t534 = icmp ule i64 %v789, %v792
+  %v793 = zext i1 %t534 to i8
+  %t535 = icmp ne i8 %v793, 0
+  br i1 %t535, label %edge129_0, label %edge129_1
 edge129_0:
   br label %b130
 edge129_1:
   br label %b1
 b130:
-  %t561 = inttoptr i64 %v3 to ptr
-  %v822 = load i64, ptr %t561, align 1, !tbaa !2
-  %t562 = icmp ule i64 %v819, %v822
-  %v823 = zext i1 %t562 to i8
-  %t563 = icmp ne i8 %v823, 0
-  br i1 %t563, label %edge130_0, label %edge130_1
+  %v794 = add i64 0, -1
+  %v795 = add i64 %v789, %v794
+  %v796 = add i64 0, 33328
+  %v797 = add i64 %v3, %v796
+  %v798 = add i64 0, 3
+  %t536 = and i64 %v798, 63
+  %v799 = shl i64 %v795, %t536
+  %v800 = add i64 %v797, %v799
+  %t537 = inttoptr i64 %v800 to ptr
+  %v801 = load i64, ptr %t537, align 1, !tbaa !2
+  %t538 = icmp eq i64 %v787, %v801
+  %v802 = zext i1 %t538 to i8
+  %t539 = icmp ne i8 %v802, 0
+  br i1 %t539, label %edge130_0, label %edge130_1
 edge130_0:
   br label %b131
 edge130_1:
   br label %b1
 b131:
-  %v824 = add i64 0, -1
-  %v825 = add i64 %v819, %v824
-  %v826 = add i64 0, 33328
-  %v827 = add i64 %v3, %v826
-  %v828 = add i64 0, 3
-  %t564 = and i64 %v828, 63
-  %v829 = shl i64 %v825, %t564
-  %v830 = add i64 %v827, %v829
-  %t565 = inttoptr i64 %v830 to ptr
-  %v831 = load i64, ptr %t565, align 1, !tbaa !2
-  %t566 = icmp eq i64 %v817, %v831
-  %v832 = zext i1 %t566 to i8
-  %t567 = icmp ne i8 %v832, 0
-  br i1 %t567, label %edge131_0, label %edge131_1
+  %v803 = add i64 0, 6
+  %t540 = and i64 %v803, 63
+  %v804 = lshr i64 %v795, %t540
+  %v805 = add i64 0, 48
+  %v806 = add i64 %v3, %v805
+  %v807 = add i64 0, 3
+  %t541 = and i64 %v807, 63
+  %v808 = shl i64 %v804, %t541
+  %v809 = add i64 %v806, %v808
+  %t542 = inttoptr i64 %v809 to ptr
+  %v810 = load i64, ptr %t542, align 1, !tbaa !2
+  %v811 = add i64 0, 560
+  %v812 = add i64 %v3, %v811
+  %v813 = add i64 0, 3
+  %t543 = and i64 %v813, 63
+  %v814 = shl i64 %v795, %t543
+  %v815 = add i64 %v812, %v814
+  %t544 = inttoptr i64 %v815 to ptr
+  %v816 = load i64, ptr %t544, align 1, !tbaa !2
+  %v817 = add i64 0, 0
+  %t545 = icmp ne i64 %v816, %v817
+  %v818 = zext i1 %t545 to i8
+  %t546 = icmp ne i8 %v818, 0
+  br i1 %t546, label %edge131_0, label %edge131_1
 edge131_0:
   br label %b132
 edge131_1:
   br label %b1
 b132:
-  %v833 = add i64 0, 6
-  %t568 = and i64 %v833, 63
-  %v834 = lshr i64 %v825, %t568
-  %v835 = add i64 0, 48
-  %v836 = add i64 %v3, %v835
-  %v837 = add i64 0, 3
-  %t569 = and i64 %v837, 63
-  %v838 = shl i64 %v834, %t569
-  %v839 = add i64 %v836, %v838
-  %t570 = inttoptr i64 %v839 to ptr
-  %v840 = load i64, ptr %t570, align 1, !tbaa !2
-  %v841 = add i64 0, 560
-  %v842 = add i64 %v3, %v841
-  %v843 = add i64 0, 3
-  %t571 = and i64 %v843, 63
-  %v844 = shl i64 %v825, %t571
-  %v845 = add i64 %v842, %v844
-  %t572 = inttoptr i64 %v845 to ptr
-  %v846 = load i64, ptr %t572, align 1, !tbaa !2
-  %v847 = add i64 0, 0
-  %t573 = icmp ne i64 %v846, %v847
-  %v848 = zext i1 %t573 to i8
-  %t574 = icmp ne i8 %v848, 0
-  br i1 %t574, label %edge132_0, label %edge132_1
+  %t547 = getelementptr i8, ptr %slot8, i64 0
+  %v819 = ptrtoint ptr %t547 to i64
+  %v820 = call i32 @oreslang_int_array_try_get_copy(i64 %v810, i64 %v816, i64 %v511, i64 %v819)
+  %v821 = add i32 0, 0
+  %t548 = icmp ne i32 %v820, %v821
+  %v822 = zext i1 %t548 to i8
+  %t549 = icmp ne i8 %v822, 0
+  br i1 %t549, label %edge132_0, label %edge132_1
 edge132_0:
   br label %b133
 edge132_1:
   br label %b1
 b133:
-  %t575 = inttoptr i64 %v3 to ptr
-  %t576 = getelementptr i8, ptr %t575, i64 40
-  %v849 = load i64, ptr %t576, align 1, !tbaa !2
-  %v850 = add i64 0, 0
-  %t577 = icmp eq i64 %v849, %v850
-  %v851 = zext i1 %t577 to i8
-  %v852 = add i64 0, 17
-  %t578 = and i64 %v852, 63
-  %v853 = lshr i64 %v51, %t578
-  %t579 = inttoptr i64 %v3 to ptr
-  %t580 = getelementptr i8, ptr %t579, i64 66120
-  %v854 = load i64, ptr %t580, align 1, !tbaa !2
-  %t581 = icmp uge i64 %v853, %v854
-  %v855 = zext i1 %t581 to i8
-  %v856 = or i8 %v851, %v855
-  %t582 = icmp ne i8 %v856, 0
-  br i1 %t582, label %edge133_0, label %edge133_1
+  %t550 = inttoptr i64 %v819 to ptr
+  %v823 = load i64, ptr %t550, align 1, !tbaa !2
+  %v824 = add i64 0, 2
+  %v825 = add i64 0, 0
+  %t551 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v826 = ptrtoint ptr %t551 to i64
+  %v827 = add i64 0, 0
+  %v828 = call i64 @ores_string_literal(i64 %v826, i64 %v827)
+  %v829 = add i64 0, 0
+  %t552 = icmp ne i64 %v828, %v829
+  %v830 = zext i1 %t552 to i8
+  %t553 = icmp ne i8 %v830, 0
+  br i1 %t553, label %edge133_0, label %edge133_1
 edge133_0:
   br label %b134
 edge133_1:
   br label %b1
 b134:
-  %v857 = call i32 @oreslang_int_array_try_add(i64 %v840, i64 %v846, i64 %v813)
-  %v858 = add i32 0, 0
-  %t583 = icmp eq i32 %v857, %v858
-  %v859 = zext i1 %t583 to i8
-  %t584 = icmp ne i8 %v859, 0
-  br i1 %t584, label %edge134_0, label %edge134_1
+  %v831 = call i32 @ores_string_region_is_healthy()
+  %v832 = add i32 0, 0
+  %t554 = icmp ne i32 %v831, %v832
+  %v833 = zext i1 %t554 to i8
+  %t555 = icmp ne i8 %v833, 0
+  br i1 %t555, label %edge134_0, label %edge134_1
 edge134_0:
   br label %b135
 edge134_1:
   br label %b1
 b135:
-  %v860 = add i64 0, 0
-  %v861 = add i32 0, 0
-  %t585 = insertvalue { i64, i32 } poison, i64 %v51, 0
-  %t586 = insertvalue { i64, i32 } %t585, i32 %v861, 1
-  ret { i64, i32 } %t586
+  %v834 = add i64 0, 0
+  %v835 = add i64 0, 0
+  %v836 = add i64 0, 0
+  %t556 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v837 = ptrtoint ptr %t556 to i64
+  %v838 = add i64 0, 0
+  %v839 = call i64 @ores_string_literal(i64 %v837, i64 %v838)
+  %v840 = add i64 0, 0
+  %t557 = icmp ne i64 %v839, %v840
+  %v841 = zext i1 %t557 to i8
+  %t558 = icmp ne i8 %v841, 0
+  br i1 %t558, label %edge135_0, label %edge135_1
+edge135_0:
+  br label %b136
+edge135_1:
+  br label %b1
+b136:
+  %v842 = call i32 @ores_string_region_is_healthy()
+  %v843 = add i32 0, 0
+  %t559 = icmp ne i32 %v842, %v843
+  %v844 = zext i1 %t559 to i8
+  %t560 = icmp ne i8 %v844, 0
+  br i1 %t560, label %edge136_0, label %edge136_1
+edge136_0:
+  br label %b137
+edge136_1:
+  br label %b1
+b137:
+  %t561 = getelementptr i8, ptr %slot9, i64 0
+  %v845 = ptrtoint ptr %t561 to i64
+  %t562 = inttoptr i64 %v845 to ptr
+  store i64 %v824, ptr %t562, align 1, !tbaa !2
+  %t563 = inttoptr i64 %v845 to ptr
+  %t564 = getelementptr i8, ptr %t563, i64 8
+  store i64 %v825, ptr %t564, align 1, !tbaa !2
+  %t565 = inttoptr i64 %v845 to ptr
+  %t566 = getelementptr i8, ptr %t565, i64 16
+  store i64 %v823, ptr %t566, align 1, !tbaa !2
+  %t567 = inttoptr i64 %v845 to ptr
+  %t568 = getelementptr i8, ptr %t567, i64 24
+  store i64 %v828, ptr %t568, align 1, !tbaa !2
+  %t569 = inttoptr i64 %v845 to ptr
+  %t570 = getelementptr i8, ptr %t569, i64 32
+  store i64 %v834, ptr %t570, align 1, !tbaa !2
+  %t571 = inttoptr i64 %v845 to ptr
+  %t572 = getelementptr i8, ptr %t571, i64 40
+  store i64 %v835, ptr %t572, align 1, !tbaa !2
+  %t573 = inttoptr i64 %v845 to ptr
+  %t574 = getelementptr i8, ptr %t573, i64 48
+  store i64 %v836, ptr %t574, align 1, !tbaa !2
+  %t575 = inttoptr i64 %v845 to ptr
+  %t576 = getelementptr i8, ptr %t575, i64 56
+  store i64 %v839, ptr %t576, align 1, !tbaa !2
+  %v846 = add i64 0, 134217729
+  %v847 = add i64 0, 8
+  %v848 = call i64 @ores_record_new(i64 %v846, i64 %v847, i64 %v845)
+  %v849 = add i64 0, 0
+  %t577 = icmp ne i64 %v848, %v849
+  %v850 = zext i1 %t577 to i8
+  %t578 = icmp ne i8 %v850, 0
+  br i1 %t578, label %edge137_0, label %edge137_1
+edge137_0:
+  br label %b138
+edge137_1:
+  br label %b1
+b138:
+  %v851 = add i64 0, 17
+  %t579 = and i64 %v851, 63
+  %v852 = lshr i64 %v51, %t579
+  %v853 = add i64 0, 131071
+  %v854 = and i64 %v51, %v853
+  %v855 = add i64 0, 0
+  %t580 = icmp ne i64 %v854, %v855
+  %v856 = zext i1 %t580 to i8
+  %t581 = icmp ne i8 %v856, 0
+  br i1 %t581, label %edge138_0, label %edge138_1
+edge138_0:
+  br label %b139
+edge138_1:
+  br label %b1
+b139:
+  %t582 = inttoptr i64 %v3 to ptr
+  %v857 = load i64, ptr %t582, align 1, !tbaa !2
+  %t583 = icmp ule i64 %v854, %v857
+  %v858 = zext i1 %t583 to i8
+  %t584 = icmp ne i8 %v858, 0
+  br i1 %t584, label %edge139_0, label %edge139_1
+edge139_0:
+  br label %b140
+edge139_1:
+  br label %b1
+b140:
+  %v859 = add i64 0, -1
+  %v860 = add i64 %v854, %v859
+  %v861 = add i64 0, 33328
+  %v862 = add i64 %v3, %v861
+  %v863 = add i64 0, 3
+  %t585 = and i64 %v863, 63
+  %v864 = shl i64 %v860, %t585
+  %v865 = add i64 %v862, %v864
+  %t586 = inttoptr i64 %v865 to ptr
+  %v866 = load i64, ptr %t586, align 1, !tbaa !2
+  %t587 = icmp eq i64 %v852, %v866
+  %v867 = zext i1 %t587 to i8
+  %t588 = icmp ne i8 %v867, 0
+  br i1 %t588, label %edge140_0, label %edge140_1
+edge140_0:
+  br label %b141
+edge140_1:
+  br label %b1
+b141:
+  %v868 = add i64 0, 6
+  %t589 = and i64 %v868, 63
+  %v869 = lshr i64 %v860, %t589
+  %v870 = add i64 0, 48
+  %v871 = add i64 %v3, %v870
+  %v872 = add i64 0, 3
+  %t590 = and i64 %v872, 63
+  %v873 = shl i64 %v869, %t590
+  %v874 = add i64 %v871, %v873
+  %t591 = inttoptr i64 %v874 to ptr
+  %v875 = load i64, ptr %t591, align 1, !tbaa !2
+  %v876 = add i64 0, 560
+  %v877 = add i64 %v3, %v876
+  %v878 = add i64 0, 3
+  %t592 = and i64 %v878, 63
+  %v879 = shl i64 %v860, %t592
+  %v880 = add i64 %v877, %v879
+  %t593 = inttoptr i64 %v880 to ptr
+  %v881 = load i64, ptr %t593, align 1, !tbaa !2
+  %v882 = add i64 0, 0
+  %t594 = icmp ne i64 %v881, %v882
+  %v883 = zext i1 %t594 to i8
+  %t595 = icmp ne i8 %v883, 0
+  br i1 %t595, label %edge141_0, label %edge141_1
+edge141_0:
+  br label %b142
+edge141_1:
+  br label %b1
+b142:
+  %t596 = inttoptr i64 %v3 to ptr
+  %t597 = getelementptr i8, ptr %t596, i64 40
+  %v884 = load i64, ptr %t597, align 1, !tbaa !2
+  %v885 = add i64 0, 0
+  %t598 = icmp eq i64 %v884, %v885
+  %v886 = zext i1 %t598 to i8
+  %v887 = add i64 0, 17
+  %t599 = and i64 %v887, 63
+  %v888 = lshr i64 %v51, %t599
+  %t600 = inttoptr i64 %v3 to ptr
+  %t601 = getelementptr i8, ptr %t600, i64 66120
+  %v889 = load i64, ptr %t601, align 1, !tbaa !2
+  %t602 = icmp uge i64 %v888, %v889
+  %v890 = zext i1 %t602 to i8
+  %v891 = or i8 %v886, %v890
+  %t603 = icmp ne i8 %v891, 0
+  br i1 %t603, label %edge142_0, label %edge142_1
+edge142_0:
+  br label %b143
+edge142_1:
+  br label %b1
+b143:
+  %v892 = call i32 @oreslang_int_array_try_add(i64 %v875, i64 %v881, i64 %v848)
+  %v893 = add i32 0, 0
+  %t604 = icmp eq i32 %v892, %v893
+  %v894 = zext i1 %t604 to i8
+  %t605 = icmp ne i8 %v894, 0
+  br i1 %t605, label %edge143_0, label %edge143_1
+edge143_0:
+  br label %b144
+edge143_1:
+  br label %b1
+b144:
+  %v895 = add i64 0, 0
+  br label %edge144_0
+edge144_0:
+  br label %b92
+b92:
+  %v896 = add i64 0, 1
+  %t606 = call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %v511, i64 %v896)
+  %v897 = extractvalue { i64, i1 } %t606, 0
+  %t607 = extractvalue { i64, i1 } %t606, 1
+  %v898 = zext i1 %t607 to i8
+  %v899 = add i8 0, 0
+  %t608 = icmp eq i8 %v898, %v899
+  %v900 = zext i1 %t608 to i8
+  %v901 = add i64 0, -1
+  %t609 = icmp ne i8 %v900, 0
+  br i1 %t609, label %edge92_0, label %edge92_1
+edge92_0:
+  br label %b145
+edge92_1:
+  br label %b2
+b145:
+  br label %edge145_0
+edge145_0:
+  br label %b85
+b87:
+  %v909 = add i64 0, 3
+  %v910 = add i64 0, 0
+  %t610 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %v911 = ptrtoint ptr %t610 to i64
+  %v912 = add i64 0, 8
+  %v913 = call i64 @ores_string_literal(i64 %v911, i64 %v912)
+  %v914 = add i64 0, 0
+  %t611 = icmp ne i64 %v913, %v914
+  %v915 = zext i1 %t611 to i8
+  %t612 = icmp ne i8 %v915, 0
+  br i1 %t612, label %edge87_0, label %edge87_1
+edge87_0:
+  br label %b146
+edge87_1:
+  br label %b1
+b146:
+  %v916 = call i32 @ores_string_region_is_healthy()
+  %v917 = add i32 0, 0
+  %t613 = icmp ne i32 %v916, %v917
+  %v918 = zext i1 %t613 to i8
+  %t614 = icmp ne i8 %v918, 0
+  br i1 %t614, label %edge146_0, label %edge146_1
+edge146_0:
+  br label %b147
+edge146_1:
+  br label %b1
+b147:
+  %t615 = getelementptr i8, ptr @atto_nominal_text_23, i64 0
+  %v919 = ptrtoint ptr %t615 to i64
+  %v920 = add i64 0, 8
+  %v921 = call i64 @ores_string_literal(i64 %v919, i64 %v920)
+  %v922 = add i64 0, 0
+  %t616 = icmp ne i64 %v921, %v922
+  %v923 = zext i1 %t616 to i8
+  %t617 = icmp ne i8 %v923, 0
+  br i1 %t617, label %edge147_0, label %edge147_1
+edge147_0:
+  br label %b148
+edge147_1:
+  br label %b1
+b148:
+  %v924 = call i32 @ores_string_region_is_healthy()
+  %v925 = add i32 0, 0
+  %t618 = icmp ne i32 %v924, %v925
+  %v926 = zext i1 %t618 to i8
+  %t619 = icmp ne i8 %v926, 0
+  br i1 %t619, label %edge148_0, label %edge148_1
+edge148_0:
+  br label %b149
+edge148_1:
+  br label %b1
+b149:
+  %v927 = add i64 0, 0
+  %v928 = add i64 0, 0
+  %v929 = add i64 0, 0
+  %t620 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v930 = ptrtoint ptr %t620 to i64
+  %v931 = add i64 0, 0
+  %v932 = call i64 @ores_string_literal(i64 %v930, i64 %v931)
+  %v933 = add i64 0, 0
+  %t621 = icmp ne i64 %v932, %v933
+  %v934 = zext i1 %t621 to i8
+  %t622 = icmp ne i8 %v934, 0
+  br i1 %t622, label %edge149_0, label %edge149_1
+edge149_0:
+  br label %b150
+edge149_1:
+  br label %b1
+b150:
+  %v935 = call i32 @ores_string_region_is_healthy()
+  %v936 = add i32 0, 0
+  %t623 = icmp ne i32 %v935, %v936
+  %v937 = zext i1 %t623 to i8
+  %t624 = icmp ne i8 %v937, 0
+  br i1 %t624, label %edge150_0, label %edge150_1
+edge150_0:
+  br label %b151
+edge150_1:
+  br label %b1
+b151:
+  %t625 = getelementptr i8, ptr %slot10, i64 0
+  %v938 = ptrtoint ptr %t625 to i64
+  %t626 = inttoptr i64 %v938 to ptr
+  store i64 %v909, ptr %t626, align 1, !tbaa !2
+  %t627 = inttoptr i64 %v938 to ptr
+  %t628 = getelementptr i8, ptr %t627, i64 8
+  store i64 %v910, ptr %t628, align 1, !tbaa !2
+  %t629 = inttoptr i64 %v938 to ptr
+  %t630 = getelementptr i8, ptr %t629, i64 16
+  store i64 %v913, ptr %t630, align 1, !tbaa !2
+  %t631 = inttoptr i64 %v938 to ptr
+  %t632 = getelementptr i8, ptr %t631, i64 24
+  store i64 %v921, ptr %t632, align 1, !tbaa !2
+  %t633 = inttoptr i64 %v938 to ptr
+  %t634 = getelementptr i8, ptr %t633, i64 32
+  store i64 %v927, ptr %t634, align 1, !tbaa !2
+  %t635 = inttoptr i64 %v938 to ptr
+  %t636 = getelementptr i8, ptr %t635, i64 40
+  store i64 %v928, ptr %t636, align 1, !tbaa !2
+  %t637 = inttoptr i64 %v938 to ptr
+  %t638 = getelementptr i8, ptr %t637, i64 48
+  store i64 %v929, ptr %t638, align 1, !tbaa !2
+  %t639 = inttoptr i64 %v938 to ptr
+  %t640 = getelementptr i8, ptr %t639, i64 56
+  store i64 %v932, ptr %t640, align 1, !tbaa !2
+  %v939 = add i64 0, 134217729
+  %v940 = add i64 0, 8
+  %v941 = call i64 @ores_record_new(i64 %v939, i64 %v940, i64 %v938)
+  %v942 = add i64 0, 0
+  %t641 = icmp ne i64 %v941, %v942
+  %v943 = zext i1 %t641 to i8
+  %t642 = icmp ne i8 %v943, 0
+  br i1 %t642, label %edge151_0, label %edge151_1
+edge151_0:
+  br label %b152
+edge151_1:
+  br label %b1
+b152:
+  %v944 = add i64 0, 17
+  %t643 = and i64 %v944, 63
+  %v945 = lshr i64 %v51, %t643
+  %v946 = add i64 0, 131071
+  %v947 = and i64 %v51, %v946
+  %v948 = add i64 0, 0
+  %t644 = icmp ne i64 %v947, %v948
+  %v949 = zext i1 %t644 to i8
+  %t645 = icmp ne i8 %v949, 0
+  br i1 %t645, label %edge152_0, label %edge152_1
+edge152_0:
+  br label %b153
+edge152_1:
+  br label %b1
+b153:
+  %t646 = inttoptr i64 %v3 to ptr
+  %v950 = load i64, ptr %t646, align 1, !tbaa !2
+  %t647 = icmp ule i64 %v947, %v950
+  %v951 = zext i1 %t647 to i8
+  %t648 = icmp ne i8 %v951, 0
+  br i1 %t648, label %edge153_0, label %edge153_1
+edge153_0:
+  br label %b154
+edge153_1:
+  br label %b1
+b154:
+  %v952 = add i64 0, -1
+  %v953 = add i64 %v947, %v952
+  %v954 = add i64 0, 33328
+  %v955 = add i64 %v3, %v954
+  %v956 = add i64 0, 3
+  %t649 = and i64 %v956, 63
+  %v957 = shl i64 %v953, %t649
+  %v958 = add i64 %v955, %v957
+  %t650 = inttoptr i64 %v958 to ptr
+  %v959 = load i64, ptr %t650, align 1, !tbaa !2
+  %t651 = icmp eq i64 %v945, %v959
+  %v960 = zext i1 %t651 to i8
+  %t652 = icmp ne i8 %v960, 0
+  br i1 %t652, label %edge154_0, label %edge154_1
+edge154_0:
+  br label %b155
+edge154_1:
+  br label %b1
+b155:
+  %v961 = add i64 0, 6
+  %t653 = and i64 %v961, 63
+  %v962 = lshr i64 %v953, %t653
+  %v963 = add i64 0, 48
+  %v964 = add i64 %v3, %v963
+  %v965 = add i64 0, 3
+  %t654 = and i64 %v965, 63
+  %v966 = shl i64 %v962, %t654
+  %v967 = add i64 %v964, %v966
+  %t655 = inttoptr i64 %v967 to ptr
+  %v968 = load i64, ptr %t655, align 1, !tbaa !2
+  %v969 = add i64 0, 560
+  %v970 = add i64 %v3, %v969
+  %v971 = add i64 0, 3
+  %t656 = and i64 %v971, 63
+  %v972 = shl i64 %v953, %t656
+  %v973 = add i64 %v970, %v972
+  %t657 = inttoptr i64 %v973 to ptr
+  %v974 = load i64, ptr %t657, align 1, !tbaa !2
+  %v975 = add i64 0, 0
+  %t658 = icmp ne i64 %v974, %v975
+  %v976 = zext i1 %t658 to i8
+  %t659 = icmp ne i8 %v976, 0
+  br i1 %t659, label %edge155_0, label %edge155_1
+edge155_0:
+  br label %b156
+edge155_1:
+  br label %b1
+b156:
+  %t660 = inttoptr i64 %v3 to ptr
+  %t661 = getelementptr i8, ptr %t660, i64 40
+  %v977 = load i64, ptr %t661, align 1, !tbaa !2
+  %v978 = add i64 0, 0
+  %t662 = icmp eq i64 %v977, %v978
+  %v979 = zext i1 %t662 to i8
+  %v980 = add i64 0, 17
+  %t663 = and i64 %v980, 63
+  %v981 = lshr i64 %v51, %t663
+  %t664 = inttoptr i64 %v3 to ptr
+  %t665 = getelementptr i8, ptr %t664, i64 66120
+  %v982 = load i64, ptr %t665, align 1, !tbaa !2
+  %t666 = icmp uge i64 %v981, %v982
+  %v983 = zext i1 %t666 to i8
+  %v984 = or i8 %v979, %v983
+  %t667 = icmp ne i8 %v984, 0
+  br i1 %t667, label %edge156_0, label %edge156_1
+edge156_0:
+  br label %b157
+edge156_1:
+  br label %b1
+b157:
+  %v985 = call i32 @oreslang_int_array_try_add(i64 %v968, i64 %v974, i64 %v941)
+  %v986 = add i32 0, 0
+  %t668 = icmp eq i32 %v985, %v986
+  %v987 = zext i1 %t668 to i8
+  %t669 = icmp ne i8 %v987, 0
+  br i1 %t669, label %edge157_0, label %edge157_1
+edge157_0:
+  br label %b158
+edge157_1:
+  br label %b1
+b158:
+  %v988 = add i64 0, 0
+  %v989 = add i32 0, 0
+  %t670 = insertvalue { i64, i32 } poison, i64 %v51, 0
+  %t671 = insertvalue { i64, i32 } %t670, i32 %v989, 1
+  ret { i64, i32 } %t671
 b1:
-  %v862 = add i64 0, 0
-  %v863 = add i32 0, 1
-  %t587 = insertvalue { i64, i32 } poison, i64 %v862, 0
-  %t588 = insertvalue { i64, i32 } %t587, i32 %v863, 1
-  ret { i64, i32 } %t588
+  %v990 = add i64 0, 0
+  %v991 = add i32 0, 1
+  %t672 = insertvalue { i64, i32 } poison, i64 %v990, 0
+  %t673 = insertvalue { i64, i32 } %t672, i32 %v991, 1
+  ret { i64, i32 } %t673
 b2:
-  %v0 = phi i64 [ %v775, %edge69_1 ]
-  %v864 = add i32 0, 2
-  %t589 = insertvalue { i64, i32 } poison, i64 %v0, 0
-  %t590 = insertvalue { i64, i32 } %t589, i32 %v864, 1
-  ret { i64, i32 } %t590
+  %v0 = phi i64 [ %v901, %edge92_1 ], [ %v322, %edge52_0 ]
+  %v992 = add i32 0, 2
+  %t674 = insertvalue { i64, i32 } poison, i64 %v0, 0
+  %t675 = insertvalue { i64, i32 } %t674, i32 %v992, 1
+  ret { i64, i32 } %t675
+b3:
+  %v1 = phi i64 [ %v322, %edge53_0 ]
+  %v993 = add i32 0, 3
+  %t676 = insertvalue { i64, i32 } poison, i64 %v1, 0
+  %t677 = insertvalue { i64, i32 } %t676, i32 %v993, 1
+  ret { i64, i32 } %t677
 }
 
 define internal i64 @atto_task_init_0(i64 %v0, i64 %v1) {
@@ -14159,7 +14545,7 @@ edge100_1:
 b101:
   %v373 = add i64 0, 0
   %v374 = call i64 @ores_record_get_text(i64 %v368, i64 %v369, i64 %v373)
-  %t358 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
+  %t358 = getelementptr i8, ptr @atto_nominal_text_39, i64 0
   %v375 = ptrtoint ptr %t358 to i64
   %v376 = add i64 0, 4
   %v377 = call i64 @ores_string_literal(i64 %v375, i64 %v376)
@@ -14634,7 +15020,7 @@ b138:
 edge138_0:
   br label %b140
 b139:
-  %t477 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
+  %t477 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
   %v502 = ptrtoint ptr %t477 to i64
   %v503 = add i64 0, 17
   %v504 = call i64 @ores_string_literal(i64 %v502, i64 %v503)
@@ -14693,7 +15079,7 @@ edge144_1:
   br label %b146
 b145:
   %v515 = add i64 0, 1
-  %t486 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t486 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v516 = ptrtoint ptr %t486 to i64
   %v517 = add i64 0, 16
   %v518 = call i64 @ores_string_literal(i64 %v516, i64 %v517)
@@ -14753,7 +15139,7 @@ edge146_1:
   br label %b151
 b150:
   %v532 = add i64 0, 1
-  %t499 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t499 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v533 = ptrtoint ptr %t499 to i64
   %v534 = add i64 0, 16
   %v535 = call i64 @ores_string_literal(i64 %v533, i64 %v534)
@@ -14813,7 +15199,7 @@ edge151_1:
   br label %b156
 b155:
   %v549 = add i64 0, 1
-  %t512 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t512 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v550 = ptrtoint ptr %t512 to i64
   %v551 = add i64 0, 24
   %v552 = call i64 @ores_string_literal(i64 %v550, i64 %v551)
@@ -14945,7 +15331,7 @@ edge165_0:
   br label %b163
 b162:
   %v585 = add i64 0, 1
-  %t543 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t543 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v586 = ptrtoint ptr %t543 to i64
   %v587 = add i64 0, 22
   %v588 = call i64 @ores_string_literal(i64 %v586, i64 %v587)
@@ -15787,7 +16173,7 @@ edge42_1:
   br label %b44
 b43:
   %v228 = add i64 0, 1
-  %t135 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t135 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v229 = ptrtoint ptr %t135 to i64
   %v230 = add i64 0, 16
   %v231 = call i64 @ores_string_literal(i64 %v229, i64 %v230)
@@ -15847,7 +16233,7 @@ edge44_1:
   br label %b49
 b48:
   %v245 = add i64 0, 1
-  %t148 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t148 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v246 = ptrtoint ptr %t148 to i64
   %v247 = add i64 0, 16
   %v248 = call i64 @ores_string_literal(i64 %v246, i64 %v247)
@@ -15907,7 +16293,7 @@ edge49_1:
   br label %b54
 b53:
   %v262 = add i64 0, 1
-  %t161 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t161 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v263 = ptrtoint ptr %t161 to i64
   %v264 = add i64 0, 24
   %v265 = call i64 @ores_string_literal(i64 %v263, i64 %v264)
@@ -16039,7 +16425,7 @@ edge63_0:
   br label %b61
 b60:
   %v298 = add i64 0, 1
-  %t192 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t192 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v299 = ptrtoint ptr %t192 to i64
   %v300 = add i64 0, 22
   %v301 = call i64 @ores_string_literal(i64 %v299, i64 %v300)
@@ -16316,7 +16702,7 @@ b15:
   %t43 = inttoptr i64 %v13 to ptr
   %t44 = getelementptr i8, ptr %t43, i64 144
   %v55 = load i64, ptr %t44, align 1, !tbaa !2
-  %t45 = getelementptr i8, ptr @atto_nominal_text_25, i64 0
+  %t45 = getelementptr i8, ptr @atto_nominal_text_26, i64 0
   %v56 = ptrtoint ptr %t45 to i64
   %v57 = add i64 0, 3
   %v58 = call i64 @ores_string_literal(i64 %v56, i64 %v57)
@@ -16388,7 +16774,7 @@ b24:
   %t57 = inttoptr i64 %v13 to ptr
   %t58 = getelementptr i8, ptr %t57, i64 144
   %v74 = load i64, ptr %t58, align 1, !tbaa !2
-  %t59 = getelementptr i8, ptr @atto_nominal_text_34, i64 0
+  %t59 = getelementptr i8, ptr @atto_nominal_text_35, i64 0
   %v75 = ptrtoint ptr %t59 to i64
   %v76 = add i64 0, 5
   %v77 = call i64 @ores_string_literal(i64 %v75, i64 %v76)
@@ -16761,7 +17147,7 @@ b54:
   %t146 = inttoptr i64 %v13 to ptr
   %t147 = getelementptr i8, ptr %t146, i64 168
   %v190 = load i64, ptr %t147, align 1, !tbaa !2
-  %t148 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
+  %t148 = getelementptr i8, ptr @atto_nominal_text_34, i64 0
   %v191 = ptrtoint ptr %t148 to i64
   %v192 = add i64 0, 4
   %v193 = call i64 @ores_string_literal(i64 %v191, i64 %v192)
@@ -17337,7 +17723,7 @@ b92:
 edge92_0:
   br label %b94
 b93:
-  %t284 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
+  %t284 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
   %v406 = ptrtoint ptr %t284 to i64
   %v407 = add i64 0, 17
   %v408 = call i64 @ores_string_literal(i64 %v406, i64 %v407)
@@ -17444,2701 +17830,2711 @@ edge99_0:
 edge99_1:
   br label %b104
 b103:
-  %v433 = add i64 0, 1
-  %t302 = getelementptr i8, ptr %slot7, i64 0
-  %v434 = ptrtoint ptr %t302 to i64
-  %v435 = call i32 @ores_source_mail_state_get(i64 %v433, i64 %v434)
-  %v436 = add i32 0, 1
-  %t303 = icmp eq i32 %v435, %v436
-  %v437 = zext i1 %t303 to i8
-  %t304 = icmp ne i8 %v437, 0
-  br i1 %t304, label %edge103_0, label %edge103_1
+  %t302 = inttoptr i64 %v13 to ptr
+  %t303 = getelementptr i8, ptr %t302, i64 192
+  %v434 = load i64, ptr %t303, align 1, !tbaa !2
+  %v435 = add i64 0, 17
+  %t304 = and i64 %v435, 63
+  %v436 = lshr i64 %v434, %t304
+  %v437 = add i64 0, 131071
+  %v438 = and i64 %v434, %v437
+  %v439 = add i64 0, 0
+  %t305 = icmp ne i64 %v438, %v439
+  %v440 = zext i1 %t305 to i8
+  %t306 = icmp ne i8 %v440, 0
+  br i1 %t306, label %edge103_0, label %edge103_1
 edge103_0:
   br label %b106
 edge103_1:
-  br label %b107
-b107:
-  %v438 = add i32 0, 2
-  %t305 = icmp eq i32 %v435, %v438
-  %v439 = zext i1 %t305 to i8
-  %v440 = add i64 0, 0
-  %t306 = icmp ne i8 %v439, 0
-  br i1 %t306, label %edge107_0, label %edge107_1
-edge107_0:
-  br label %b4
-edge107_1:
   br label %b3
 b106:
-  %t307 = inttoptr i64 %v434 to ptr
+  %t307 = inttoptr i64 %v15 to ptr
   %v441 = load i64, ptr %t307, align 1, !tbaa !2
-  %v442 = add i64 0, 0
-  %t308 = getelementptr i8, ptr %slot8, i64 0
-  %v443 = ptrtoint ptr %t308 to i64
-  %v444 = call i32 @ores_source_mail_state_get(i64 %v442, i64 %v443)
-  %v445 = add i32 0, 1
-  %t309 = icmp eq i32 %v444, %v445
-  %v446 = zext i1 %t309 to i8
-  %t310 = icmp ne i8 %v446, 0
-  br i1 %t310, label %edge106_0, label %edge106_1
+  %t308 = icmp ule i64 %v438, %v441
+  %v442 = zext i1 %t308 to i8
+  %t309 = icmp ne i8 %v442, 0
+  br i1 %t309, label %edge106_0, label %edge106_1
 edge106_0:
-  br label %b108
+  br label %b107
 edge106_1:
-  br label %b109
-b109:
-  %v447 = add i32 0, 2
-  %t311 = icmp eq i32 %v444, %v447
-  %v448 = zext i1 %t311 to i8
-  %v449 = add i64 0, 0
-  %t312 = icmp ne i8 %v448, 0
-  br i1 %t312, label %edge109_0, label %edge109_1
-edge109_0:
-  br label %b4
-edge109_1:
+  br label %b3
+b107:
+  %v443 = add i64 0, -1
+  %v444 = add i64 %v438, %v443
+  %v445 = add i64 0, 33328
+  %v446 = add i64 %v15, %v445
+  %v447 = add i64 0, 3
+  %t310 = and i64 %v447, 63
+  %v448 = shl i64 %v444, %t310
+  %v449 = add i64 %v446, %v448
+  %t311 = inttoptr i64 %v449 to ptr
+  %v450 = load i64, ptr %t311, align 1, !tbaa !2
+  %t312 = icmp eq i64 %v436, %v450
+  %v451 = zext i1 %t312 to i8
+  %t313 = icmp ne i8 %v451, 0
+  br i1 %t313, label %edge107_0, label %edge107_1
+edge107_0:
+  br label %b108
+edge107_1:
   br label %b3
 b108:
-  %t313 = inttoptr i64 %v443 to ptr
-  %v450 = load i64, ptr %t313, align 1, !tbaa !2
-  %v451 = call i64 @ores_string_concat(i64 %v441, i64 %v450)
-  %v452 = call i32 @ores_string_region_is_healthy()
-  %v453 = add i32 0, 0
-  %t314 = icmp ne i32 %v452, %v453
-  %v454 = zext i1 %t314 to i8
-  %t315 = icmp ne i8 %v454, 0
-  br i1 %t315, label %edge108_0, label %edge108_1
+  %v452 = add i64 0, 6
+  %t314 = and i64 %v452, 63
+  %v453 = lshr i64 %v444, %t314
+  %v454 = add i64 0, 48
+  %v455 = add i64 %v15, %v454
+  %v456 = add i64 0, 3
+  %t315 = and i64 %v456, 63
+  %v457 = shl i64 %v453, %t315
+  %v458 = add i64 %v455, %v457
+  %t316 = inttoptr i64 %v458 to ptr
+  %v459 = load i64, ptr %t316, align 1, !tbaa !2
+  %v460 = add i64 0, 560
+  %v461 = add i64 %v15, %v460
+  %v462 = add i64 0, 3
+  %t317 = and i64 %v462, 63
+  %v463 = shl i64 %v444, %t317
+  %v464 = add i64 %v461, %v463
+  %t318 = inttoptr i64 %v464 to ptr
+  %v465 = load i64, ptr %t318, align 1, !tbaa !2
+  %v466 = add i64 0, 0
+  %t319 = icmp ne i64 %v465, %v466
+  %v467 = zext i1 %t319 to i8
+  %t320 = icmp ne i8 %v467, 0
+  br i1 %t320, label %edge108_0, label %edge108_1
 edge108_0:
-  br label %b110
+  br label %b109
 edge108_1:
   br label %b3
-b110:
-  %v455 = add i64 0, 0
-  %t316 = icmp ne i64 %v451, %v455
-  %v456 = zext i1 %t316 to i8
-  %t317 = icmp ne i8 %v456, 0
-  br i1 %t317, label %edge110_0, label %edge110_1
-edge110_0:
+b109:
+  %v468 = call i64 @oreslang_int_array_length(i64 %v459, i64 %v465)
+  %v469 = add i64 0, 1
+  %v470 = add i64 %v16, %v469
+  %t321 = call { i64, i32 } @atto_nominal_function_14(i64 %v470, i64 %v15)
+  %v471 = extractvalue { i64, i32 } %t321, 0
+  %v472 = extractvalue { i64, i32 } %t321, 1
+  %t322 = icmp ne i32 %v472, 0
+  br i1 %t322, label %edge109_0, label %edge109_1
+edge109_0:
   br label %b111
-edge110_1:
-  br label %b3
+edge109_1:
+  br label %b110
 b111:
-  %t318 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
-  %v457 = ptrtoint ptr %t318 to i64
-  %v458 = add i64 0, 1
-  %v459 = call i64 @ores_string_literal(i64 %v457, i64 %v458)
-  %v460 = add i64 0, 0
-  %t319 = icmp ne i64 %v459, %v460
-  %v461 = zext i1 %t319 to i8
-  %t320 = icmp ne i8 %v461, 0
-  br i1 %t320, label %edge111_0, label %edge111_1
+  %v473 = add i32 0, 2
+  %t323 = icmp eq i32 %v472, %v473
+  %v474 = zext i1 %t323 to i8
+  %t324 = icmp ne i8 %v474, 0
+  br i1 %t324, label %edge111_0, label %edge111_1
 edge111_0:
-  br label %b112
+  br label %b4
 edge111_1:
-  br label %b3
+  br label %b112
 b112:
-  %v462 = call i32 @ores_string_region_is_healthy()
-  %v463 = add i32 0, 0
-  %t321 = icmp ne i32 %v462, %v463
-  %v464 = zext i1 %t321 to i8
-  %t322 = icmp ne i8 %v464, 0
-  br i1 %t322, label %edge112_0, label %edge112_1
+  %v475 = add i32 0, 3
+  %t325 = icmp eq i32 %v472, %v475
+  %v476 = zext i1 %t325 to i8
+  %t326 = icmp ne i8 %v476, 0
+  br i1 %t326, label %edge112_0, label %edge112_1
 edge112_0:
-  br label %b113
+  br label %b5
 edge112_1:
   br label %b3
-b113:
-  %v465 = call i64 @ores_string_concat(i64 %v451, i64 %v459)
-  %v466 = call i32 @ores_string_region_is_healthy()
-  %v467 = add i32 0, 0
-  %t323 = icmp ne i32 %v466, %v467
-  %v468 = zext i1 %t323 to i8
-  %t324 = icmp ne i8 %v468, 0
-  br i1 %t324, label %edge113_0, label %edge113_1
-edge113_0:
+b110:
+  %t327 = icmp slt i64 %v468, %v471
+  %v477 = zext i1 %t327 to i8
+  %v478 = zext i8 %v477 to i64
+  br label %edge110_0
+edge110_0:
+  br label %b105
+b104:
+  %v479 = add i64 0, 0
+  br label %edge104_0
+edge104_0:
+  br label %b105
+b105:
+  %v433 = phi i64 [ %v479, %edge104_0 ], [ %v478, %edge110_0 ]
+  %t328 = icmp ne i64 %v433, 0
+  br i1 %t328, label %edge105_0, label %edge105_1
+edge105_0:
+  br label %b113
+edge105_1:
   br label %b114
-edge113_1:
-  br label %b3
-b114:
-  %v469 = add i64 0, 0
-  %t325 = icmp ne i64 %v465, %v469
-  %v470 = zext i1 %t325 to i8
-  %t326 = icmp ne i8 %v470, 0
-  br i1 %t326, label %edge114_0, label %edge114_1
-edge114_0:
-  br label %b115
-edge114_1:
-  br label %b3
-b115:
-  %v471 = add i64 0, 1
-  %v472 = call i32 @ores_source_mail_state_set(i64 %v471, i64 %v465)
-  %v473 = add i32 0, 1
-  %t327 = icmp eq i32 %v472, %v473
-  %v474 = zext i1 %t327 to i8
-  %t328 = icmp ne i8 %v474, 0
-  br i1 %t328, label %edge115_0, label %edge115_1
-edge115_0:
+b113:
+  %v480 = add i64 0, 1
+  %t329 = getelementptr i8, ptr %slot7, i64 0
+  %v481 = ptrtoint ptr %t329 to i64
+  %v482 = call i32 @ores_source_mail_state_get(i64 %v480, i64 %v481)
+  %v483 = add i32 0, 1
+  %t330 = icmp eq i32 %v482, %v483
+  %v484 = zext i1 %t330 to i8
+  %t331 = icmp ne i8 %v484, 0
+  br i1 %t331, label %edge113_0, label %edge113_1
+edge113_0:
   br label %b116
-edge115_1:
+edge113_1:
+  br label %b117
+b117:
+  %v485 = add i32 0, 2
+  %t332 = icmp eq i32 %v482, %v485
+  %v486 = zext i1 %t332 to i8
+  %v487 = add i64 0, 0
+  %t333 = icmp ne i8 %v486, 0
+  br i1 %t333, label %edge117_0, label %edge117_1
+edge117_0:
+  br label %b4
+edge117_1:
   br label %b3
 b116:
-  %v475 = add i64 0, 0
-  %v476 = add i64 0, 4
-  %t329 = getelementptr i8, ptr %slot9, i64 0
-  %v477 = ptrtoint ptr %t329 to i64
-  %v478 = call i32 @ores_source_mail_state_get(i64 %v476, i64 %v477)
-  %v479 = add i32 0, 1
-  %t330 = icmp eq i32 %v478, %v479
-  %v480 = zext i1 %t330 to i8
-  %t331 = icmp ne i8 %v480, 0
-  br i1 %t331, label %edge116_0, label %edge116_1
+  %t334 = inttoptr i64 %v481 to ptr
+  %v488 = load i64, ptr %t334, align 1, !tbaa !2
+  %v489 = add i64 0, 0
+  %t335 = getelementptr i8, ptr %slot8, i64 0
+  %v490 = ptrtoint ptr %t335 to i64
+  %v491 = call i32 @ores_source_mail_state_get(i64 %v489, i64 %v490)
+  %v492 = add i32 0, 1
+  %t336 = icmp eq i32 %v491, %v492
+  %v493 = zext i1 %t336 to i8
+  %t337 = icmp ne i8 %v493, 0
+  br i1 %t337, label %edge116_0, label %edge116_1
 edge116_0:
-  br label %b117
-edge116_1:
   br label %b118
-b118:
-  %v481 = add i32 0, 2
-  %t332 = icmp eq i32 %v478, %v481
-  %v482 = zext i1 %t332 to i8
-  %v483 = add i64 0, 0
-  %t333 = icmp ne i8 %v482, 0
-  br i1 %t333, label %edge118_0, label %edge118_1
-edge118_0:
-  br label %b4
-edge118_1:
-  br label %b3
-b117:
-  %t334 = inttoptr i64 %v477 to ptr
-  %v484 = load i64, ptr %t334, align 1, !tbaa !2
-  %v485 = add i64 0, 1
-  %t335 = call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %v484, i64 %v485)
-  %v486 = extractvalue { i64, i1 } %t335, 0
-  %t336 = extractvalue { i64, i1 } %t335, 1
-  %v487 = zext i1 %t336 to i8
-  %v488 = add i8 0, 0
-  %t337 = icmp eq i8 %v487, %v488
-  %v489 = zext i1 %t337 to i8
-  %v490 = add i64 0, -1
-  %t338 = icmp ne i8 %v489, 0
-  br i1 %t338, label %edge117_0, label %edge117_1
-edge117_0:
+edge116_1:
   br label %b119
-edge117_1:
-  br label %b4
 b119:
-  %v491 = add i64 0, 4
-  %v492 = call i32 @ores_source_mail_state_set(i64 %v491, i64 %v486)
-  %v493 = add i32 0, 1
-  %t339 = icmp eq i32 %v492, %v493
-  %v494 = zext i1 %t339 to i8
-  %t340 = icmp ne i8 %v494, 0
-  br i1 %t340, label %edge119_0, label %edge119_1
+  %v494 = add i32 0, 2
+  %t338 = icmp eq i32 %v491, %v494
+  %v495 = zext i1 %t338 to i8
+  %v496 = add i64 0, 0
+  %t339 = icmp ne i8 %v495, 0
+  br i1 %t339, label %edge119_0, label %edge119_1
 edge119_0:
-  br label %b120
+  br label %b4
 edge119_1:
   br label %b3
+b118:
+  %t340 = inttoptr i64 %v490 to ptr
+  %v497 = load i64, ptr %t340, align 1, !tbaa !2
+  %v498 = call i64 @ores_string_concat(i64 %v488, i64 %v497)
+  %v499 = call i32 @ores_string_region_is_healthy()
+  %v500 = add i32 0, 0
+  %t341 = icmp ne i32 %v499, %v500
+  %v501 = zext i1 %t341 to i8
+  %t342 = icmp ne i8 %v501, 0
+  br i1 %t342, label %edge118_0, label %edge118_1
+edge118_0:
+  br label %b120
+edge118_1:
+  br label %b3
 b120:
-  %v495 = add i64 0, 0
-  %t341 = inttoptr i64 %v13 to ptr
-  %t342 = getelementptr i8, ptr %t341, i64 192
-  %v496 = load i64, ptr %t342, align 1, !tbaa !2
-  %v497 = add i64 0, 4
-  %t343 = getelementptr i8, ptr %slot10, i64 0
-  %v498 = ptrtoint ptr %t343 to i64
-  %v499 = call i32 @ores_source_mail_state_get(i64 %v497, i64 %v498)
-  %v500 = add i32 0, 1
-  %t344 = icmp eq i32 %v499, %v500
-  %v501 = zext i1 %t344 to i8
-  %t345 = icmp ne i8 %v501, 0
-  br i1 %t345, label %edge120_0, label %edge120_1
+  %v502 = add i64 0, 0
+  %t343 = icmp ne i64 %v498, %v502
+  %v503 = zext i1 %t343 to i8
+  %t344 = icmp ne i8 %v503, 0
+  br i1 %t344, label %edge120_0, label %edge120_1
 edge120_0:
   br label %b121
 edge120_1:
-  br label %b122
-b122:
-  %v502 = add i32 0, 2
-  %t346 = icmp eq i32 %v499, %v502
-  %v503 = zext i1 %t346 to i8
-  %v504 = add i64 0, 0
-  %t347 = icmp ne i8 %v503, 0
-  br i1 %t347, label %edge122_0, label %edge122_1
-edge122_0:
-  br label %b4
-edge122_1:
   br label %b3
 b121:
-  %t348 = inttoptr i64 %v498 to ptr
-  %v505 = load i64, ptr %t348, align 1, !tbaa !2
-  %v506 = add i64 0, 17
-  %t349 = and i64 %v506, 63
-  %v507 = lshr i64 %v496, %t349
-  %v508 = add i64 0, 131071
-  %v509 = and i64 %v496, %v508
-  %v510 = add i64 0, 0
-  %t350 = icmp ne i64 %v509, %v510
-  %v511 = zext i1 %t350 to i8
-  %t351 = icmp ne i8 %v511, 0
-  br i1 %t351, label %edge121_0, label %edge121_1
+  %t345 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
+  %v504 = ptrtoint ptr %t345 to i64
+  %v505 = add i64 0, 1
+  %v506 = call i64 @ores_string_literal(i64 %v504, i64 %v505)
+  %v507 = add i64 0, 0
+  %t346 = icmp ne i64 %v506, %v507
+  %v508 = zext i1 %t346 to i8
+  %t347 = icmp ne i8 %v508, 0
+  br i1 %t347, label %edge121_0, label %edge121_1
 edge121_0:
-  br label %b123
+  br label %b122
 edge121_1:
   br label %b3
+b122:
+  %v509 = call i32 @ores_string_region_is_healthy()
+  %v510 = add i32 0, 0
+  %t348 = icmp ne i32 %v509, %v510
+  %v511 = zext i1 %t348 to i8
+  %t349 = icmp ne i8 %v511, 0
+  br i1 %t349, label %edge122_0, label %edge122_1
+edge122_0:
+  br label %b123
+edge122_1:
+  br label %b3
 b123:
-  %t352 = inttoptr i64 %v15 to ptr
-  %v512 = load i64, ptr %t352, align 1, !tbaa !2
-  %t353 = icmp ule i64 %v509, %v512
-  %v513 = zext i1 %t353 to i8
-  %t354 = icmp ne i8 %v513, 0
-  br i1 %t354, label %edge123_0, label %edge123_1
+  %v512 = call i64 @ores_string_concat(i64 %v498, i64 %v506)
+  %v513 = call i32 @ores_string_region_is_healthy()
+  %v514 = add i32 0, 0
+  %t350 = icmp ne i32 %v513, %v514
+  %v515 = zext i1 %t350 to i8
+  %t351 = icmp ne i8 %v515, 0
+  br i1 %t351, label %edge123_0, label %edge123_1
 edge123_0:
   br label %b124
 edge123_1:
   br label %b3
 b124:
-  %v514 = add i64 0, -1
-  %v515 = add i64 %v509, %v514
-  %v516 = add i64 0, 33328
-  %v517 = add i64 %v15, %v516
-  %v518 = add i64 0, 3
-  %t355 = and i64 %v518, 63
-  %v519 = shl i64 %v515, %t355
-  %v520 = add i64 %v517, %v519
-  %t356 = inttoptr i64 %v520 to ptr
-  %v521 = load i64, ptr %t356, align 1, !tbaa !2
-  %t357 = icmp eq i64 %v507, %v521
-  %v522 = zext i1 %t357 to i8
-  %t358 = icmp ne i8 %v522, 0
-  br i1 %t358, label %edge124_0, label %edge124_1
+  %v516 = add i64 0, 0
+  %t352 = icmp ne i64 %v512, %v516
+  %v517 = zext i1 %t352 to i8
+  %t353 = icmp ne i8 %v517, 0
+  br i1 %t353, label %edge124_0, label %edge124_1
 edge124_0:
   br label %b125
 edge124_1:
   br label %b3
 b125:
-  %v523 = add i64 0, 6
-  %t359 = and i64 %v523, 63
-  %v524 = lshr i64 %v515, %t359
-  %v525 = add i64 0, 48
-  %v526 = add i64 %v15, %v525
-  %v527 = add i64 0, 3
-  %t360 = and i64 %v527, 63
-  %v528 = shl i64 %v524, %t360
-  %v529 = add i64 %v526, %v528
-  %t361 = inttoptr i64 %v529 to ptr
-  %v530 = load i64, ptr %t361, align 1, !tbaa !2
-  %v531 = add i64 0, 560
-  %v532 = add i64 %v15, %v531
-  %v533 = add i64 0, 3
-  %t362 = and i64 %v533, 63
-  %v534 = shl i64 %v515, %t362
-  %v535 = add i64 %v532, %v534
-  %t363 = inttoptr i64 %v535 to ptr
-  %v536 = load i64, ptr %t363, align 1, !tbaa !2
-  %v537 = add i64 0, 0
-  %t364 = icmp ne i64 %v536, %v537
-  %v538 = zext i1 %t364 to i8
-  %t365 = icmp ne i8 %v538, 0
-  br i1 %t365, label %edge125_0, label %edge125_1
+  %v518 = add i64 0, 1
+  %v519 = call i32 @ores_source_mail_state_set(i64 %v518, i64 %v512)
+  %v520 = add i32 0, 1
+  %t354 = icmp eq i32 %v519, %v520
+  %v521 = zext i1 %t354 to i8
+  %t355 = icmp ne i8 %v521, 0
+  br i1 %t355, label %edge125_0, label %edge125_1
 edge125_0:
   br label %b126
 edge125_1:
   br label %b3
 b126:
-  %v539 = call i32 @oreslang_int_array_try_add(i64 %v530, i64 %v536, i64 %v505)
-  %v540 = add i32 0, 0
-  %t366 = icmp eq i32 %v539, %v540
-  %v541 = zext i1 %t366 to i8
-  %t367 = icmp ne i8 %v541, 0
-  br i1 %t367, label %edge126_0, label %edge126_1
+  %v522 = add i64 0, 0
+  %v523 = add i64 0, 4
+  %t356 = getelementptr i8, ptr %slot9, i64 0
+  %v524 = ptrtoint ptr %t356 to i64
+  %v525 = call i32 @ores_source_mail_state_get(i64 %v523, i64 %v524)
+  %v526 = add i32 0, 1
+  %t357 = icmp eq i32 %v525, %v526
+  %v527 = zext i1 %t357 to i8
+  %t358 = icmp ne i8 %v527, 0
+  br i1 %t358, label %edge126_0, label %edge126_1
 edge126_0:
   br label %b127
 edge126_1:
-  br label %b3
-b127:
-  %v542 = add i64 0, 0
-  %t368 = inttoptr i64 %v13 to ptr
-  %t369 = getelementptr i8, ptr %t368, i64 200
-  %v543 = load i64, ptr %t369, align 1, !tbaa !2
-  %v544 = add i64 0, 0
-  %v545 = add i64 0, 17
-  %t370 = and i64 %v545, 63
-  %v546 = lshr i64 %v543, %t370
-  %v547 = add i64 0, 131071
-  %v548 = and i64 %v543, %v547
-  %v549 = add i64 0, 0
-  %t371 = icmp ne i64 %v548, %v549
-  %v550 = zext i1 %t371 to i8
-  %t372 = icmp ne i8 %v550, 0
-  br i1 %t372, label %edge127_0, label %edge127_1
-edge127_0:
   br label %b128
-edge127_1:
-  br label %b3
 b128:
-  %t373 = inttoptr i64 %v15 to ptr
-  %v551 = load i64, ptr %t373, align 1, !tbaa !2
-  %t374 = icmp ule i64 %v548, %v551
-  %v552 = zext i1 %t374 to i8
-  %t375 = icmp ne i8 %v552, 0
-  br i1 %t375, label %edge128_0, label %edge128_1
+  %v528 = add i32 0, 2
+  %t359 = icmp eq i32 %v525, %v528
+  %v529 = zext i1 %t359 to i8
+  %v530 = add i64 0, 0
+  %t360 = icmp ne i8 %v529, 0
+  br i1 %t360, label %edge128_0, label %edge128_1
 edge128_0:
-  br label %b129
+  br label %b4
 edge128_1:
   br label %b3
+b127:
+  %t361 = inttoptr i64 %v524 to ptr
+  %v531 = load i64, ptr %t361, align 1, !tbaa !2
+  %v532 = add i64 0, 1
+  %t362 = call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %v531, i64 %v532)
+  %v533 = extractvalue { i64, i1 } %t362, 0
+  %t363 = extractvalue { i64, i1 } %t362, 1
+  %v534 = zext i1 %t363 to i8
+  %v535 = add i8 0, 0
+  %t364 = icmp eq i8 %v534, %v535
+  %v536 = zext i1 %t364 to i8
+  %v537 = add i64 0, -1
+  %t365 = icmp ne i8 %v536, 0
+  br i1 %t365, label %edge127_0, label %edge127_1
+edge127_0:
+  br label %b129
+edge127_1:
+  br label %b4
 b129:
-  %v553 = add i64 0, -1
-  %v554 = add i64 %v548, %v553
-  %v555 = add i64 0, 33328
-  %v556 = add i64 %v15, %v555
-  %v557 = add i64 0, 3
-  %t376 = and i64 %v557, 63
-  %v558 = shl i64 %v554, %t376
-  %v559 = add i64 %v556, %v558
-  %t377 = inttoptr i64 %v559 to ptr
-  %v560 = load i64, ptr %t377, align 1, !tbaa !2
-  %t378 = icmp eq i64 %v546, %v560
-  %v561 = zext i1 %t378 to i8
-  %t379 = icmp ne i8 %v561, 0
-  br i1 %t379, label %edge129_0, label %edge129_1
+  %v538 = add i64 0, 4
+  %v539 = call i32 @ores_source_mail_state_set(i64 %v538, i64 %v533)
+  %v540 = add i32 0, 1
+  %t366 = icmp eq i32 %v539, %v540
+  %v541 = zext i1 %t366 to i8
+  %t367 = icmp ne i8 %v541, 0
+  br i1 %t367, label %edge129_0, label %edge129_1
 edge129_0:
   br label %b130
 edge129_1:
   br label %b3
 b130:
-  %v562 = add i64 0, 6
-  %t380 = and i64 %v562, 63
-  %v563 = lshr i64 %v554, %t380
-  %v564 = add i64 0, 48
-  %v565 = add i64 %v15, %v564
-  %v566 = add i64 0, 3
-  %t381 = and i64 %v566, 63
-  %v567 = shl i64 %v563, %t381
-  %v568 = add i64 %v565, %v567
-  %t382 = inttoptr i64 %v568 to ptr
-  %v569 = load i64, ptr %t382, align 1, !tbaa !2
-  %v570 = add i64 0, 560
-  %v571 = add i64 %v15, %v570
-  %v572 = add i64 0, 3
-  %t383 = and i64 %v572, 63
-  %v573 = shl i64 %v554, %t383
-  %v574 = add i64 %v571, %v573
-  %t384 = inttoptr i64 %v574 to ptr
-  %v575 = load i64, ptr %t384, align 1, !tbaa !2
-  %v576 = add i64 0, 0
-  %t385 = icmp ne i64 %v575, %v576
-  %v577 = zext i1 %t385 to i8
-  %t386 = icmp ne i8 %v577, 0
-  br i1 %t386, label %edge130_0, label %edge130_1
+  %v542 = add i64 0, 0
+  %t368 = inttoptr i64 %v13 to ptr
+  %t369 = getelementptr i8, ptr %t368, i64 192
+  %v543 = load i64, ptr %t369, align 1, !tbaa !2
+  %v544 = add i64 0, 4
+  %t370 = getelementptr i8, ptr %slot10, i64 0
+  %v545 = ptrtoint ptr %t370 to i64
+  %v546 = call i32 @ores_source_mail_state_get(i64 %v544, i64 %v545)
+  %v547 = add i32 0, 1
+  %t371 = icmp eq i32 %v546, %v547
+  %v548 = zext i1 %t371 to i8
+  %t372 = icmp ne i8 %v548, 0
+  br i1 %t372, label %edge130_0, label %edge130_1
 edge130_0:
   br label %b131
 edge130_1:
-  br label %b3
-b131:
-  %v578 = call i32 @oreslang_int_array_try_add(i64 %v569, i64 %v575, i64 %v544)
-  %v579 = add i32 0, 0
-  %t387 = icmp eq i32 %v578, %v579
-  %v580 = zext i1 %t387 to i8
-  %t388 = icmp ne i8 %v580, 0
-  br i1 %t388, label %edge131_0, label %edge131_1
-edge131_0:
   br label %b132
-edge131_1:
-  br label %b3
 b132:
-  %v581 = add i64 0, 0
-  %t389 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v582 = ptrtoint ptr %t389 to i64
-  %v583 = add i64 0, 0
-  %v584 = call i64 @ores_string_literal(i64 %v582, i64 %v583)
-  %v585 = add i64 0, 0
-  %t390 = icmp ne i64 %v584, %v585
-  %v586 = zext i1 %t390 to i8
-  %t391 = icmp ne i8 %v586, 0
-  br i1 %t391, label %edge132_0, label %edge132_1
+  %v549 = add i32 0, 2
+  %t373 = icmp eq i32 %v546, %v549
+  %v550 = zext i1 %t373 to i8
+  %v551 = add i64 0, 0
+  %t374 = icmp ne i8 %v550, 0
+  br i1 %t374, label %edge132_0, label %edge132_1
 edge132_0:
-  br label %b133
+  br label %b4
 edge132_1:
   br label %b3
+b131:
+  %t375 = inttoptr i64 %v545 to ptr
+  %v552 = load i64, ptr %t375, align 1, !tbaa !2
+  %v553 = add i64 0, 17
+  %t376 = and i64 %v553, 63
+  %v554 = lshr i64 %v543, %t376
+  %v555 = add i64 0, 131071
+  %v556 = and i64 %v543, %v555
+  %v557 = add i64 0, 0
+  %t377 = icmp ne i64 %v556, %v557
+  %v558 = zext i1 %t377 to i8
+  %t378 = icmp ne i8 %v558, 0
+  br i1 %t378, label %edge131_0, label %edge131_1
+edge131_0:
+  br label %b133
+edge131_1:
+  br label %b3
 b133:
-  %v587 = call i32 @ores_string_region_is_healthy()
-  %v588 = add i32 0, 0
-  %t392 = icmp ne i32 %v587, %v588
-  %v589 = zext i1 %t392 to i8
-  %t393 = icmp ne i8 %v589, 0
-  br i1 %t393, label %edge133_0, label %edge133_1
+  %t379 = inttoptr i64 %v15 to ptr
+  %v559 = load i64, ptr %t379, align 1, !tbaa !2
+  %t380 = icmp ule i64 %v556, %v559
+  %v560 = zext i1 %t380 to i8
+  %t381 = icmp ne i8 %v560, 0
+  br i1 %t381, label %edge133_0, label %edge133_1
 edge133_0:
   br label %b134
 edge133_1:
   br label %b3
 b134:
-  %v590 = add i64 0, 0
-  %v591 = call i32 @ores_source_mail_state_set(i64 %v590, i64 %v584)
-  %v592 = add i32 0, 1
-  %t394 = icmp eq i32 %v591, %v592
-  %v593 = zext i1 %t394 to i8
-  %t395 = icmp ne i8 %v593, 0
-  br i1 %t395, label %edge134_0, label %edge134_1
+  %v561 = add i64 0, -1
+  %v562 = add i64 %v556, %v561
+  %v563 = add i64 0, 33328
+  %v564 = add i64 %v15, %v563
+  %v565 = add i64 0, 3
+  %t382 = and i64 %v565, 63
+  %v566 = shl i64 %v562, %t382
+  %v567 = add i64 %v564, %v566
+  %t383 = inttoptr i64 %v567 to ptr
+  %v568 = load i64, ptr %t383, align 1, !tbaa !2
+  %t384 = icmp eq i64 %v554, %v568
+  %v569 = zext i1 %t384 to i8
+  %t385 = icmp ne i8 %v569, 0
+  br i1 %t385, label %edge134_0, label %edge134_1
 edge134_0:
   br label %b135
 edge134_1:
   br label %b3
 b135:
-  %v594 = add i64 0, 0
-  br label %edge135_0
+  %v570 = add i64 0, 6
+  %t386 = and i64 %v570, 63
+  %v571 = lshr i64 %v562, %t386
+  %v572 = add i64 0, 48
+  %v573 = add i64 %v15, %v572
+  %v574 = add i64 0, 3
+  %t387 = and i64 %v574, 63
+  %v575 = shl i64 %v571, %t387
+  %v576 = add i64 %v573, %v575
+  %t388 = inttoptr i64 %v576 to ptr
+  %v577 = load i64, ptr %t388, align 1, !tbaa !2
+  %v578 = add i64 0, 560
+  %v579 = add i64 %v15, %v578
+  %v580 = add i64 0, 3
+  %t389 = and i64 %v580, 63
+  %v581 = shl i64 %v562, %t389
+  %v582 = add i64 %v579, %v581
+  %t390 = inttoptr i64 %v582 to ptr
+  %v583 = load i64, ptr %t390, align 1, !tbaa !2
+  %v584 = add i64 0, 0
+  %t391 = icmp ne i64 %v583, %v584
+  %v585 = zext i1 %t391 to i8
+  %t392 = icmp ne i8 %v585, 0
+  br i1 %t392, label %edge135_0, label %edge135_1
 edge135_0:
-  br label %b105
-b104:
-  br label %edge104_0
-edge104_0:
-  br label %b105
-b105:
-  %v595 = add i64 0, 0
-  %t396 = inttoptr i64 %v13 to ptr
-  %t397 = getelementptr i8, ptr %t396, i64 144
-  %v596 = load i64, ptr %t397, align 1, !tbaa !2
-  %v597 = add i64 0, 131073
-  %t398 = inttoptr i64 %v13 to ptr
-  %t399 = getelementptr i8, ptr %t398, i64 232
-  store i64 %v597, ptr %t399, align 1, !tbaa !2
-  %v598 = add i64 0, 131074
-  %t400 = inttoptr i64 %v13 to ptr
-  %t401 = getelementptr i8, ptr %t400, i64 240
-  store i64 %v598, ptr %t401, align 1, !tbaa !2
-  %v599 = add i64 0, 1
-  %v600 = add i64 %v16, %v599
-  %v601 = add i64 0, 0
-  %t402 = getelementptr i8, ptr %slot11, i64 0
-  %v602 = ptrtoint ptr %t402 to i64
-  %v603 = call i32 @ores_source_mail_state_get(i64 %v601, i64 %v602)
-  %v604 = add i32 0, 1
-  %t403 = icmp eq i32 %v603, %v604
-  %v605 = zext i1 %t403 to i8
-  %t404 = icmp ne i8 %v605, 0
-  br i1 %t404, label %edge105_0, label %edge105_1
-edge105_0:
   br label %b136
-edge105_1:
-  br label %b137
-b137:
-  %v606 = add i32 0, 2
-  %t405 = icmp eq i32 %v603, %v606
-  %v607 = zext i1 %t405 to i8
-  %v608 = add i64 0, 0
-  %t406 = icmp ne i8 %v607, 0
-  br i1 %t406, label %edge137_0, label %edge137_1
-edge137_0:
-  br label %b4
-edge137_1:
+edge135_1:
   br label %b3
 b136:
-  %t407 = inttoptr i64 %v602 to ptr
-  %v609 = load i64, ptr %t407, align 1, !tbaa !2
-  %v610 = add i64 0, 1
-  %t408 = getelementptr i8, ptr %slot12, i64 0
-  %v611 = ptrtoint ptr %t408 to i64
-  %v612 = call i32 @ores_source_mail_state_get(i64 %v610, i64 %v611)
-  %v613 = add i32 0, 1
-  %t409 = icmp eq i32 %v612, %v613
-  %v614 = zext i1 %t409 to i8
-  %t410 = icmp ne i8 %v614, 0
-  br i1 %t410, label %edge136_0, label %edge136_1
+  %v586 = call i32 @oreslang_int_array_try_add(i64 %v577, i64 %v583, i64 %v552)
+  %v587 = add i32 0, 0
+  %t393 = icmp eq i32 %v586, %v587
+  %v588 = zext i1 %t393 to i8
+  %t394 = icmp ne i8 %v588, 0
+  br i1 %t394, label %edge136_0, label %edge136_1
 edge136_0:
-  br label %b138
+  br label %b137
 edge136_1:
-  br label %b139
-b139:
-  %v615 = add i32 0, 2
-  %t411 = icmp eq i32 %v612, %v615
-  %v616 = zext i1 %t411 to i8
-  %v617 = add i64 0, 0
-  %t412 = icmp ne i8 %v616, 0
-  br i1 %t412, label %edge139_0, label %edge139_1
-edge139_0:
-  br label %b4
-edge139_1:
+  br label %b3
+b137:
+  %v589 = add i64 0, 0
+  %t395 = inttoptr i64 %v13 to ptr
+  %t396 = getelementptr i8, ptr %t395, i64 200
+  %v590 = load i64, ptr %t396, align 1, !tbaa !2
+  %v591 = add i64 0, 0
+  %v592 = add i64 0, 17
+  %t397 = and i64 %v592, 63
+  %v593 = lshr i64 %v590, %t397
+  %v594 = add i64 0, 131071
+  %v595 = and i64 %v590, %v594
+  %v596 = add i64 0, 0
+  %t398 = icmp ne i64 %v595, %v596
+  %v597 = zext i1 %t398 to i8
+  %t399 = icmp ne i8 %v597, 0
+  br i1 %t399, label %edge137_0, label %edge137_1
+edge137_0:
+  br label %b138
+edge137_1:
   br label %b3
 b138:
-  %t413 = inttoptr i64 %v611 to ptr
-  %v618 = load i64, ptr %t413, align 1, !tbaa !2
-  %t414 = inttoptr i64 %v13 to ptr
-  %t415 = getelementptr i8, ptr %t414, i64 232
-  %v619 = load i64, ptr %t415, align 1, !tbaa !2
-  %t416 = inttoptr i64 %v13 to ptr
-  %t417 = getelementptr i8, ptr %t416, i64 240
-  %v620 = load i64, ptr %t417, align 1, !tbaa !2
-  %t418 = call { i64, i32 } @atto_nominal_function_14(i64 %v600, i64 %v15, i64 %v609, i64 %v618, i64 %v619, i64 %v620)
-  %v621 = extractvalue { i64, i32 } %t418, 0
-  %v622 = extractvalue { i64, i32 } %t418, 1
-  %t419 = icmp ne i32 %v622, 0
-  br i1 %t419, label %edge138_0, label %edge138_1
+  %t400 = inttoptr i64 %v15 to ptr
+  %v598 = load i64, ptr %t400, align 1, !tbaa !2
+  %t401 = icmp ule i64 %v595, %v598
+  %v599 = zext i1 %t401 to i8
+  %t402 = icmp ne i8 %v599, 0
+  br i1 %t402, label %edge138_0, label %edge138_1
 edge138_0:
-  br label %b141
+  br label %b139
 edge138_1:
+  br label %b3
+b139:
+  %v600 = add i64 0, -1
+  %v601 = add i64 %v595, %v600
+  %v602 = add i64 0, 33328
+  %v603 = add i64 %v15, %v602
+  %v604 = add i64 0, 3
+  %t403 = and i64 %v604, 63
+  %v605 = shl i64 %v601, %t403
+  %v606 = add i64 %v603, %v605
+  %t404 = inttoptr i64 %v606 to ptr
+  %v607 = load i64, ptr %t404, align 1, !tbaa !2
+  %t405 = icmp eq i64 %v593, %v607
+  %v608 = zext i1 %t405 to i8
+  %t406 = icmp ne i8 %v608, 0
+  br i1 %t406, label %edge139_0, label %edge139_1
+edge139_0:
   br label %b140
-b141:
-  %v623 = add i32 0, 2
-  %t420 = icmp eq i32 %v622, %v623
-  %v624 = zext i1 %t420 to i8
-  %t421 = icmp ne i8 %v624, 0
-  br i1 %t421, label %edge141_0, label %edge141_1
-edge141_0:
-  br label %b4
-edge141_1:
-  br label %b142
-b142:
-  %v625 = add i32 0, 3
-  %t422 = icmp eq i32 %v622, %v625
-  %v626 = zext i1 %t422 to i8
-  %t423 = icmp ne i8 %v626, 0
-  br i1 %t423, label %edge142_0, label %edge142_1
-edge142_0:
-  br label %b5
-edge142_1:
+edge139_1:
   br label %b3
 b140:
-  %t424 = inttoptr i64 %v13 to ptr
-  %t425 = getelementptr i8, ptr %t424, i64 264
-  store i64 %v596, ptr %t425, align 1, !tbaa !2
-  %t426 = inttoptr i64 %v13 to ptr
-  %t427 = getelementptr i8, ptr %t426, i64 272
-  store i64 %v621, ptr %t427, align 1, !tbaa !2
-  br label %edge140_0
+  %v609 = add i64 0, 6
+  %t407 = and i64 %v609, 63
+  %v610 = lshr i64 %v601, %t407
+  %v611 = add i64 0, 48
+  %v612 = add i64 %v15, %v611
+  %v613 = add i64 0, 3
+  %t408 = and i64 %v613, 63
+  %v614 = shl i64 %v610, %t408
+  %v615 = add i64 %v612, %v614
+  %t409 = inttoptr i64 %v615 to ptr
+  %v616 = load i64, ptr %t409, align 1, !tbaa !2
+  %v617 = add i64 0, 560
+  %v618 = add i64 %v15, %v617
+  %v619 = add i64 0, 3
+  %t410 = and i64 %v619, 63
+  %v620 = shl i64 %v601, %t410
+  %v621 = add i64 %v618, %v620
+  %t411 = inttoptr i64 %v621 to ptr
+  %v622 = load i64, ptr %t411, align 1, !tbaa !2
+  %v623 = add i64 0, 0
+  %t412 = icmp ne i64 %v622, %v623
+  %v624 = zext i1 %t412 to i8
+  %t413 = icmp ne i8 %v624, 0
+  br i1 %t413, label %edge140_0, label %edge140_1
 edge140_0:
+  br label %b141
+edge140_1:
+  br label %b3
+b141:
+  %v625 = call i32 @oreslang_int_array_try_add(i64 %v616, i64 %v622, i64 %v591)
+  %v626 = add i32 0, 0
+  %t414 = icmp eq i32 %v625, %v626
+  %v627 = zext i1 %t414 to i8
+  %t415 = icmp ne i8 %v627, 0
+  br i1 %t415, label %edge141_0, label %edge141_1
+edge141_0:
+  br label %b142
+edge141_1:
+  br label %b3
+b142:
+  %v628 = add i64 0, 0
+  %t416 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v629 = ptrtoint ptr %t416 to i64
+  %v630 = add i64 0, 0
+  %v631 = call i64 @ores_string_literal(i64 %v629, i64 %v630)
+  %v632 = add i64 0, 0
+  %t417 = icmp ne i64 %v631, %v632
+  %v633 = zext i1 %t417 to i8
+  %t418 = icmp ne i8 %v633, 0
+  br i1 %t418, label %edge142_0, label %edge142_1
+edge142_0:
   br label %b143
+edge142_1:
+  br label %b3
 b143:
-  %v628 = add i64 0, 1
-  %v629 = add i64 %v16, %v628
-  %t428 = inttoptr i64 %v13 to ptr
-  %t429 = getelementptr i8, ptr %t428, i64 264
-  %v630 = load i64, ptr %t429, align 1, !tbaa !2
-  %v631 = add i64 0, 1
-  %v632 = call i64 @ores_record_check(i64 %v630, i64 %v631)
-  %v633 = add i64 0, 0
-  %t430 = icmp eq i64 %v632, %v633
-  %v634 = zext i1 %t430 to i8
-  %t431 = icmp ne i8 %v634, 0
-  br i1 %t431, label %edge143_0, label %edge143_1
+  %v634 = call i32 @ores_string_region_is_healthy()
+  %v635 = add i32 0, 0
+  %t419 = icmp ne i32 %v634, %v635
+  %v636 = zext i1 %t419 to i8
+  %t420 = icmp ne i8 %v636, 0
+  br i1 %t420, label %edge143_0, label %edge143_1
 edge143_0:
-  br label %b145
+  br label %b144
 edge143_1:
   br label %b3
+b144:
+  %v637 = add i64 0, 0
+  %v638 = call i32 @ores_source_mail_state_set(i64 %v637, i64 %v631)
+  %v639 = add i32 0, 1
+  %t421 = icmp eq i32 %v638, %v639
+  %v640 = zext i1 %t421 to i8
+  %t422 = icmp ne i8 %v640, 0
+  br i1 %t422, label %edge144_0, label %edge144_1
+edge144_0:
+  br label %b145
+edge144_1:
+  br label %b3
 b145:
-  %v635 = add i64 0, 0
-  %v636 = call i64 @ores_record_get_text(i64 %v630, i64 %v631, i64 %v635)
-  %t432 = inttoptr i64 %v13 to ptr
-  %t433 = getelementptr i8, ptr %t432, i64 264
-  %v637 = load i64, ptr %t433, align 1, !tbaa !2
-  %v638 = add i64 0, 1
-  %v639 = call i64 @ores_record_check(i64 %v637, i64 %v638)
-  %v640 = add i64 0, 0
-  %t434 = icmp eq i64 %v639, %v640
-  %v641 = zext i1 %t434 to i8
-  %t435 = icmp ne i8 %v641, 0
-  br i1 %t435, label %edge145_0, label %edge145_1
+  %v641 = add i64 0, 0
+  br label %edge145_0
 edge145_0:
+  br label %b115
+b114:
+  br label %edge114_0
+edge114_0:
+  br label %b115
+b115:
+  %v642 = add i64 0, 0
+  %t423 = inttoptr i64 %v13 to ptr
+  %t424 = getelementptr i8, ptr %t423, i64 144
+  %v643 = load i64, ptr %t424, align 1, !tbaa !2
+  %v644 = add i64 0, 131073
+  %t425 = inttoptr i64 %v13 to ptr
+  %t426 = getelementptr i8, ptr %t425, i64 232
+  store i64 %v644, ptr %t426, align 1, !tbaa !2
+  %v645 = add i64 0, 131074
+  %t427 = inttoptr i64 %v13 to ptr
+  %t428 = getelementptr i8, ptr %t427, i64 240
+  store i64 %v645, ptr %t428, align 1, !tbaa !2
+  %v646 = add i64 0, 1
+  %v647 = add i64 %v16, %v646
+  %v648 = add i64 0, 0
+  %t429 = getelementptr i8, ptr %slot11, i64 0
+  %v649 = ptrtoint ptr %t429 to i64
+  %v650 = call i32 @ores_source_mail_state_get(i64 %v648, i64 %v649)
+  %v651 = add i32 0, 1
+  %t430 = icmp eq i32 %v650, %v651
+  %v652 = zext i1 %t430 to i8
+  %t431 = icmp ne i8 %v652, 0
+  br i1 %t431, label %edge115_0, label %edge115_1
+edge115_0:
   br label %b146
-edge145_1:
+edge115_1:
+  br label %b147
+b147:
+  %v653 = add i32 0, 2
+  %t432 = icmp eq i32 %v650, %v653
+  %v654 = zext i1 %t432 to i8
+  %v655 = add i64 0, 0
+  %t433 = icmp ne i8 %v654, 0
+  br i1 %t433, label %edge147_0, label %edge147_1
+edge147_0:
+  br label %b4
+edge147_1:
   br label %b3
 b146:
-  %v642 = add i64 0, 1
-  %v643 = call i64 @ores_record_get(i64 %v637, i64 %v638, i64 %v642)
-  %t436 = inttoptr i64 %v13 to ptr
-  %t437 = getelementptr i8, ptr %t436, i64 272
-  %v644 = load i64, ptr %t437, align 1, !tbaa !2
-  %t438 = call { i64, i32 } @atto_nominal_function_5(i64 %v629, i64 %v15, i64 %v636, i64 %v643, i64 %v644)
-  %v645 = extractvalue { i64, i32 } %t438, 0
-  %v646 = extractvalue { i64, i32 } %t438, 1
-  %t439 = icmp ne i32 %v646, 0
-  br i1 %t439, label %edge146_0, label %edge146_1
+  %t434 = inttoptr i64 %v649 to ptr
+  %v656 = load i64, ptr %t434, align 1, !tbaa !2
+  %v657 = add i64 0, 1
+  %t435 = getelementptr i8, ptr %slot12, i64 0
+  %v658 = ptrtoint ptr %t435 to i64
+  %v659 = call i32 @ores_source_mail_state_get(i64 %v657, i64 %v658)
+  %v660 = add i32 0, 1
+  %t436 = icmp eq i32 %v659, %v660
+  %v661 = zext i1 %t436 to i8
+  %t437 = icmp ne i8 %v661, 0
+  br i1 %t437, label %edge146_0, label %edge146_1
 edge146_0:
   br label %b148
 edge146_1:
-  br label %b147
-b148:
-  %v647 = add i32 0, 2
-  %t440 = icmp eq i32 %v646, %v647
-  %v648 = zext i1 %t440 to i8
-  %t441 = icmp ne i8 %v648, 0
-  br i1 %t441, label %edge148_0, label %edge148_1
-edge148_0:
-  br label %b4
-edge148_1:
   br label %b149
 b149:
-  %v649 = add i32 0, 3
-  %t442 = icmp eq i32 %v646, %v649
-  %v650 = zext i1 %t442 to i8
-  %t443 = icmp ne i8 %v650, 0
-  br i1 %t443, label %edge149_0, label %edge149_1
+  %v662 = add i32 0, 2
+  %t438 = icmp eq i32 %v659, %v662
+  %v663 = zext i1 %t438 to i8
+  %v664 = add i64 0, 0
+  %t439 = icmp ne i8 %v663, 0
+  br i1 %t439, label %edge149_0, label %edge149_1
 edge149_0:
-  br label %b5
+  br label %b4
 edge149_1:
   br label %b3
-b147:
-  %v651 = add i64 0, 0
-  %t444 = icmp ne i64 %v645, %v651
-  %v652 = zext i1 %t444 to i8
-  %t445 = icmp ne i8 %v652, 0
-  br i1 %t445, label %edge147_0, label %edge147_1
-edge147_0:
-  br label %b150
-edge147_1:
-  br label %b3
-b150:
-  %v653 = add i64 0, 1
-  %v654 = add i64 0, 1
-  %v655 = add i64 0, 1
-  %v656 = call i32 @ores_source_cli_write(i64 %v653, i64 %v645, i64 %v654, i64 %v655)
-  %v657 = add i32 0, 1
-  %t446 = icmp eq i32 %v656, %v657
-  %v658 = zext i1 %t446 to i8
-  %t447 = icmp ne i8 %v658, 0
-  br i1 %t447, label %edge150_0, label %edge150_1
-edge150_0:
+b148:
+  %t440 = inttoptr i64 %v658 to ptr
+  %v665 = load i64, ptr %t440, align 1, !tbaa !2
+  %t441 = inttoptr i64 %v13 to ptr
+  %t442 = getelementptr i8, ptr %t441, i64 232
+  %v666 = load i64, ptr %t442, align 1, !tbaa !2
+  %t443 = inttoptr i64 %v13 to ptr
+  %t444 = getelementptr i8, ptr %t443, i64 240
+  %v667 = load i64, ptr %t444, align 1, !tbaa !2
+  %t445 = call { i64, i32 } @atto_nominal_function_15(i64 %v647, i64 %v15, i64 %v656, i64 %v665, i64 %v666, i64 %v667)
+  %v668 = extractvalue { i64, i32 } %t445, 0
+  %v669 = extractvalue { i64, i32 } %t445, 1
+  %t446 = icmp ne i32 %v669, 0
+  br i1 %t446, label %edge148_0, label %edge148_1
+edge148_0:
   br label %b151
-edge150_1:
+edge148_1:
+  br label %b150
+b151:
+  %v670 = add i32 0, 2
+  %t447 = icmp eq i32 %v669, %v670
+  %v671 = zext i1 %t447 to i8
+  %t448 = icmp ne i8 %v671, 0
+  br i1 %t448, label %edge151_0, label %edge151_1
+edge151_0:
+  br label %b4
+edge151_1:
   br label %b152
 b152:
-  %v659 = add i32 0, 2
-  %t448 = icmp eq i32 %v656, %v659
-  %v660 = zext i1 %t448 to i8
-  %t449 = icmp ne i8 %v660, 0
-  br i1 %t449, label %edge152_0, label %edge152_1
+  %v672 = add i32 0, 3
+  %t449 = icmp eq i32 %v669, %v672
+  %v673 = zext i1 %t449 to i8
+  %t450 = icmp ne i8 %v673, 0
+  br i1 %t450, label %edge152_0, label %edge152_1
 edge152_0:
-  br label %b153
+  br label %b5
 edge152_1:
-  br label %b154
-b153:
-  %v661 = add i64 0, 1
-  ret i64 %v661
-b154:
-  %v662 = add i32 0, 3
-  %t450 = icmp eq i32 %v656, %v662
-  %v663 = zext i1 %t450 to i8
-  %v664 = add i64 0, 0
-  %t451 = icmp ne i8 %v663, 0
-  br i1 %t451, label %edge154_0, label %edge154_1
-edge154_0:
-  br label %b4
-edge154_1:
   br label %b3
-b151:
-  %t452 = getelementptr i8, ptr %slot13, i64 0
-  %v665 = ptrtoint ptr %t452 to i64
-  %v666 = add i64 0, 0
-  %t453 = inttoptr i64 %v665 to ptr
-  store i64 %v666, ptr %t453, align 1, !tbaa !2
-  %t454 = inttoptr i64 %v665 to ptr
-  %t455 = getelementptr i8, ptr %t454, i64 8
-  store i64 %v666, ptr %t455, align 1, !tbaa !2
-  %v667 = call i32 @ores_source_cli_write_result(i64 %v665)
-  %v668 = add i32 0, 1
-  %t456 = icmp eq i32 %v667, %v668
-  %v669 = zext i1 %t456 to i8
-  %t457 = icmp ne i8 %v669, 0
-  br i1 %t457, label %edge151_0, label %edge151_1
-edge151_0:
+b150:
+  %t451 = inttoptr i64 %v13 to ptr
+  %t452 = getelementptr i8, ptr %t451, i64 264
+  store i64 %v643, ptr %t452, align 1, !tbaa !2
+  %t453 = inttoptr i64 %v13 to ptr
+  %t454 = getelementptr i8, ptr %t453, i64 272
+  store i64 %v668, ptr %t454, align 1, !tbaa !2
+  br label %edge150_0
+edge150_0:
+  br label %b153
+b153:
+  %v675 = add i64 0, 1
+  %v676 = add i64 %v16, %v675
+  %t455 = inttoptr i64 %v13 to ptr
+  %t456 = getelementptr i8, ptr %t455, i64 264
+  %v677 = load i64, ptr %t456, align 1, !tbaa !2
+  %v678 = add i64 0, 1
+  %v679 = call i64 @ores_record_check(i64 %v677, i64 %v678)
+  %v680 = add i64 0, 0
+  %t457 = icmp eq i64 %v679, %v680
+  %v681 = zext i1 %t457 to i8
+  %t458 = icmp ne i8 %v681, 0
+  br i1 %t458, label %edge153_0, label %edge153_1
+edge153_0:
   br label %b155
-edge151_1:
+edge153_1:
   br label %b3
 b155:
-  %v670 = add i64 0, 0
-  br label %edge155_0
-edge155_0:
-  br label %b144
-b144:
-  %v627 = phi i64 [ %v670, %edge155_0 ]
-  br label %edge144_0
-edge144_0:
-  br label %b17
-b16:
-  %t458 = inttoptr i64 %v13 to ptr
-  %t459 = getelementptr i8, ptr %t458, i64 16
-  %v671 = load i64, ptr %t459, align 1, !tbaa !2
-  %v672 = add i64 0, 1
-  %t460 = icmp eq i64 %v671, %v672
-  %v673 = zext i1 %t460 to i8
-  %v674 = zext i8 %v673 to i64
-  %t461 = icmp ne i64 %v674, 0
-  br i1 %t461, label %edge16_0, label %edge16_1
-edge16_0:
-  br label %b156
-edge16_1:
-  br label %b157
-b156:
-  %t462 = inttoptr i64 %v13 to ptr
-  %v675 = load i64, ptr %t462, align 1, !tbaa !2
-  %t463 = inttoptr i64 %v13 to ptr
-  %t464 = getelementptr i8, ptr %t463, i64 24
-  store i64 %v675, ptr %t464, align 1, !tbaa !2
-  %t465 = inttoptr i64 %v13 to ptr
-  %t466 = getelementptr i8, ptr %t465, i64 24
-  %v676 = load i64, ptr %t466, align 1, !tbaa !2
-  %t467 = inttoptr i64 %v13 to ptr
-  %t468 = getelementptr i8, ptr %t467, i64 32
-  store i64 %v676, ptr %t468, align 1, !tbaa !2
-  %t469 = inttoptr i64 %v13 to ptr
-  %t470 = getelementptr i8, ptr %t469, i64 32
-  %v677 = load i64, ptr %t470, align 1, !tbaa !2
-  %v678 = add i64 0, 1
-  %t471 = icmp eq i64 %v677, %v678
-  %v679 = zext i1 %t471 to i8
-  %v680 = zext i8 %v679 to i64
-  %t472 = icmp ne i64 %v680, 0
-  br i1 %t472, label %edge156_0, label %edge156_1
-edge156_0:
-  br label %b159
-edge156_1:
-  br label %b160
-b159:
-  %v681 = add i64 0, 1
-  %t473 = inttoptr i64 %v13 to ptr
-  %t474 = getelementptr i8, ptr %t473, i64 40
-  store i64 %v681, ptr %t474, align 1, !tbaa !2
-  br label %edge159_0
-edge159_0:
-  br label %b161
-b160:
   %v682 = add i64 0, 0
-  %t475 = inttoptr i64 %v13 to ptr
-  %t476 = getelementptr i8, ptr %t475, i64 40
-  store i64 %v682, ptr %t476, align 1, !tbaa !2
-  br label %edge160_0
+  %v683 = call i64 @ores_record_get_text(i64 %v677, i64 %v678, i64 %v682)
+  %t459 = inttoptr i64 %v13 to ptr
+  %t460 = getelementptr i8, ptr %t459, i64 264
+  %v684 = load i64, ptr %t460, align 1, !tbaa !2
+  %v685 = add i64 0, 1
+  %v686 = call i64 @ores_record_check(i64 %v684, i64 %v685)
+  %v687 = add i64 0, 0
+  %t461 = icmp eq i64 %v686, %v687
+  %v688 = zext i1 %t461 to i8
+  %t462 = icmp ne i8 %v688, 0
+  br i1 %t462, label %edge155_0, label %edge155_1
+edge155_0:
+  br label %b156
+edge155_1:
+  br label %b3
+b156:
+  %v689 = add i64 0, 1
+  %v690 = call i64 @ores_record_get(i64 %v684, i64 %v685, i64 %v689)
+  %t463 = inttoptr i64 %v13 to ptr
+  %t464 = getelementptr i8, ptr %t463, i64 272
+  %v691 = load i64, ptr %t464, align 1, !tbaa !2
+  %t465 = call { i64, i32 } @atto_nominal_function_5(i64 %v676, i64 %v15, i64 %v683, i64 %v690, i64 %v691)
+  %v692 = extractvalue { i64, i32 } %t465, 0
+  %v693 = extractvalue { i64, i32 } %t465, 1
+  %t466 = icmp ne i32 %v693, 0
+  br i1 %t466, label %edge156_0, label %edge156_1
+edge156_0:
+  br label %b158
+edge156_1:
+  br label %b157
+b158:
+  %v694 = add i32 0, 2
+  %t467 = icmp eq i32 %v693, %v694
+  %v695 = zext i1 %t467 to i8
+  %t468 = icmp ne i8 %v695, 0
+  br i1 %t468, label %edge158_0, label %edge158_1
+edge158_0:
+  br label %b4
+edge158_1:
+  br label %b159
+b159:
+  %v696 = add i32 0, 3
+  %t469 = icmp eq i32 %v693, %v696
+  %v697 = zext i1 %t469 to i8
+  %t470 = icmp ne i8 %v697, 0
+  br i1 %t470, label %edge159_0, label %edge159_1
+edge159_0:
+  br label %b5
+edge159_1:
+  br label %b3
+b157:
+  %v698 = add i64 0, 0
+  %t471 = icmp ne i64 %v692, %v698
+  %v699 = zext i1 %t471 to i8
+  %t472 = icmp ne i8 %v699, 0
+  br i1 %t472, label %edge157_0, label %edge157_1
+edge157_0:
+  br label %b160
+edge157_1:
+  br label %b3
+b160:
+  %v700 = add i64 0, 1
+  %v701 = add i64 0, 1
+  %v702 = add i64 0, 1
+  %v703 = call i32 @ores_source_cli_write(i64 %v700, i64 %v692, i64 %v701, i64 %v702)
+  %v704 = add i32 0, 1
+  %t473 = icmp eq i32 %v703, %v704
+  %v705 = zext i1 %t473 to i8
+  %t474 = icmp ne i8 %v705, 0
+  br i1 %t474, label %edge160_0, label %edge160_1
 edge160_0:
   br label %b161
-b161:
-  %t477 = inttoptr i64 %v13 to ptr
-  %t478 = getelementptr i8, ptr %t477, i64 40
-  %v683 = load i64, ptr %t478, align 1, !tbaa !2
-  %t479 = inttoptr i64 %v13 to ptr
-  %t480 = getelementptr i8, ptr %t479, i64 48
-  store i64 %v683, ptr %t480, align 1, !tbaa !2
-  %v684 = add i64 0, 0
-  %v685 = add i64 0, 1
-  %v686 = call i32 @ores_source_mail_state_touch(i64 %v684, i64 %v685)
-  %v687 = add i32 0, 1
-  %t481 = icmp eq i32 %v686, %v687
-  %v688 = zext i1 %t481 to i8
-  %t482 = icmp ne i8 %v688, 0
-  br i1 %t482, label %edge161_0, label %edge161_1
-edge161_0:
+edge160_1:
   br label %b162
-edge161_1:
-  br label %b3
 b162:
-  %v689 = add i64 0, 131073
-  %t483 = inttoptr i64 %v13 to ptr
-  %t484 = getelementptr i8, ptr %t483, i64 96
-  store i64 %v689, ptr %t484, align 1, !tbaa !2
-  %v690 = add i64 0, 1
-  %v691 = add i64 0, 1
-  %v692 = call i32 @ores_source_mail_state_touch(i64 %v690, i64 %v691)
-  %v693 = add i32 0, 1
-  %t485 = icmp eq i32 %v692, %v693
-  %v694 = zext i1 %t485 to i8
-  %t486 = icmp ne i8 %v694, 0
-  br i1 %t486, label %edge162_0, label %edge162_1
+  %v706 = add i32 0, 2
+  %t475 = icmp eq i32 %v703, %v706
+  %v707 = zext i1 %t475 to i8
+  %t476 = icmp ne i8 %v707, 0
+  br i1 %t476, label %edge162_0, label %edge162_1
 edge162_0:
   br label %b163
 edge162_1:
-  br label %b3
-b163:
-  %v695 = add i64 0, 131074
-  %t487 = inttoptr i64 %v13 to ptr
-  %t488 = getelementptr i8, ptr %t487, i64 104
-  store i64 %v695, ptr %t488, align 1, !tbaa !2
-  %v696 = add i64 0, 1
-  %t489 = getelementptr i8, ptr %slot14, i64 0
-  %v697 = ptrtoint ptr %t489 to i64
-  %v698 = call i32 @ores_source_mail_state_get(i64 %v696, i64 %v697)
-  %v699 = add i32 0, 1
-  %t490 = icmp eq i32 %v698, %v699
-  %v700 = zext i1 %t490 to i8
-  %t491 = icmp ne i8 %v700, 0
-  br i1 %t491, label %edge163_0, label %edge163_1
-edge163_0:
   br label %b164
-edge163_1:
-  br label %b165
-b165:
-  %v701 = add i32 0, 2
-  %t492 = icmp eq i32 %v698, %v701
-  %v702 = zext i1 %t492 to i8
-  %v703 = add i64 0, 0
-  %t493 = icmp ne i8 %v702, 0
-  br i1 %t493, label %edge165_0, label %edge165_1
-edge165_0:
-  br label %b4
-edge165_1:
-  br label %b3
+b163:
+  %v708 = add i64 0, 1
+  ret i64 %v708
 b164:
-  %t494 = inttoptr i64 %v697 to ptr
-  %v704 = load i64, ptr %t494, align 1, !tbaa !2
-  %t495 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
-  %v705 = ptrtoint ptr %t495 to i64
-  %v706 = add i64 0, 1
-  %v707 = call i64 @ores_string_literal(i64 %v705, i64 %v706)
-  %v708 = add i64 0, 0
-  %t496 = icmp ne i64 %v707, %v708
-  %v709 = zext i1 %t496 to i8
-  %t497 = icmp ne i8 %v709, 0
-  br i1 %t497, label %edge164_0, label %edge164_1
+  %v709 = add i32 0, 3
+  %t477 = icmp eq i32 %v703, %v709
+  %v710 = zext i1 %t477 to i8
+  %v711 = add i64 0, 0
+  %t478 = icmp ne i8 %v710, 0
+  br i1 %t478, label %edge164_0, label %edge164_1
 edge164_0:
-  br label %b166
+  br label %b4
 edge164_1:
   br label %b3
+b161:
+  %t479 = getelementptr i8, ptr %slot13, i64 0
+  %v712 = ptrtoint ptr %t479 to i64
+  %v713 = add i64 0, 0
+  %t480 = inttoptr i64 %v712 to ptr
+  store i64 %v713, ptr %t480, align 1, !tbaa !2
+  %t481 = inttoptr i64 %v712 to ptr
+  %t482 = getelementptr i8, ptr %t481, i64 8
+  store i64 %v713, ptr %t482, align 1, !tbaa !2
+  %v714 = call i32 @ores_source_cli_write_result(i64 %v712)
+  %v715 = add i32 0, 1
+  %t483 = icmp eq i32 %v714, %v715
+  %v716 = zext i1 %t483 to i8
+  %t484 = icmp ne i8 %v716, 0
+  br i1 %t484, label %edge161_0, label %edge161_1
+edge161_0:
+  br label %b165
+edge161_1:
+  br label %b3
+b165:
+  %v717 = add i64 0, 0
+  br label %edge165_0
+edge165_0:
+  br label %b154
+b154:
+  %v674 = phi i64 [ %v717, %edge165_0 ]
+  br label %edge154_0
+edge154_0:
+  br label %b17
+b16:
+  %t485 = inttoptr i64 %v13 to ptr
+  %t486 = getelementptr i8, ptr %t485, i64 16
+  %v718 = load i64, ptr %t486, align 1, !tbaa !2
+  %v719 = add i64 0, 1
+  %t487 = icmp eq i64 %v718, %v719
+  %v720 = zext i1 %t487 to i8
+  %v721 = zext i8 %v720 to i64
+  %t488 = icmp ne i64 %v721, 0
+  br i1 %t488, label %edge16_0, label %edge16_1
+edge16_0:
+  br label %b166
+edge16_1:
+  br label %b167
 b166:
-  %v710 = call i32 @ores_string_region_is_healthy()
-  %v711 = add i32 0, 0
-  %t498 = icmp ne i32 %v710, %v711
-  %v712 = zext i1 %t498 to i8
-  %t499 = icmp ne i8 %v712, 0
+  %t489 = inttoptr i64 %v13 to ptr
+  %v722 = load i64, ptr %t489, align 1, !tbaa !2
+  %t490 = inttoptr i64 %v13 to ptr
+  %t491 = getelementptr i8, ptr %t490, i64 24
+  store i64 %v722, ptr %t491, align 1, !tbaa !2
+  %t492 = inttoptr i64 %v13 to ptr
+  %t493 = getelementptr i8, ptr %t492, i64 24
+  %v723 = load i64, ptr %t493, align 1, !tbaa !2
+  %t494 = inttoptr i64 %v13 to ptr
+  %t495 = getelementptr i8, ptr %t494, i64 32
+  store i64 %v723, ptr %t495, align 1, !tbaa !2
+  %t496 = inttoptr i64 %v13 to ptr
+  %t497 = getelementptr i8, ptr %t496, i64 32
+  %v724 = load i64, ptr %t497, align 1, !tbaa !2
+  %v725 = add i64 0, 1
+  %t498 = icmp eq i64 %v724, %v725
+  %v726 = zext i1 %t498 to i8
+  %v727 = zext i8 %v726 to i64
+  %t499 = icmp ne i64 %v727, 0
   br i1 %t499, label %edge166_0, label %edge166_1
 edge166_0:
-  br label %b167
-edge166_1:
-  br label %b3
-b167:
-  %v713 = call i64 @ores_string_scalar_length(i64 %v707)
-  %v714 = call i32 @ores_string_region_is_healthy()
-  %v715 = add i32 0, 0
-  %t500 = icmp ne i32 %v714, %v715
-  %v716 = zext i1 %t500 to i8
-  %t501 = icmp ne i8 %v716, 0
-  br i1 %t501, label %edge167_0, label %edge167_1
-edge167_0:
-  br label %b168
-edge167_1:
-  br label %b3
-b168:
-  %v717 = add i64 0, 0
-  %t502 = icmp ne i64 %v713, %v717
-  %v718 = zext i1 %t502 to i8
-  %t503 = icmp ne i8 %v718, 0
-  br i1 %t503, label %edge168_0, label %edge168_1
-edge168_0:
   br label %b169
-edge168_1:
-  br label %b3
-b169:
-  %t504 = inttoptr i64 %v15 to ptr
-  %v719 = load i64, ptr %t504, align 1, !tbaa !2
-  %v720 = add i64 0, 4096
-  %t505 = icmp ult i64 %v719, %v720
-  %v721 = zext i1 %t505 to i8
-  %t506 = icmp ne i8 %v721, 0
-  br i1 %t506, label %edge169_0, label %edge169_1
-edge169_0:
+edge166_1:
   br label %b170
-edge169_1:
-  br label %b3
+b169:
+  %v728 = add i64 0, 1
+  %t500 = inttoptr i64 %v13 to ptr
+  %t501 = getelementptr i8, ptr %t500, i64 40
+  store i64 %v728, ptr %t501, align 1, !tbaa !2
+  br label %edge169_0
+edge169_0:
+  br label %b171
 b170:
-  %v722 = add i64 0, 6
-  %t507 = and i64 %v722, 63
-  %v723 = lshr i64 %v719, %t507
-  %v724 = add i64 0, 48
-  %v725 = add i64 %v15, %v724
-  %v726 = add i64 0, 3
-  %t508 = and i64 %v726, 63
-  %v727 = shl i64 %v723, %t508
-  %v728 = add i64 %v725, %v727
-  %v729 = add i64 0, 6
-  %t509 = and i64 %v729, 63
-  %v730 = lshr i64 %v719, %t509
-  %t510 = inttoptr i64 %v15 to ptr
-  %t511 = getelementptr i8, ptr %t510, i64 8
-  %v731 = load i64, ptr %t511, align 1, !tbaa !2
-  %t512 = icmp ult i64 %v730, %v731
-  %v732 = zext i1 %t512 to i8
-  %t513 = icmp ne i8 %v732, 0
-  br i1 %t513, label %edge170_0, label %edge170_1
+  %v729 = add i64 0, 0
+  %t502 = inttoptr i64 %v13 to ptr
+  %t503 = getelementptr i8, ptr %t502, i64 40
+  store i64 %v729, ptr %t503, align 1, !tbaa !2
+  br label %edge170_0
 edge170_0:
   br label %b171
-edge170_1:
+b171:
+  %t504 = inttoptr i64 %v13 to ptr
+  %t505 = getelementptr i8, ptr %t504, i64 40
+  %v730 = load i64, ptr %t505, align 1, !tbaa !2
+  %t506 = inttoptr i64 %v13 to ptr
+  %t507 = getelementptr i8, ptr %t506, i64 48
+  store i64 %v730, ptr %t507, align 1, !tbaa !2
+  %v731 = add i64 0, 0
+  %v732 = add i64 0, 1
+  %v733 = call i32 @ores_source_mail_state_touch(i64 %v731, i64 %v732)
+  %v734 = add i32 0, 1
+  %t508 = icmp eq i32 %v733, %v734
+  %v735 = zext i1 %t508 to i8
+  %t509 = icmp ne i8 %v735, 0
+  br i1 %t509, label %edge171_0, label %edge171_1
+edge171_0:
   br label %b172
+edge171_1:
+  br label %b3
 b172:
-  %v733 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v728)
-  %v734 = add i32 0, 0
-  %t514 = icmp eq i32 %v733, %v734
-  %v735 = zext i1 %t514 to i8
-  %t515 = icmp ne i8 %v735, 0
-  br i1 %t515, label %edge172_0, label %edge172_1
+  %v736 = add i64 0, 131073
+  %t510 = inttoptr i64 %v13 to ptr
+  %t511 = getelementptr i8, ptr %t510, i64 96
+  store i64 %v736, ptr %t511, align 1, !tbaa !2
+  %v737 = add i64 0, 1
+  %v738 = add i64 0, 1
+  %v739 = call i32 @ores_source_mail_state_touch(i64 %v737, i64 %v738)
+  %v740 = add i32 0, 1
+  %t512 = icmp eq i32 %v739, %v740
+  %v741 = zext i1 %t512 to i8
+  %t513 = icmp ne i8 %v741, 0
+  br i1 %t513, label %edge172_0, label %edge172_1
 edge172_0:
   br label %b173
 edge172_1:
   br label %b3
 b173:
-  %v736 = add i64 0, 1
-  %v737 = add i64 %v731, %v736
-  %t516 = inttoptr i64 %v15 to ptr
-  %t517 = getelementptr i8, ptr %t516, i64 8
-  store i64 %v737, ptr %t517, align 1, !tbaa !2
-  br label %edge173_0
+  %v742 = add i64 0, 131074
+  %t514 = inttoptr i64 %v13 to ptr
+  %t515 = getelementptr i8, ptr %t514, i64 104
+  store i64 %v742, ptr %t515, align 1, !tbaa !2
+  %v743 = add i64 0, 1
+  %t516 = getelementptr i8, ptr %slot14, i64 0
+  %v744 = ptrtoint ptr %t516 to i64
+  %v745 = call i32 @ores_source_mail_state_get(i64 %v743, i64 %v744)
+  %v746 = add i32 0, 1
+  %t517 = icmp eq i32 %v745, %v746
+  %v747 = zext i1 %t517 to i8
+  %t518 = icmp ne i8 %v747, 0
+  br i1 %t518, label %edge173_0, label %edge173_1
 edge173_0:
-  br label %b171
-b171:
-  %t518 = inttoptr i64 %v728 to ptr
-  %v738 = load i64, ptr %t518, align 1, !tbaa !2
-  %v739 = add i64 0, 560
-  %v740 = add i64 %v15, %v739
-  %v741 = add i64 0, 3
-  %t519 = and i64 %v741, 63
-  %v742 = shl i64 %v719, %t519
-  %v743 = add i64 %v740, %v742
-  %v744 = call i32 @oreslang_int_array_try_new(i64 %v738, i64 %v743)
-  %v745 = add i32 0, 0
-  %t520 = icmp eq i32 %v744, %v745
-  %v746 = zext i1 %t520 to i8
-  %t521 = icmp ne i8 %v746, 0
-  br i1 %t521, label %edge171_0, label %edge171_1
-edge171_0:
   br label %b174
-edge171_1:
-  br label %b3
-b174:
-  %t522 = inttoptr i64 %v743 to ptr
-  %v747 = load i64, ptr %t522, align 1, !tbaa !2
-  %t523 = inttoptr i64 %v15 to ptr
-  %t524 = getelementptr i8, ptr %t523, i64 16
-  %v748 = load i64, ptr %t524, align 1, !tbaa !2
-  %v749 = add i64 0, 33328
-  %v750 = add i64 %v15, %v749
-  %v751 = add i64 0, 3
-  %t525 = and i64 %v751, 63
-  %v752 = shl i64 %v719, %t525
-  %v753 = add i64 %v750, %v752
-  %t526 = inttoptr i64 %v753 to ptr
-  store i64 %v748, ptr %t526, align 1, !tbaa !2
-  %v754 = add i64 0, 1
-  %v755 = add i64 %v719, %v754
-  %t527 = inttoptr i64 %v15 to ptr
-  store i64 %v755, ptr %t527, align 1, !tbaa !2
-  %v756 = add i64 0, 17
-  %t528 = and i64 %v756, 63
-  %v757 = shl i64 %v748, %t528
-  %v758 = or i64 %v757, %v755
-  %v759 = add i64 0, 17
-  %t529 = and i64 %v759, 63
-  %v760 = lshr i64 %v758, %t529
-  %v761 = add i64 0, 131071
-  %v762 = and i64 %v758, %v761
-  %v763 = add i64 0, 0
-  %t530 = icmp ne i64 %v762, %v763
-  %v764 = zext i1 %t530 to i8
-  %t531 = icmp ne i8 %v764, 0
-  br i1 %t531, label %edge174_0, label %edge174_1
-edge174_0:
+edge173_1:
   br label %b175
-edge174_1:
-  br label %b3
 b175:
-  %t532 = inttoptr i64 %v15 to ptr
-  %v765 = load i64, ptr %t532, align 1, !tbaa !2
-  %t533 = icmp ule i64 %v762, %v765
-  %v766 = zext i1 %t533 to i8
-  %t534 = icmp ne i8 %v766, 0
-  br i1 %t534, label %edge175_0, label %edge175_1
+  %v748 = add i32 0, 2
+  %t519 = icmp eq i32 %v745, %v748
+  %v749 = zext i1 %t519 to i8
+  %v750 = add i64 0, 0
+  %t520 = icmp ne i8 %v749, 0
+  br i1 %t520, label %edge175_0, label %edge175_1
 edge175_0:
-  br label %b176
+  br label %b4
 edge175_1:
   br label %b3
+b174:
+  %t521 = inttoptr i64 %v744 to ptr
+  %v751 = load i64, ptr %t521, align 1, !tbaa !2
+  %t522 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
+  %v752 = ptrtoint ptr %t522 to i64
+  %v753 = add i64 0, 1
+  %v754 = call i64 @ores_string_literal(i64 %v752, i64 %v753)
+  %v755 = add i64 0, 0
+  %t523 = icmp ne i64 %v754, %v755
+  %v756 = zext i1 %t523 to i8
+  %t524 = icmp ne i8 %v756, 0
+  br i1 %t524, label %edge174_0, label %edge174_1
+edge174_0:
+  br label %b176
+edge174_1:
+  br label %b3
 b176:
-  %v767 = add i64 0, -1
-  %v768 = add i64 %v762, %v767
-  %v769 = add i64 0, 33328
-  %v770 = add i64 %v15, %v769
-  %v771 = add i64 0, 3
-  %t535 = and i64 %v771, 63
-  %v772 = shl i64 %v768, %t535
-  %v773 = add i64 %v770, %v772
-  %t536 = inttoptr i64 %v773 to ptr
-  %v774 = load i64, ptr %t536, align 1, !tbaa !2
-  %t537 = icmp eq i64 %v760, %v774
-  %v775 = zext i1 %t537 to i8
-  %t538 = icmp ne i8 %v775, 0
-  br i1 %t538, label %edge176_0, label %edge176_1
+  %v757 = call i32 @ores_string_region_is_healthy()
+  %v758 = add i32 0, 0
+  %t525 = icmp ne i32 %v757, %v758
+  %v759 = zext i1 %t525 to i8
+  %t526 = icmp ne i8 %v759, 0
+  br i1 %t526, label %edge176_0, label %edge176_1
 edge176_0:
   br label %b177
 edge176_1:
   br label %b3
 b177:
-  %v776 = add i64 0, 6
-  %t539 = and i64 %v776, 63
-  %v777 = lshr i64 %v768, %t539
-  %v778 = add i64 0, 48
-  %v779 = add i64 %v15, %v778
-  %v780 = add i64 0, 3
-  %t540 = and i64 %v780, 63
-  %v781 = shl i64 %v777, %t540
-  %v782 = add i64 %v779, %v781
-  %t541 = inttoptr i64 %v782 to ptr
-  %v783 = load i64, ptr %t541, align 1, !tbaa !2
-  %v784 = add i64 0, 560
-  %v785 = add i64 %v15, %v784
-  %v786 = add i64 0, 3
-  %t542 = and i64 %v786, 63
-  %v787 = shl i64 %v768, %t542
-  %v788 = add i64 %v785, %v787
-  %t543 = inttoptr i64 %v788 to ptr
-  %v789 = load i64, ptr %t543, align 1, !tbaa !2
-  %v790 = add i64 0, 0
-  %t544 = icmp ne i64 %v789, %v790
-  %v791 = zext i1 %t544 to i8
-  %t545 = icmp ne i8 %v791, 0
-  br i1 %t545, label %edge177_0, label %edge177_1
+  %v760 = call i64 @ores_string_scalar_length(i64 %v754)
+  %v761 = call i32 @ores_string_region_is_healthy()
+  %v762 = add i32 0, 0
+  %t527 = icmp ne i32 %v761, %v762
+  %v763 = zext i1 %t527 to i8
+  %t528 = icmp ne i8 %v763, 0
+  br i1 %t528, label %edge177_0, label %edge177_1
 edge177_0:
   br label %b178
 edge177_1:
   br label %b3
 b178:
-  %t546 = inttoptr i64 %v15 to ptr
-  %t547 = getelementptr i8, ptr %t546, i64 40
-  %v792 = load i64, ptr %t547, align 1, !tbaa !2
-  %v793 = add i64 0, 0
-  %t548 = icmp eq i64 %v792, %v793
-  %v794 = zext i1 %t548 to i8
-  %v795 = add i64 0, 17
-  %t549 = and i64 %v795, 63
-  %v796 = lshr i64 %v758, %t549
-  %t550 = inttoptr i64 %v15 to ptr
-  %t551 = getelementptr i8, ptr %t550, i64 66120
-  %v797 = load i64, ptr %t551, align 1, !tbaa !2
-  %t552 = icmp uge i64 %v796, %v797
-  %v798 = zext i1 %t552 to i8
-  %v799 = or i8 %v794, %v798
-  %t553 = icmp ne i8 %v799, 0
-  br i1 %t553, label %edge178_0, label %edge178_1
+  %v764 = add i64 0, 0
+  %t529 = icmp ne i64 %v760, %v764
+  %v765 = zext i1 %t529 to i8
+  %t530 = icmp ne i8 %v765, 0
+  br i1 %t530, label %edge178_0, label %edge178_1
 edge178_0:
   br label %b179
 edge178_1:
   br label %b3
 b179:
-  %v800 = call i32 @ores_string_split_literal(i64 %v783, i64 %v789, i64 %v704, i64 %v707)
-  %v801 = add i32 0, 0
-  %t554 = icmp eq i32 %v800, %v801
-  %v802 = zext i1 %t554 to i8
-  %t555 = icmp ne i8 %v802, 0
-  br i1 %t555, label %edge179_0, label %edge179_1
+  %t531 = inttoptr i64 %v15 to ptr
+  %v766 = load i64, ptr %t531, align 1, !tbaa !2
+  %v767 = add i64 0, 4096
+  %t532 = icmp ult i64 %v766, %v767
+  %v768 = zext i1 %t532 to i8
+  %t533 = icmp ne i8 %v768, 0
+  br i1 %t533, label %edge179_0, label %edge179_1
 edge179_0:
   br label %b180
 edge179_1:
   br label %b3
 b180:
-  %t556 = inttoptr i64 %v13 to ptr
-  %t557 = getelementptr i8, ptr %t556, i64 56
-  store i64 %v758, ptr %t557, align 1, !tbaa !2
-  %t558 = inttoptr i64 %v15 to ptr
-  %v803 = load i64, ptr %t558, align 1, !tbaa !2
-  %v804 = add i64 0, 4096
-  %t559 = icmp ult i64 %v803, %v804
-  %v805 = zext i1 %t559 to i8
-  %t560 = icmp ne i8 %v805, 0
-  br i1 %t560, label %edge180_0, label %edge180_1
+  %v769 = add i64 0, 6
+  %t534 = and i64 %v769, 63
+  %v770 = lshr i64 %v766, %t534
+  %v771 = add i64 0, 48
+  %v772 = add i64 %v15, %v771
+  %v773 = add i64 0, 3
+  %t535 = and i64 %v773, 63
+  %v774 = shl i64 %v770, %t535
+  %v775 = add i64 %v772, %v774
+  %v776 = add i64 0, 6
+  %t536 = and i64 %v776, 63
+  %v777 = lshr i64 %v766, %t536
+  %t537 = inttoptr i64 %v15 to ptr
+  %t538 = getelementptr i8, ptr %t537, i64 8
+  %v778 = load i64, ptr %t538, align 1, !tbaa !2
+  %t539 = icmp ult i64 %v777, %v778
+  %v779 = zext i1 %t539 to i8
+  %t540 = icmp ne i8 %v779, 0
+  br i1 %t540, label %edge180_0, label %edge180_1
 edge180_0:
   br label %b181
 edge180_1:
-  br label %b3
-b181:
-  %v806 = add i64 0, 6
-  %t561 = and i64 %v806, 63
-  %v807 = lshr i64 %v803, %t561
-  %v808 = add i64 0, 48
-  %v809 = add i64 %v15, %v808
-  %v810 = add i64 0, 3
-  %t562 = and i64 %v810, 63
-  %v811 = shl i64 %v807, %t562
-  %v812 = add i64 %v809, %v811
-  %v813 = add i64 0, 6
-  %t563 = and i64 %v813, 63
-  %v814 = lshr i64 %v803, %t563
-  %t564 = inttoptr i64 %v15 to ptr
-  %t565 = getelementptr i8, ptr %t564, i64 8
-  %v815 = load i64, ptr %t565, align 1, !tbaa !2
-  %t566 = icmp ult i64 %v814, %v815
-  %v816 = zext i1 %t566 to i8
-  %t567 = icmp ne i8 %v816, 0
-  br i1 %t567, label %edge181_0, label %edge181_1
-edge181_0:
-  br label %b182
-edge181_1:
-  br label %b183
-b183:
-  %v817 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v812)
-  %v818 = add i32 0, 0
-  %t568 = icmp eq i32 %v817, %v818
-  %v819 = zext i1 %t568 to i8
-  %t569 = icmp ne i8 %v819, 0
-  br i1 %t569, label %edge183_0, label %edge183_1
-edge183_0:
-  br label %b184
-edge183_1:
-  br label %b3
-b184:
-  %v820 = add i64 0, 1
-  %v821 = add i64 %v815, %v820
-  %t570 = inttoptr i64 %v15 to ptr
-  %t571 = getelementptr i8, ptr %t570, i64 8
-  store i64 %v821, ptr %t571, align 1, !tbaa !2
-  br label %edge184_0
-edge184_0:
   br label %b182
 b182:
-  %t572 = inttoptr i64 %v812 to ptr
-  %v822 = load i64, ptr %t572, align 1, !tbaa !2
-  %v823 = add i64 0, 560
-  %v824 = add i64 %v15, %v823
-  %v825 = add i64 0, 3
-  %t573 = and i64 %v825, 63
-  %v826 = shl i64 %v803, %t573
-  %v827 = add i64 %v824, %v826
-  %v828 = call i32 @oreslang_int_array_try_new(i64 %v822, i64 %v827)
-  %v829 = add i32 0, 0
-  %t574 = icmp eq i32 %v828, %v829
-  %v830 = zext i1 %t574 to i8
-  %t575 = icmp ne i8 %v830, 0
-  br i1 %t575, label %edge182_0, label %edge182_1
+  %v780 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v775)
+  %v781 = add i32 0, 0
+  %t541 = icmp eq i32 %v780, %v781
+  %v782 = zext i1 %t541 to i8
+  %t542 = icmp ne i8 %v782, 0
+  br i1 %t542, label %edge182_0, label %edge182_1
 edge182_0:
-  br label %b185
+  br label %b183
 edge182_1:
   br label %b3
+b183:
+  %v783 = add i64 0, 1
+  %v784 = add i64 %v778, %v783
+  %t543 = inttoptr i64 %v15 to ptr
+  %t544 = getelementptr i8, ptr %t543, i64 8
+  store i64 %v784, ptr %t544, align 1, !tbaa !2
+  br label %edge183_0
+edge183_0:
+  br label %b181
+b181:
+  %t545 = inttoptr i64 %v775 to ptr
+  %v785 = load i64, ptr %t545, align 1, !tbaa !2
+  %v786 = add i64 0, 560
+  %v787 = add i64 %v15, %v786
+  %v788 = add i64 0, 3
+  %t546 = and i64 %v788, 63
+  %v789 = shl i64 %v766, %t546
+  %v790 = add i64 %v787, %v789
+  %v791 = call i32 @oreslang_int_array_try_new(i64 %v785, i64 %v790)
+  %v792 = add i32 0, 0
+  %t547 = icmp eq i32 %v791, %v792
+  %v793 = zext i1 %t547 to i8
+  %t548 = icmp ne i8 %v793, 0
+  br i1 %t548, label %edge181_0, label %edge181_1
+edge181_0:
+  br label %b184
+edge181_1:
+  br label %b3
+b184:
+  %t549 = inttoptr i64 %v790 to ptr
+  %v794 = load i64, ptr %t549, align 1, !tbaa !2
+  %t550 = inttoptr i64 %v15 to ptr
+  %t551 = getelementptr i8, ptr %t550, i64 16
+  %v795 = load i64, ptr %t551, align 1, !tbaa !2
+  %v796 = add i64 0, 33328
+  %v797 = add i64 %v15, %v796
+  %v798 = add i64 0, 3
+  %t552 = and i64 %v798, 63
+  %v799 = shl i64 %v766, %t552
+  %v800 = add i64 %v797, %v799
+  %t553 = inttoptr i64 %v800 to ptr
+  store i64 %v795, ptr %t553, align 1, !tbaa !2
+  %v801 = add i64 0, 1
+  %v802 = add i64 %v766, %v801
+  %t554 = inttoptr i64 %v15 to ptr
+  store i64 %v802, ptr %t554, align 1, !tbaa !2
+  %v803 = add i64 0, 17
+  %t555 = and i64 %v803, 63
+  %v804 = shl i64 %v795, %t555
+  %v805 = or i64 %v804, %v802
+  %v806 = add i64 0, 17
+  %t556 = and i64 %v806, 63
+  %v807 = lshr i64 %v805, %t556
+  %v808 = add i64 0, 131071
+  %v809 = and i64 %v805, %v808
+  %v810 = add i64 0, 0
+  %t557 = icmp ne i64 %v809, %v810
+  %v811 = zext i1 %t557 to i8
+  %t558 = icmp ne i8 %v811, 0
+  br i1 %t558, label %edge184_0, label %edge184_1
+edge184_0:
+  br label %b185
+edge184_1:
+  br label %b3
 b185:
-  %t576 = inttoptr i64 %v827 to ptr
-  %v831 = load i64, ptr %t576, align 1, !tbaa !2
-  %t577 = inttoptr i64 %v15 to ptr
-  %t578 = getelementptr i8, ptr %t577, i64 16
-  %v832 = load i64, ptr %t578, align 1, !tbaa !2
-  %v833 = add i64 0, 33328
-  %v834 = add i64 %v15, %v833
-  %v835 = add i64 0, 3
-  %t579 = and i64 %v835, 63
-  %v836 = shl i64 %v803, %t579
-  %v837 = add i64 %v834, %v836
-  %t580 = inttoptr i64 %v837 to ptr
-  store i64 %v832, ptr %t580, align 1, !tbaa !2
-  %v838 = add i64 0, 1
-  %v839 = add i64 %v803, %v838
-  %t581 = inttoptr i64 %v15 to ptr
-  store i64 %v839, ptr %t581, align 1, !tbaa !2
-  %v840 = add i64 0, 17
-  %t582 = and i64 %v840, 63
-  %v841 = shl i64 %v832, %t582
-  %v842 = or i64 %v841, %v839
-  %t583 = inttoptr i64 %v13 to ptr
-  %t584 = getelementptr i8, ptr %t583, i64 64
-  store i64 %v842, ptr %t584, align 1, !tbaa !2
-  %t585 = inttoptr i64 %v15 to ptr
-  %v843 = load i64, ptr %t585, align 1, !tbaa !2
-  %v844 = add i64 0, 4096
-  %t586 = icmp ult i64 %v843, %v844
-  %v845 = zext i1 %t586 to i8
-  %t587 = icmp ne i8 %v845, 0
-  br i1 %t587, label %edge185_0, label %edge185_1
+  %t559 = inttoptr i64 %v15 to ptr
+  %v812 = load i64, ptr %t559, align 1, !tbaa !2
+  %t560 = icmp ule i64 %v809, %v812
+  %v813 = zext i1 %t560 to i8
+  %t561 = icmp ne i8 %v813, 0
+  br i1 %t561, label %edge185_0, label %edge185_1
 edge185_0:
   br label %b186
 edge185_1:
   br label %b3
 b186:
-  %v846 = add i64 0, 6
-  %t588 = and i64 %v846, 63
-  %v847 = lshr i64 %v843, %t588
-  %v848 = add i64 0, 48
-  %v849 = add i64 %v15, %v848
-  %v850 = add i64 0, 3
-  %t589 = and i64 %v850, 63
-  %v851 = shl i64 %v847, %t589
-  %v852 = add i64 %v849, %v851
-  %v853 = add i64 0, 6
-  %t590 = and i64 %v853, 63
-  %v854 = lshr i64 %v843, %t590
-  %t591 = inttoptr i64 %v15 to ptr
-  %t592 = getelementptr i8, ptr %t591, i64 8
-  %v855 = load i64, ptr %t592, align 1, !tbaa !2
-  %t593 = icmp ult i64 %v854, %v855
-  %v856 = zext i1 %t593 to i8
-  %t594 = icmp ne i8 %v856, 0
-  br i1 %t594, label %edge186_0, label %edge186_1
+  %v814 = add i64 0, -1
+  %v815 = add i64 %v809, %v814
+  %v816 = add i64 0, 33328
+  %v817 = add i64 %v15, %v816
+  %v818 = add i64 0, 3
+  %t562 = and i64 %v818, 63
+  %v819 = shl i64 %v815, %t562
+  %v820 = add i64 %v817, %v819
+  %t563 = inttoptr i64 %v820 to ptr
+  %v821 = load i64, ptr %t563, align 1, !tbaa !2
+  %t564 = icmp eq i64 %v807, %v821
+  %v822 = zext i1 %t564 to i8
+  %t565 = icmp ne i8 %v822, 0
+  br i1 %t565, label %edge186_0, label %edge186_1
 edge186_0:
   br label %b187
 edge186_1:
+  br label %b3
+b187:
+  %v823 = add i64 0, 6
+  %t566 = and i64 %v823, 63
+  %v824 = lshr i64 %v815, %t566
+  %v825 = add i64 0, 48
+  %v826 = add i64 %v15, %v825
+  %v827 = add i64 0, 3
+  %t567 = and i64 %v827, 63
+  %v828 = shl i64 %v824, %t567
+  %v829 = add i64 %v826, %v828
+  %t568 = inttoptr i64 %v829 to ptr
+  %v830 = load i64, ptr %t568, align 1, !tbaa !2
+  %v831 = add i64 0, 560
+  %v832 = add i64 %v15, %v831
+  %v833 = add i64 0, 3
+  %t569 = and i64 %v833, 63
+  %v834 = shl i64 %v815, %t569
+  %v835 = add i64 %v832, %v834
+  %t570 = inttoptr i64 %v835 to ptr
+  %v836 = load i64, ptr %t570, align 1, !tbaa !2
+  %v837 = add i64 0, 0
+  %t571 = icmp ne i64 %v836, %v837
+  %v838 = zext i1 %t571 to i8
+  %t572 = icmp ne i8 %v838, 0
+  br i1 %t572, label %edge187_0, label %edge187_1
+edge187_0:
   br label %b188
+edge187_1:
+  br label %b3
 b188:
-  %v857 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v852)
-  %v858 = add i32 0, 0
-  %t595 = icmp eq i32 %v857, %v858
-  %v859 = zext i1 %t595 to i8
-  %t596 = icmp ne i8 %v859, 0
-  br i1 %t596, label %edge188_0, label %edge188_1
+  %t573 = inttoptr i64 %v15 to ptr
+  %t574 = getelementptr i8, ptr %t573, i64 40
+  %v839 = load i64, ptr %t574, align 1, !tbaa !2
+  %v840 = add i64 0, 0
+  %t575 = icmp eq i64 %v839, %v840
+  %v841 = zext i1 %t575 to i8
+  %v842 = add i64 0, 17
+  %t576 = and i64 %v842, 63
+  %v843 = lshr i64 %v805, %t576
+  %t577 = inttoptr i64 %v15 to ptr
+  %t578 = getelementptr i8, ptr %t577, i64 66120
+  %v844 = load i64, ptr %t578, align 1, !tbaa !2
+  %t579 = icmp uge i64 %v843, %v844
+  %v845 = zext i1 %t579 to i8
+  %v846 = or i8 %v841, %v845
+  %t580 = icmp ne i8 %v846, 0
+  br i1 %t580, label %edge188_0, label %edge188_1
 edge188_0:
   br label %b189
 edge188_1:
   br label %b3
 b189:
-  %v860 = add i64 0, 1
-  %v861 = add i64 %v855, %v860
-  %t597 = inttoptr i64 %v15 to ptr
-  %t598 = getelementptr i8, ptr %t597, i64 8
-  store i64 %v861, ptr %t598, align 1, !tbaa !2
-  br label %edge189_0
+  %v847 = call i32 @ores_string_split_literal(i64 %v830, i64 %v836, i64 %v751, i64 %v754)
+  %v848 = add i32 0, 0
+  %t581 = icmp eq i32 %v847, %v848
+  %v849 = zext i1 %t581 to i8
+  %t582 = icmp ne i8 %v849, 0
+  br i1 %t582, label %edge189_0, label %edge189_1
 edge189_0:
-  br label %b187
-b187:
-  %t599 = inttoptr i64 %v852 to ptr
-  %v862 = load i64, ptr %t599, align 1, !tbaa !2
-  %v863 = add i64 0, 560
-  %v864 = add i64 %v15, %v863
-  %v865 = add i64 0, 3
-  %t600 = and i64 %v865, 63
-  %v866 = shl i64 %v843, %t600
-  %v867 = add i64 %v864, %v866
-  %v868 = call i32 @oreslang_int_array_try_new(i64 %v862, i64 %v867)
-  %v869 = add i32 0, 0
-  %t601 = icmp eq i32 %v868, %v869
-  %v870 = zext i1 %t601 to i8
-  %t602 = icmp ne i8 %v870, 0
-  br i1 %t602, label %edge187_0, label %edge187_1
-edge187_0:
   br label %b190
-edge187_1:
+edge189_1:
   br label %b3
 b190:
-  %t603 = inttoptr i64 %v867 to ptr
-  %v871 = load i64, ptr %t603, align 1, !tbaa !2
-  %t604 = inttoptr i64 %v15 to ptr
-  %t605 = getelementptr i8, ptr %t604, i64 16
-  %v872 = load i64, ptr %t605, align 1, !tbaa !2
-  %v873 = add i64 0, 33328
-  %v874 = add i64 %v15, %v873
-  %v875 = add i64 0, 3
-  %t606 = and i64 %v875, 63
-  %v876 = shl i64 %v843, %t606
-  %v877 = add i64 %v874, %v876
-  %t607 = inttoptr i64 %v877 to ptr
-  store i64 %v872, ptr %t607, align 1, !tbaa !2
-  %v878 = add i64 0, 1
-  %v879 = add i64 %v843, %v878
-  %t608 = inttoptr i64 %v15 to ptr
-  store i64 %v879, ptr %t608, align 1, !tbaa !2
-  %v880 = add i64 0, 17
-  %t609 = and i64 %v880, 63
-  %v881 = shl i64 %v872, %t609
-  %v882 = or i64 %v881, %v879
-  %t610 = inttoptr i64 %v13 to ptr
-  %t611 = getelementptr i8, ptr %t610, i64 72
-  store i64 %v882, ptr %t611, align 1, !tbaa !2
-  %t612 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
-  %v883 = ptrtoint ptr %t612 to i64
-  %v884 = add i64 0, 0
-  %v885 = call i64 @ores_string_literal(i64 %v883, i64 %v884)
-  %v886 = add i64 0, 0
-  %t613 = icmp ne i64 %v885, %v886
-  %v887 = zext i1 %t613 to i8
-  %t614 = icmp ne i8 %v887, 0
-  br i1 %t614, label %edge190_0, label %edge190_1
+  %t583 = inttoptr i64 %v13 to ptr
+  %t584 = getelementptr i8, ptr %t583, i64 56
+  store i64 %v805, ptr %t584, align 1, !tbaa !2
+  %t585 = inttoptr i64 %v15 to ptr
+  %v850 = load i64, ptr %t585, align 1, !tbaa !2
+  %v851 = add i64 0, 4096
+  %t586 = icmp ult i64 %v850, %v851
+  %v852 = zext i1 %t586 to i8
+  %t587 = icmp ne i8 %v852, 0
+  br i1 %t587, label %edge190_0, label %edge190_1
 edge190_0:
   br label %b191
 edge190_1:
   br label %b3
 b191:
-  %v888 = call i32 @ores_string_region_is_healthy()
-  %v889 = add i32 0, 0
-  %t615 = icmp ne i32 %v888, %v889
-  %v890 = zext i1 %t615 to i8
-  %t616 = icmp ne i8 %v890, 0
-  br i1 %t616, label %edge191_0, label %edge191_1
+  %v853 = add i64 0, 6
+  %t588 = and i64 %v853, 63
+  %v854 = lshr i64 %v850, %t588
+  %v855 = add i64 0, 48
+  %v856 = add i64 %v15, %v855
+  %v857 = add i64 0, 3
+  %t589 = and i64 %v857, 63
+  %v858 = shl i64 %v854, %t589
+  %v859 = add i64 %v856, %v858
+  %v860 = add i64 0, 6
+  %t590 = and i64 %v860, 63
+  %v861 = lshr i64 %v850, %t590
+  %t591 = inttoptr i64 %v15 to ptr
+  %t592 = getelementptr i8, ptr %t591, i64 8
+  %v862 = load i64, ptr %t592, align 1, !tbaa !2
+  %t593 = icmp ult i64 %v861, %v862
+  %v863 = zext i1 %t593 to i8
+  %t594 = icmp ne i8 %v863, 0
+  br i1 %t594, label %edge191_0, label %edge191_1
 edge191_0:
   br label %b192
 edge191_1:
-  br label %b3
-b192:
-  %t617 = inttoptr i64 %v13 to ptr
-  %t618 = getelementptr i8, ptr %t617, i64 80
-  store i64 %v885, ptr %t618, align 1, !tbaa !2
-  %v891 = add i64 0, 0
-  %t619 = inttoptr i64 %v13 to ptr
-  %t620 = getelementptr i8, ptr %t619, i64 88
-  store i64 %v891, ptr %t620, align 1, !tbaa !2
-  br label %edge192_0
-edge192_0:
   br label %b193
 b193:
-  %t621 = inttoptr i64 %v13 to ptr
-  %t622 = getelementptr i8, ptr %t621, i64 88
-  %v892 = load i64, ptr %t622, align 1, !tbaa !2
-  %t623 = inttoptr i64 %v13 to ptr
-  %t624 = getelementptr i8, ptr %t623, i64 96
-  %v893 = load i64, ptr %t624, align 1, !tbaa !2
-  %v894 = add i64 0, 17
-  %t625 = and i64 %v894, 63
-  %v895 = lshr i64 %v893, %t625
-  %v896 = add i64 0, 131071
-  %v897 = and i64 %v893, %v896
-  %v898 = add i64 0, 0
-  %t626 = icmp ne i64 %v897, %v898
-  %v899 = zext i1 %t626 to i8
-  %t627 = icmp ne i8 %v899, 0
-  br i1 %t627, label %edge193_0, label %edge193_1
+  %v864 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v859)
+  %v865 = add i32 0, 0
+  %t595 = icmp eq i32 %v864, %v865
+  %v866 = zext i1 %t595 to i8
+  %t596 = icmp ne i8 %v866, 0
+  br i1 %t596, label %edge193_0, label %edge193_1
 edge193_0:
-  br label %b196
+  br label %b194
 edge193_1:
   br label %b3
+b194:
+  %v867 = add i64 0, 1
+  %v868 = add i64 %v862, %v867
+  %t597 = inttoptr i64 %v15 to ptr
+  %t598 = getelementptr i8, ptr %t597, i64 8
+  store i64 %v868, ptr %t598, align 1, !tbaa !2
+  br label %edge194_0
+edge194_0:
+  br label %b192
+b192:
+  %t599 = inttoptr i64 %v859 to ptr
+  %v869 = load i64, ptr %t599, align 1, !tbaa !2
+  %v870 = add i64 0, 560
+  %v871 = add i64 %v15, %v870
+  %v872 = add i64 0, 3
+  %t600 = and i64 %v872, 63
+  %v873 = shl i64 %v850, %t600
+  %v874 = add i64 %v871, %v873
+  %v875 = call i32 @oreslang_int_array_try_new(i64 %v869, i64 %v874)
+  %v876 = add i32 0, 0
+  %t601 = icmp eq i32 %v875, %v876
+  %v877 = zext i1 %t601 to i8
+  %t602 = icmp ne i8 %v877, 0
+  br i1 %t602, label %edge192_0, label %edge192_1
+edge192_0:
+  br label %b195
+edge192_1:
+  br label %b3
+b195:
+  %t603 = inttoptr i64 %v874 to ptr
+  %v878 = load i64, ptr %t603, align 1, !tbaa !2
+  %t604 = inttoptr i64 %v15 to ptr
+  %t605 = getelementptr i8, ptr %t604, i64 16
+  %v879 = load i64, ptr %t605, align 1, !tbaa !2
+  %v880 = add i64 0, 33328
+  %v881 = add i64 %v15, %v880
+  %v882 = add i64 0, 3
+  %t606 = and i64 %v882, 63
+  %v883 = shl i64 %v850, %t606
+  %v884 = add i64 %v881, %v883
+  %t607 = inttoptr i64 %v884 to ptr
+  store i64 %v879, ptr %t607, align 1, !tbaa !2
+  %v885 = add i64 0, 1
+  %v886 = add i64 %v850, %v885
+  %t608 = inttoptr i64 %v15 to ptr
+  store i64 %v886, ptr %t608, align 1, !tbaa !2
+  %v887 = add i64 0, 17
+  %t609 = and i64 %v887, 63
+  %v888 = shl i64 %v879, %t609
+  %v889 = or i64 %v888, %v886
+  %t610 = inttoptr i64 %v13 to ptr
+  %t611 = getelementptr i8, ptr %t610, i64 64
+  store i64 %v889, ptr %t611, align 1, !tbaa !2
+  %t612 = inttoptr i64 %v15 to ptr
+  %v890 = load i64, ptr %t612, align 1, !tbaa !2
+  %v891 = add i64 0, 4096
+  %t613 = icmp ult i64 %v890, %v891
+  %v892 = zext i1 %t613 to i8
+  %t614 = icmp ne i8 %v892, 0
+  br i1 %t614, label %edge195_0, label %edge195_1
+edge195_0:
+  br label %b196
+edge195_1:
+  br label %b3
 b196:
-  %t628 = inttoptr i64 %v15 to ptr
-  %v900 = load i64, ptr %t628, align 1, !tbaa !2
-  %t629 = icmp ule i64 %v897, %v900
-  %v901 = zext i1 %t629 to i8
-  %t630 = icmp ne i8 %v901, 0
-  br i1 %t630, label %edge196_0, label %edge196_1
+  %v893 = add i64 0, 6
+  %t615 = and i64 %v893, 63
+  %v894 = lshr i64 %v890, %t615
+  %v895 = add i64 0, 48
+  %v896 = add i64 %v15, %v895
+  %v897 = add i64 0, 3
+  %t616 = and i64 %v897, 63
+  %v898 = shl i64 %v894, %t616
+  %v899 = add i64 %v896, %v898
+  %v900 = add i64 0, 6
+  %t617 = and i64 %v900, 63
+  %v901 = lshr i64 %v890, %t617
+  %t618 = inttoptr i64 %v15 to ptr
+  %t619 = getelementptr i8, ptr %t618, i64 8
+  %v902 = load i64, ptr %t619, align 1, !tbaa !2
+  %t620 = icmp ult i64 %v901, %v902
+  %v903 = zext i1 %t620 to i8
+  %t621 = icmp ne i8 %v903, 0
+  br i1 %t621, label %edge196_0, label %edge196_1
 edge196_0:
   br label %b197
 edge196_1:
-  br label %b3
-b197:
-  %v902 = add i64 0, -1
-  %v903 = add i64 %v897, %v902
-  %v904 = add i64 0, 33328
-  %v905 = add i64 %v15, %v904
-  %v906 = add i64 0, 3
-  %t631 = and i64 %v906, 63
-  %v907 = shl i64 %v903, %t631
-  %v908 = add i64 %v905, %v907
-  %t632 = inttoptr i64 %v908 to ptr
-  %v909 = load i64, ptr %t632, align 1, !tbaa !2
-  %t633 = icmp eq i64 %v895, %v909
-  %v910 = zext i1 %t633 to i8
-  %t634 = icmp ne i8 %v910, 0
-  br i1 %t634, label %edge197_0, label %edge197_1
-edge197_0:
   br label %b198
-edge197_1:
-  br label %b3
 b198:
-  %v911 = add i64 0, 6
-  %t635 = and i64 %v911, 63
-  %v912 = lshr i64 %v903, %t635
-  %v913 = add i64 0, 48
-  %v914 = add i64 %v15, %v913
-  %v915 = add i64 0, 3
-  %t636 = and i64 %v915, 63
-  %v916 = shl i64 %v912, %t636
-  %v917 = add i64 %v914, %v916
-  %t637 = inttoptr i64 %v917 to ptr
-  %v918 = load i64, ptr %t637, align 1, !tbaa !2
-  %v919 = add i64 0, 560
-  %v920 = add i64 %v15, %v919
-  %v921 = add i64 0, 3
-  %t638 = and i64 %v921, 63
-  %v922 = shl i64 %v903, %t638
-  %v923 = add i64 %v920, %v922
-  %t639 = inttoptr i64 %v923 to ptr
-  %v924 = load i64, ptr %t639, align 1, !tbaa !2
-  %v925 = add i64 0, 0
-  %t640 = icmp ne i64 %v924, %v925
-  %v926 = zext i1 %t640 to i8
-  %t641 = icmp ne i8 %v926, 0
-  br i1 %t641, label %edge198_0, label %edge198_1
+  %v904 = call i32 @oreslang_int_array_try_region_open_cli(i64 %v899)
+  %v905 = add i32 0, 0
+  %t622 = icmp eq i32 %v904, %v905
+  %v906 = zext i1 %t622 to i8
+  %t623 = icmp ne i8 %v906, 0
+  br i1 %t623, label %edge198_0, label %edge198_1
 edge198_0:
   br label %b199
 edge198_1:
   br label %b3
 b199:
-  %v927 = call i64 @oreslang_int_array_length(i64 %v918, i64 %v924)
-  %t642 = icmp slt i64 %v892, %v927
-  %v928 = zext i1 %t642 to i8
-  %v929 = zext i8 %v928 to i64
-  %t643 = icmp ne i64 %v929, 0
-  br i1 %t643, label %edge199_0, label %edge199_1
+  %v907 = add i64 0, 1
+  %v908 = add i64 %v902, %v907
+  %t624 = inttoptr i64 %v15 to ptr
+  %t625 = getelementptr i8, ptr %t624, i64 8
+  store i64 %v908, ptr %t625, align 1, !tbaa !2
+  br label %edge199_0
 edge199_0:
-  br label %b194
-edge199_1:
-  br label %b195
-b194:
-  %t644 = inttoptr i64 %v13 to ptr
-  %t645 = getelementptr i8, ptr %t644, i64 48
-  %v930 = load i64, ptr %t645, align 1, !tbaa !2
-  %v931 = add i64 0, 1
-  %v932 = xor i64 %v930, %v931
-  %t646 = icmp ne i64 %v932, 0
-  br i1 %t646, label %edge194_0, label %edge194_1
-edge194_0:
+  br label %b197
+b197:
+  %t626 = inttoptr i64 %v899 to ptr
+  %v909 = load i64, ptr %t626, align 1, !tbaa !2
+  %v910 = add i64 0, 560
+  %v911 = add i64 %v15, %v910
+  %v912 = add i64 0, 3
+  %t627 = and i64 %v912, 63
+  %v913 = shl i64 %v890, %t627
+  %v914 = add i64 %v911, %v913
+  %v915 = call i32 @oreslang_int_array_try_new(i64 %v909, i64 %v914)
+  %v916 = add i32 0, 0
+  %t628 = icmp eq i32 %v915, %v916
+  %v917 = zext i1 %t628 to i8
+  %t629 = icmp ne i8 %v917, 0
+  br i1 %t629, label %edge197_0, label %edge197_1
+edge197_0:
+  br label %b200
+edge197_1:
+  br label %b3
+b200:
+  %t630 = inttoptr i64 %v914 to ptr
+  %v918 = load i64, ptr %t630, align 1, !tbaa !2
+  %t631 = inttoptr i64 %v15 to ptr
+  %t632 = getelementptr i8, ptr %t631, i64 16
+  %v919 = load i64, ptr %t632, align 1, !tbaa !2
+  %v920 = add i64 0, 33328
+  %v921 = add i64 %v15, %v920
+  %v922 = add i64 0, 3
+  %t633 = and i64 %v922, 63
+  %v923 = shl i64 %v890, %t633
+  %v924 = add i64 %v921, %v923
+  %t634 = inttoptr i64 %v924 to ptr
+  store i64 %v919, ptr %t634, align 1, !tbaa !2
+  %v925 = add i64 0, 1
+  %v926 = add i64 %v890, %v925
+  %t635 = inttoptr i64 %v15 to ptr
+  store i64 %v926, ptr %t635, align 1, !tbaa !2
+  %v927 = add i64 0, 17
+  %t636 = and i64 %v927, 63
+  %v928 = shl i64 %v919, %t636
+  %v929 = or i64 %v928, %v926
+  %t637 = inttoptr i64 %v13 to ptr
+  %t638 = getelementptr i8, ptr %t637, i64 72
+  store i64 %v929, ptr %t638, align 1, !tbaa !2
+  %t639 = getelementptr i8, ptr @atto_nominal_text_0, i64 0
+  %v930 = ptrtoint ptr %t639 to i64
+  %v931 = add i64 0, 0
+  %v932 = call i64 @ores_string_literal(i64 %v930, i64 %v931)
+  %v933 = add i64 0, 0
+  %t640 = icmp ne i64 %v932, %v933
+  %v934 = zext i1 %t640 to i8
+  %t641 = icmp ne i8 %v934, 0
+  br i1 %t641, label %edge200_0, label %edge200_1
+edge200_0:
   br label %b201
-edge194_1:
-  br label %b202
+edge200_1:
+  br label %b3
 b201:
-  %t647 = inttoptr i64 %v13 to ptr
-  %t648 = getelementptr i8, ptr %t647, i64 104
-  %v934 = load i64, ptr %t648, align 1, !tbaa !2
-  %t649 = inttoptr i64 %v13 to ptr
-  %t650 = getelementptr i8, ptr %t649, i64 88
-  %v935 = load i64, ptr %t650, align 1, !tbaa !2
-  %v936 = add i64 0, 17
-  %t651 = and i64 %v936, 63
-  %v937 = lshr i64 %v934, %t651
-  %v938 = add i64 0, 131071
-  %v939 = and i64 %v934, %v938
-  %v940 = add i64 0, 0
-  %t652 = icmp ne i64 %v939, %v940
-  %v941 = zext i1 %t652 to i8
-  %t653 = icmp ne i8 %v941, 0
-  br i1 %t653, label %edge201_0, label %edge201_1
+  %v935 = call i32 @ores_string_region_is_healthy()
+  %v936 = add i32 0, 0
+  %t642 = icmp ne i32 %v935, %v936
+  %v937 = zext i1 %t642 to i8
+  %t643 = icmp ne i8 %v937, 0
+  br i1 %t643, label %edge201_0, label %edge201_1
 edge201_0:
-  br label %b204
+  br label %b202
 edge201_1:
   br label %b3
-b204:
-  %t654 = inttoptr i64 %v15 to ptr
-  %v942 = load i64, ptr %t654, align 1, !tbaa !2
-  %t655 = icmp ule i64 %v939, %v942
-  %v943 = zext i1 %t655 to i8
-  %t656 = icmp ne i8 %v943, 0
-  br i1 %t656, label %edge204_0, label %edge204_1
-edge204_0:
-  br label %b205
-edge204_1:
-  br label %b3
-b205:
-  %v944 = add i64 0, -1
-  %v945 = add i64 %v939, %v944
-  %v946 = add i64 0, 33328
-  %v947 = add i64 %v15, %v946
-  %v948 = add i64 0, 3
-  %t657 = and i64 %v948, 63
-  %v949 = shl i64 %v945, %t657
-  %v950 = add i64 %v947, %v949
-  %t658 = inttoptr i64 %v950 to ptr
-  %v951 = load i64, ptr %t658, align 1, !tbaa !2
-  %t659 = icmp eq i64 %v937, %v951
-  %v952 = zext i1 %t659 to i8
-  %t660 = icmp ne i8 %v952, 0
-  br i1 %t660, label %edge205_0, label %edge205_1
-edge205_0:
+b202:
+  %t644 = inttoptr i64 %v13 to ptr
+  %t645 = getelementptr i8, ptr %t644, i64 80
+  store i64 %v932, ptr %t645, align 1, !tbaa !2
+  %v938 = add i64 0, 0
+  %t646 = inttoptr i64 %v13 to ptr
+  %t647 = getelementptr i8, ptr %t646, i64 88
+  store i64 %v938, ptr %t647, align 1, !tbaa !2
+  br label %edge202_0
+edge202_0:
+  br label %b203
+b203:
+  %t648 = inttoptr i64 %v13 to ptr
+  %t649 = getelementptr i8, ptr %t648, i64 88
+  %v939 = load i64, ptr %t649, align 1, !tbaa !2
+  %t650 = inttoptr i64 %v13 to ptr
+  %t651 = getelementptr i8, ptr %t650, i64 96
+  %v940 = load i64, ptr %t651, align 1, !tbaa !2
+  %v941 = add i64 0, 17
+  %t652 = and i64 %v941, 63
+  %v942 = lshr i64 %v940, %t652
+  %v943 = add i64 0, 131071
+  %v944 = and i64 %v940, %v943
+  %v945 = add i64 0, 0
+  %t653 = icmp ne i64 %v944, %v945
+  %v946 = zext i1 %t653 to i8
+  %t654 = icmp ne i8 %v946, 0
+  br i1 %t654, label %edge203_0, label %edge203_1
+edge203_0:
   br label %b206
-edge205_1:
+edge203_1:
   br label %b3
 b206:
-  %v953 = add i64 0, 6
-  %t661 = and i64 %v953, 63
-  %v954 = lshr i64 %v945, %t661
-  %v955 = add i64 0, 48
-  %v956 = add i64 %v15, %v955
-  %v957 = add i64 0, 3
-  %t662 = and i64 %v957, 63
-  %v958 = shl i64 %v954, %t662
-  %v959 = add i64 %v956, %v958
-  %t663 = inttoptr i64 %v959 to ptr
-  %v960 = load i64, ptr %t663, align 1, !tbaa !2
-  %v961 = add i64 0, 560
-  %v962 = add i64 %v15, %v961
-  %v963 = add i64 0, 3
-  %t664 = and i64 %v963, 63
-  %v964 = shl i64 %v945, %t664
-  %v965 = add i64 %v962, %v964
-  %t665 = inttoptr i64 %v965 to ptr
-  %v966 = load i64, ptr %t665, align 1, !tbaa !2
-  %v967 = add i64 0, 0
-  %t666 = icmp ne i64 %v966, %v967
-  %v968 = zext i1 %t666 to i8
-  %t667 = icmp ne i8 %v968, 0
-  br i1 %t667, label %edge206_0, label %edge206_1
+  %t655 = inttoptr i64 %v15 to ptr
+  %v947 = load i64, ptr %t655, align 1, !tbaa !2
+  %t656 = icmp ule i64 %v944, %v947
+  %v948 = zext i1 %t656 to i8
+  %t657 = icmp ne i8 %v948, 0
+  br i1 %t657, label %edge206_0, label %edge206_1
 edge206_0:
   br label %b207
 edge206_1:
   br label %b3
 b207:
-  %t668 = getelementptr i8, ptr %slot15, i64 0
-  %v969 = ptrtoint ptr %t668 to i64
-  %v970 = call i32 @oreslang_int_array_try_get_copy(i64 %v960, i64 %v966, i64 %v935, i64 %v969)
-  %v971 = add i32 0, 0
-  %t669 = icmp ne i32 %v970, %v971
-  %v972 = zext i1 %t669 to i8
-  %t670 = icmp ne i8 %v972, 0
-  br i1 %t670, label %edge207_0, label %edge207_1
+  %v949 = add i64 0, -1
+  %v950 = add i64 %v944, %v949
+  %v951 = add i64 0, 33328
+  %v952 = add i64 %v15, %v951
+  %v953 = add i64 0, 3
+  %t658 = and i64 %v953, 63
+  %v954 = shl i64 %v950, %t658
+  %v955 = add i64 %v952, %v954
+  %t659 = inttoptr i64 %v955 to ptr
+  %v956 = load i64, ptr %t659, align 1, !tbaa !2
+  %t660 = icmp eq i64 %v942, %v956
+  %v957 = zext i1 %t660 to i8
+  %t661 = icmp ne i8 %v957, 0
+  br i1 %t661, label %edge207_0, label %edge207_1
 edge207_0:
   br label %b208
 edge207_1:
   br label %b3
 b208:
-  %t671 = inttoptr i64 %v969 to ptr
-  %v973 = load i64, ptr %t671, align 1, !tbaa !2
-  %v974 = add i64 0, 1
-  %v975 = xor i64 %v973, %v974
-  br label %edge208_0
+  %v958 = add i64 0, 6
+  %t662 = and i64 %v958, 63
+  %v959 = lshr i64 %v950, %t662
+  %v960 = add i64 0, 48
+  %v961 = add i64 %v15, %v960
+  %v962 = add i64 0, 3
+  %t663 = and i64 %v962, 63
+  %v963 = shl i64 %v959, %t663
+  %v964 = add i64 %v961, %v963
+  %t664 = inttoptr i64 %v964 to ptr
+  %v965 = load i64, ptr %t664, align 1, !tbaa !2
+  %v966 = add i64 0, 560
+  %v967 = add i64 %v15, %v966
+  %v968 = add i64 0, 3
+  %t665 = and i64 %v968, 63
+  %v969 = shl i64 %v950, %t665
+  %v970 = add i64 %v967, %v969
+  %t666 = inttoptr i64 %v970 to ptr
+  %v971 = load i64, ptr %t666, align 1, !tbaa !2
+  %v972 = add i64 0, 0
+  %t667 = icmp ne i64 %v971, %v972
+  %v973 = zext i1 %t667 to i8
+  %t668 = icmp ne i8 %v973, 0
+  br i1 %t668, label %edge208_0, label %edge208_1
 edge208_0:
-  br label %b203
-b202:
-  %v976 = add i64 0, 0
-  br label %edge202_0
-edge202_0:
-  br label %b203
-b203:
-  %v933 = phi i64 [ %v976, %edge202_0 ], [ %v975, %edge208_0 ]
-  %t672 = icmp ne i64 %v933, 0
-  br i1 %t672, label %edge203_0, label %edge203_1
-edge203_0:
   br label %b209
-edge203_1:
-  br label %b210
+edge208_1:
+  br label %b3
 b209:
-  %t673 = inttoptr i64 %v13 to ptr
-  %t674 = getelementptr i8, ptr %t673, i64 80
-  %v977 = load i64, ptr %t674, align 1, !tbaa !2
-  %t675 = inttoptr i64 %v13 to ptr
-  %t676 = getelementptr i8, ptr %t675, i64 56
-  %v978 = load i64, ptr %t676, align 1, !tbaa !2
-  %t677 = inttoptr i64 %v13 to ptr
-  %t678 = getelementptr i8, ptr %t677, i64 88
-  %v979 = load i64, ptr %t678, align 1, !tbaa !2
-  %v980 = add i64 0, 17
-  %t679 = and i64 %v980, 63
-  %v981 = lshr i64 %v978, %t679
-  %v982 = add i64 0, 131071
-  %v983 = and i64 %v978, %v982
-  %v984 = add i64 0, 0
-  %t680 = icmp ne i64 %v983, %v984
-  %v985 = zext i1 %t680 to i8
-  %t681 = icmp ne i8 %v985, 0
-  br i1 %t681, label %edge209_0, label %edge209_1
+  %v974 = call i64 @oreslang_int_array_length(i64 %v965, i64 %v971)
+  %t669 = icmp slt i64 %v939, %v974
+  %v975 = zext i1 %t669 to i8
+  %v976 = zext i8 %v975 to i64
+  %t670 = icmp ne i64 %v976, 0
+  br i1 %t670, label %edge209_0, label %edge209_1
 edge209_0:
-  br label %b212
+  br label %b204
 edge209_1:
-  br label %b3
-b212:
-  %t682 = inttoptr i64 %v15 to ptr
-  %v986 = load i64, ptr %t682, align 1, !tbaa !2
-  %t683 = icmp ule i64 %v983, %v986
-  %v987 = zext i1 %t683 to i8
-  %t684 = icmp ne i8 %v987, 0
-  br i1 %t684, label %edge212_0, label %edge212_1
-edge212_0:
-  br label %b213
-edge212_1:
-  br label %b3
-b213:
-  %v988 = add i64 0, -1
-  %v989 = add i64 %v983, %v988
-  %v990 = add i64 0, 33328
-  %v991 = add i64 %v15, %v990
-  %v992 = add i64 0, 3
-  %t685 = and i64 %v992, 63
-  %v993 = shl i64 %v989, %t685
-  %v994 = add i64 %v991, %v993
-  %t686 = inttoptr i64 %v994 to ptr
-  %v995 = load i64, ptr %t686, align 1, !tbaa !2
-  %t687 = icmp eq i64 %v981, %v995
-  %v996 = zext i1 %t687 to i8
-  %t688 = icmp ne i8 %v996, 0
-  br i1 %t688, label %edge213_0, label %edge213_1
-edge213_0:
+  br label %b205
+b204:
+  %t671 = inttoptr i64 %v13 to ptr
+  %t672 = getelementptr i8, ptr %t671, i64 48
+  %v977 = load i64, ptr %t672, align 1, !tbaa !2
+  %v978 = add i64 0, 1
+  %v979 = xor i64 %v977, %v978
+  %t673 = icmp ne i64 %v979, 0
+  br i1 %t673, label %edge204_0, label %edge204_1
+edge204_0:
+  br label %b211
+edge204_1:
+  br label %b212
+b211:
+  %t674 = inttoptr i64 %v13 to ptr
+  %t675 = getelementptr i8, ptr %t674, i64 104
+  %v981 = load i64, ptr %t675, align 1, !tbaa !2
+  %t676 = inttoptr i64 %v13 to ptr
+  %t677 = getelementptr i8, ptr %t676, i64 88
+  %v982 = load i64, ptr %t677, align 1, !tbaa !2
+  %v983 = add i64 0, 17
+  %t678 = and i64 %v983, 63
+  %v984 = lshr i64 %v981, %t678
+  %v985 = add i64 0, 131071
+  %v986 = and i64 %v981, %v985
+  %v987 = add i64 0, 0
+  %t679 = icmp ne i64 %v986, %v987
+  %v988 = zext i1 %t679 to i8
+  %t680 = icmp ne i8 %v988, 0
+  br i1 %t680, label %edge211_0, label %edge211_1
+edge211_0:
   br label %b214
-edge213_1:
+edge211_1:
   br label %b3
 b214:
-  %v997 = add i64 0, 6
-  %t689 = and i64 %v997, 63
-  %v998 = lshr i64 %v989, %t689
-  %v999 = add i64 0, 48
-  %v1000 = add i64 %v15, %v999
-  %v1001 = add i64 0, 3
-  %t690 = and i64 %v1001, 63
-  %v1002 = shl i64 %v998, %t690
-  %v1003 = add i64 %v1000, %v1002
-  %t691 = inttoptr i64 %v1003 to ptr
-  %v1004 = load i64, ptr %t691, align 1, !tbaa !2
-  %v1005 = add i64 0, 560
-  %v1006 = add i64 %v15, %v1005
-  %v1007 = add i64 0, 3
-  %t692 = and i64 %v1007, 63
-  %v1008 = shl i64 %v989, %t692
-  %v1009 = add i64 %v1006, %v1008
-  %t693 = inttoptr i64 %v1009 to ptr
-  %v1010 = load i64, ptr %t693, align 1, !tbaa !2
-  %v1011 = add i64 0, 0
-  %t694 = icmp ne i64 %v1010, %v1011
-  %v1012 = zext i1 %t694 to i8
-  %t695 = icmp ne i8 %v1012, 0
-  br i1 %t695, label %edge214_0, label %edge214_1
+  %t681 = inttoptr i64 %v15 to ptr
+  %v989 = load i64, ptr %t681, align 1, !tbaa !2
+  %t682 = icmp ule i64 %v986, %v989
+  %v990 = zext i1 %t682 to i8
+  %t683 = icmp ne i8 %v990, 0
+  br i1 %t683, label %edge214_0, label %edge214_1
 edge214_0:
   br label %b215
 edge214_1:
   br label %b3
 b215:
-  %t696 = getelementptr i8, ptr %slot16, i64 0
-  %v1013 = ptrtoint ptr %t696 to i64
-  %v1014 = call i32 @oreslang_int_array_try_get_copy(i64 %v1004, i64 %v1010, i64 %v979, i64 %v1013)
-  %v1015 = add i32 0, 0
-  %t697 = icmp ne i32 %v1014, %v1015
-  %v1016 = zext i1 %t697 to i8
-  %t698 = icmp ne i8 %v1016, 0
-  br i1 %t698, label %edge215_0, label %edge215_1
+  %v991 = add i64 0, -1
+  %v992 = add i64 %v986, %v991
+  %v993 = add i64 0, 33328
+  %v994 = add i64 %v15, %v993
+  %v995 = add i64 0, 3
+  %t684 = and i64 %v995, 63
+  %v996 = shl i64 %v992, %t684
+  %v997 = add i64 %v994, %v996
+  %t685 = inttoptr i64 %v997 to ptr
+  %v998 = load i64, ptr %t685, align 1, !tbaa !2
+  %t686 = icmp eq i64 %v984, %v998
+  %v999 = zext i1 %t686 to i8
+  %t687 = icmp ne i8 %v999, 0
+  br i1 %t687, label %edge215_0, label %edge215_1
 edge215_0:
   br label %b216
 edge215_1:
   br label %b3
 b216:
-  %t699 = inttoptr i64 %v1013 to ptr
-  %v1017 = load i64, ptr %t699, align 1, !tbaa !2
-  %v1018 = call i64 @ores_string_concat(i64 %v977, i64 %v1017)
-  %v1019 = call i32 @ores_string_region_is_healthy()
-  %v1020 = add i32 0, 0
-  %t700 = icmp ne i32 %v1019, %v1020
-  %v1021 = zext i1 %t700 to i8
-  %t701 = icmp ne i8 %v1021, 0
-  br i1 %t701, label %edge216_0, label %edge216_1
+  %v1000 = add i64 0, 6
+  %t688 = and i64 %v1000, 63
+  %v1001 = lshr i64 %v992, %t688
+  %v1002 = add i64 0, 48
+  %v1003 = add i64 %v15, %v1002
+  %v1004 = add i64 0, 3
+  %t689 = and i64 %v1004, 63
+  %v1005 = shl i64 %v1001, %t689
+  %v1006 = add i64 %v1003, %v1005
+  %t690 = inttoptr i64 %v1006 to ptr
+  %v1007 = load i64, ptr %t690, align 1, !tbaa !2
+  %v1008 = add i64 0, 560
+  %v1009 = add i64 %v15, %v1008
+  %v1010 = add i64 0, 3
+  %t691 = and i64 %v1010, 63
+  %v1011 = shl i64 %v992, %t691
+  %v1012 = add i64 %v1009, %v1011
+  %t692 = inttoptr i64 %v1012 to ptr
+  %v1013 = load i64, ptr %t692, align 1, !tbaa !2
+  %v1014 = add i64 0, 0
+  %t693 = icmp ne i64 %v1013, %v1014
+  %v1015 = zext i1 %t693 to i8
+  %t694 = icmp ne i8 %v1015, 0
+  br i1 %t694, label %edge216_0, label %edge216_1
 edge216_0:
   br label %b217
 edge216_1:
   br label %b3
 b217:
-  %v1022 = add i64 0, 0
-  %t702 = icmp ne i64 %v1018, %v1022
-  %v1023 = zext i1 %t702 to i8
-  %t703 = icmp ne i8 %v1023, 0
-  br i1 %t703, label %edge217_0, label %edge217_1
+  %t695 = getelementptr i8, ptr %slot15, i64 0
+  %v1016 = ptrtoint ptr %t695 to i64
+  %v1017 = call i32 @oreslang_int_array_try_get_copy(i64 %v1007, i64 %v1013, i64 %v982, i64 %v1016)
+  %v1018 = add i32 0, 0
+  %t696 = icmp ne i32 %v1017, %v1018
+  %v1019 = zext i1 %t696 to i8
+  %t697 = icmp ne i8 %v1019, 0
+  br i1 %t697, label %edge217_0, label %edge217_1
 edge217_0:
   br label %b218
 edge217_1:
   br label %b3
 b218:
-  %t704 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
-  %v1024 = ptrtoint ptr %t704 to i64
-  %v1025 = add i64 0, 1
-  %v1026 = call i64 @ores_string_literal(i64 %v1024, i64 %v1025)
-  %v1027 = add i64 0, 0
-  %t705 = icmp ne i64 %v1026, %v1027
-  %v1028 = zext i1 %t705 to i8
-  %t706 = icmp ne i8 %v1028, 0
-  br i1 %t706, label %edge218_0, label %edge218_1
+  %t698 = inttoptr i64 %v1016 to ptr
+  %v1020 = load i64, ptr %t698, align 1, !tbaa !2
+  %v1021 = add i64 0, 1
+  %v1022 = xor i64 %v1020, %v1021
+  br label %edge218_0
 edge218_0:
+  br label %b213
+b212:
+  %v1023 = add i64 0, 0
+  br label %edge212_0
+edge212_0:
+  br label %b213
+b213:
+  %v980 = phi i64 [ %v1023, %edge212_0 ], [ %v1022, %edge218_0 ]
+  %t699 = icmp ne i64 %v980, 0
+  br i1 %t699, label %edge213_0, label %edge213_1
+edge213_0:
   br label %b219
-edge218_1:
-  br label %b3
+edge213_1:
+  br label %b220
 b219:
-  %v1029 = call i32 @ores_string_region_is_healthy()
-  %v1030 = add i32 0, 0
-  %t707 = icmp ne i32 %v1029, %v1030
-  %v1031 = zext i1 %t707 to i8
-  %t708 = icmp ne i8 %v1031, 0
+  %t700 = inttoptr i64 %v13 to ptr
+  %t701 = getelementptr i8, ptr %t700, i64 80
+  %v1024 = load i64, ptr %t701, align 1, !tbaa !2
+  %t702 = inttoptr i64 %v13 to ptr
+  %t703 = getelementptr i8, ptr %t702, i64 56
+  %v1025 = load i64, ptr %t703, align 1, !tbaa !2
+  %t704 = inttoptr i64 %v13 to ptr
+  %t705 = getelementptr i8, ptr %t704, i64 88
+  %v1026 = load i64, ptr %t705, align 1, !tbaa !2
+  %v1027 = add i64 0, 17
+  %t706 = and i64 %v1027, 63
+  %v1028 = lshr i64 %v1025, %t706
+  %v1029 = add i64 0, 131071
+  %v1030 = and i64 %v1025, %v1029
+  %v1031 = add i64 0, 0
+  %t707 = icmp ne i64 %v1030, %v1031
+  %v1032 = zext i1 %t707 to i8
+  %t708 = icmp ne i8 %v1032, 0
   br i1 %t708, label %edge219_0, label %edge219_1
 edge219_0:
-  br label %b220
+  br label %b222
 edge219_1:
   br label %b3
-b220:
-  %v1032 = call i64 @ores_string_concat(i64 %v1018, i64 %v1026)
-  %v1033 = call i32 @ores_string_region_is_healthy()
-  %v1034 = add i32 0, 0
-  %t709 = icmp ne i32 %v1033, %v1034
-  %v1035 = zext i1 %t709 to i8
-  %t710 = icmp ne i8 %v1035, 0
-  br i1 %t710, label %edge220_0, label %edge220_1
-edge220_0:
-  br label %b221
-edge220_1:
-  br label %b3
-b221:
-  %v1036 = add i64 0, 0
-  %t711 = icmp ne i64 %v1032, %v1036
-  %v1037 = zext i1 %t711 to i8
-  %t712 = icmp ne i8 %v1037, 0
-  br i1 %t712, label %edge221_0, label %edge221_1
-edge221_0:
-  br label %b222
-edge221_1:
-  br label %b3
 b222:
-  %t713 = inttoptr i64 %v13 to ptr
-  %t714 = getelementptr i8, ptr %t713, i64 80
-  store i64 %v1032, ptr %t714, align 1, !tbaa !2
-  %t715 = inttoptr i64 %v13 to ptr
-  %t716 = getelementptr i8, ptr %t715, i64 64
-  %v1038 = load i64, ptr %t716, align 1, !tbaa !2
-  %t717 = inttoptr i64 %v13 to ptr
-  %t718 = getelementptr i8, ptr %t717, i64 96
-  %v1039 = load i64, ptr %t718, align 1, !tbaa !2
-  %t719 = inttoptr i64 %v13 to ptr
-  %t720 = getelementptr i8, ptr %t719, i64 88
-  %v1040 = load i64, ptr %t720, align 1, !tbaa !2
-  %v1041 = add i64 0, 17
-  %t721 = and i64 %v1041, 63
-  %v1042 = lshr i64 %v1039, %t721
-  %v1043 = add i64 0, 131071
-  %v1044 = and i64 %v1039, %v1043
-  %v1045 = add i64 0, 0
-  %t722 = icmp ne i64 %v1044, %v1045
-  %v1046 = zext i1 %t722 to i8
-  %t723 = icmp ne i8 %v1046, 0
-  br i1 %t723, label %edge222_0, label %edge222_1
+  %t709 = inttoptr i64 %v15 to ptr
+  %v1033 = load i64, ptr %t709, align 1, !tbaa !2
+  %t710 = icmp ule i64 %v1030, %v1033
+  %v1034 = zext i1 %t710 to i8
+  %t711 = icmp ne i8 %v1034, 0
+  br i1 %t711, label %edge222_0, label %edge222_1
 edge222_0:
   br label %b223
 edge222_1:
   br label %b3
 b223:
-  %t724 = inttoptr i64 %v15 to ptr
-  %v1047 = load i64, ptr %t724, align 1, !tbaa !2
-  %t725 = icmp ule i64 %v1044, %v1047
-  %v1048 = zext i1 %t725 to i8
-  %t726 = icmp ne i8 %v1048, 0
-  br i1 %t726, label %edge223_0, label %edge223_1
+  %v1035 = add i64 0, -1
+  %v1036 = add i64 %v1030, %v1035
+  %v1037 = add i64 0, 33328
+  %v1038 = add i64 %v15, %v1037
+  %v1039 = add i64 0, 3
+  %t712 = and i64 %v1039, 63
+  %v1040 = shl i64 %v1036, %t712
+  %v1041 = add i64 %v1038, %v1040
+  %t713 = inttoptr i64 %v1041 to ptr
+  %v1042 = load i64, ptr %t713, align 1, !tbaa !2
+  %t714 = icmp eq i64 %v1028, %v1042
+  %v1043 = zext i1 %t714 to i8
+  %t715 = icmp ne i8 %v1043, 0
+  br i1 %t715, label %edge223_0, label %edge223_1
 edge223_0:
   br label %b224
 edge223_1:
   br label %b3
 b224:
-  %v1049 = add i64 0, -1
-  %v1050 = add i64 %v1044, %v1049
-  %v1051 = add i64 0, 33328
-  %v1052 = add i64 %v15, %v1051
-  %v1053 = add i64 0, 3
-  %t727 = and i64 %v1053, 63
-  %v1054 = shl i64 %v1050, %t727
-  %v1055 = add i64 %v1052, %v1054
-  %t728 = inttoptr i64 %v1055 to ptr
-  %v1056 = load i64, ptr %t728, align 1, !tbaa !2
-  %t729 = icmp eq i64 %v1042, %v1056
-  %v1057 = zext i1 %t729 to i8
-  %t730 = icmp ne i8 %v1057, 0
-  br i1 %t730, label %edge224_0, label %edge224_1
+  %v1044 = add i64 0, 6
+  %t716 = and i64 %v1044, 63
+  %v1045 = lshr i64 %v1036, %t716
+  %v1046 = add i64 0, 48
+  %v1047 = add i64 %v15, %v1046
+  %v1048 = add i64 0, 3
+  %t717 = and i64 %v1048, 63
+  %v1049 = shl i64 %v1045, %t717
+  %v1050 = add i64 %v1047, %v1049
+  %t718 = inttoptr i64 %v1050 to ptr
+  %v1051 = load i64, ptr %t718, align 1, !tbaa !2
+  %v1052 = add i64 0, 560
+  %v1053 = add i64 %v15, %v1052
+  %v1054 = add i64 0, 3
+  %t719 = and i64 %v1054, 63
+  %v1055 = shl i64 %v1036, %t719
+  %v1056 = add i64 %v1053, %v1055
+  %t720 = inttoptr i64 %v1056 to ptr
+  %v1057 = load i64, ptr %t720, align 1, !tbaa !2
+  %v1058 = add i64 0, 0
+  %t721 = icmp ne i64 %v1057, %v1058
+  %v1059 = zext i1 %t721 to i8
+  %t722 = icmp ne i8 %v1059, 0
+  br i1 %t722, label %edge224_0, label %edge224_1
 edge224_0:
   br label %b225
 edge224_1:
   br label %b3
 b225:
-  %v1058 = add i64 0, 6
-  %t731 = and i64 %v1058, 63
-  %v1059 = lshr i64 %v1050, %t731
-  %v1060 = add i64 0, 48
-  %v1061 = add i64 %v15, %v1060
-  %v1062 = add i64 0, 3
-  %t732 = and i64 %v1062, 63
-  %v1063 = shl i64 %v1059, %t732
-  %v1064 = add i64 %v1061, %v1063
-  %t733 = inttoptr i64 %v1064 to ptr
-  %v1065 = load i64, ptr %t733, align 1, !tbaa !2
-  %v1066 = add i64 0, 560
-  %v1067 = add i64 %v15, %v1066
-  %v1068 = add i64 0, 3
-  %t734 = and i64 %v1068, 63
-  %v1069 = shl i64 %v1050, %t734
-  %v1070 = add i64 %v1067, %v1069
-  %t735 = inttoptr i64 %v1070 to ptr
-  %v1071 = load i64, ptr %t735, align 1, !tbaa !2
-  %v1072 = add i64 0, 0
-  %t736 = icmp ne i64 %v1071, %v1072
-  %v1073 = zext i1 %t736 to i8
-  %t737 = icmp ne i8 %v1073, 0
-  br i1 %t737, label %edge225_0, label %edge225_1
+  %t723 = getelementptr i8, ptr %slot16, i64 0
+  %v1060 = ptrtoint ptr %t723 to i64
+  %v1061 = call i32 @oreslang_int_array_try_get_copy(i64 %v1051, i64 %v1057, i64 %v1026, i64 %v1060)
+  %v1062 = add i32 0, 0
+  %t724 = icmp ne i32 %v1061, %v1062
+  %v1063 = zext i1 %t724 to i8
+  %t725 = icmp ne i8 %v1063, 0
+  br i1 %t725, label %edge225_0, label %edge225_1
 edge225_0:
   br label %b226
 edge225_1:
   br label %b3
 b226:
-  %t738 = getelementptr i8, ptr %slot17, i64 0
-  %v1074 = ptrtoint ptr %t738 to i64
-  %v1075 = call i32 @oreslang_int_array_try_get_copy(i64 %v1065, i64 %v1071, i64 %v1040, i64 %v1074)
-  %v1076 = add i32 0, 0
-  %t739 = icmp ne i32 %v1075, %v1076
-  %v1077 = zext i1 %t739 to i8
-  %t740 = icmp ne i8 %v1077, 0
-  br i1 %t740, label %edge226_0, label %edge226_1
+  %t726 = inttoptr i64 %v1060 to ptr
+  %v1064 = load i64, ptr %t726, align 1, !tbaa !2
+  %v1065 = call i64 @ores_string_concat(i64 %v1024, i64 %v1064)
+  %v1066 = call i32 @ores_string_region_is_healthy()
+  %v1067 = add i32 0, 0
+  %t727 = icmp ne i32 %v1066, %v1067
+  %v1068 = zext i1 %t727 to i8
+  %t728 = icmp ne i8 %v1068, 0
+  br i1 %t728, label %edge226_0, label %edge226_1
 edge226_0:
   br label %b227
 edge226_1:
   br label %b3
 b227:
-  %t741 = inttoptr i64 %v1074 to ptr
-  %v1078 = load i64, ptr %t741, align 1, !tbaa !2
-  %v1079 = add i64 0, 17
-  %t742 = and i64 %v1079, 63
-  %v1080 = lshr i64 %v1038, %t742
-  %v1081 = add i64 0, 131071
-  %v1082 = and i64 %v1038, %v1081
-  %v1083 = add i64 0, 0
-  %t743 = icmp ne i64 %v1082, %v1083
-  %v1084 = zext i1 %t743 to i8
-  %t744 = icmp ne i8 %v1084, 0
-  br i1 %t744, label %edge227_0, label %edge227_1
+  %v1069 = add i64 0, 0
+  %t729 = icmp ne i64 %v1065, %v1069
+  %v1070 = zext i1 %t729 to i8
+  %t730 = icmp ne i8 %v1070, 0
+  br i1 %t730, label %edge227_0, label %edge227_1
 edge227_0:
   br label %b228
 edge227_1:
   br label %b3
 b228:
-  %t745 = inttoptr i64 %v15 to ptr
-  %v1085 = load i64, ptr %t745, align 1, !tbaa !2
-  %t746 = icmp ule i64 %v1082, %v1085
-  %v1086 = zext i1 %t746 to i8
-  %t747 = icmp ne i8 %v1086, 0
-  br i1 %t747, label %edge228_0, label %edge228_1
+  %t731 = getelementptr i8, ptr @atto_nominal_text_11, i64 0
+  %v1071 = ptrtoint ptr %t731 to i64
+  %v1072 = add i64 0, 1
+  %v1073 = call i64 @ores_string_literal(i64 %v1071, i64 %v1072)
+  %v1074 = add i64 0, 0
+  %t732 = icmp ne i64 %v1073, %v1074
+  %v1075 = zext i1 %t732 to i8
+  %t733 = icmp ne i8 %v1075, 0
+  br i1 %t733, label %edge228_0, label %edge228_1
 edge228_0:
   br label %b229
 edge228_1:
   br label %b3
 b229:
-  %v1087 = add i64 0, -1
-  %v1088 = add i64 %v1082, %v1087
-  %v1089 = add i64 0, 33328
-  %v1090 = add i64 %v15, %v1089
-  %v1091 = add i64 0, 3
-  %t748 = and i64 %v1091, 63
-  %v1092 = shl i64 %v1088, %t748
-  %v1093 = add i64 %v1090, %v1092
-  %t749 = inttoptr i64 %v1093 to ptr
-  %v1094 = load i64, ptr %t749, align 1, !tbaa !2
-  %t750 = icmp eq i64 %v1080, %v1094
-  %v1095 = zext i1 %t750 to i8
-  %t751 = icmp ne i8 %v1095, 0
-  br i1 %t751, label %edge229_0, label %edge229_1
+  %v1076 = call i32 @ores_string_region_is_healthy()
+  %v1077 = add i32 0, 0
+  %t734 = icmp ne i32 %v1076, %v1077
+  %v1078 = zext i1 %t734 to i8
+  %t735 = icmp ne i8 %v1078, 0
+  br i1 %t735, label %edge229_0, label %edge229_1
 edge229_0:
   br label %b230
 edge229_1:
   br label %b3
 b230:
-  %v1096 = add i64 0, 6
-  %t752 = and i64 %v1096, 63
-  %v1097 = lshr i64 %v1088, %t752
-  %v1098 = add i64 0, 48
-  %v1099 = add i64 %v15, %v1098
-  %v1100 = add i64 0, 3
-  %t753 = and i64 %v1100, 63
-  %v1101 = shl i64 %v1097, %t753
-  %v1102 = add i64 %v1099, %v1101
-  %t754 = inttoptr i64 %v1102 to ptr
-  %v1103 = load i64, ptr %t754, align 1, !tbaa !2
-  %v1104 = add i64 0, 560
-  %v1105 = add i64 %v15, %v1104
-  %v1106 = add i64 0, 3
-  %t755 = and i64 %v1106, 63
-  %v1107 = shl i64 %v1088, %t755
-  %v1108 = add i64 %v1105, %v1107
-  %t756 = inttoptr i64 %v1108 to ptr
-  %v1109 = load i64, ptr %t756, align 1, !tbaa !2
-  %v1110 = add i64 0, 0
-  %t757 = icmp ne i64 %v1109, %v1110
-  %v1111 = zext i1 %t757 to i8
-  %t758 = icmp ne i8 %v1111, 0
-  br i1 %t758, label %edge230_0, label %edge230_1
+  %v1079 = call i64 @ores_string_concat(i64 %v1065, i64 %v1073)
+  %v1080 = call i32 @ores_string_region_is_healthy()
+  %v1081 = add i32 0, 0
+  %t736 = icmp ne i32 %v1080, %v1081
+  %v1082 = zext i1 %t736 to i8
+  %t737 = icmp ne i8 %v1082, 0
+  br i1 %t737, label %edge230_0, label %edge230_1
 edge230_0:
   br label %b231
 edge230_1:
   br label %b3
 b231:
-  %v1112 = call i32 @oreslang_int_array_try_add(i64 %v1103, i64 %v1109, i64 %v1078)
-  %v1113 = add i32 0, 0
-  %t759 = icmp eq i32 %v1112, %v1113
-  %v1114 = zext i1 %t759 to i8
-  %t760 = icmp ne i8 %v1114, 0
-  br i1 %t760, label %edge231_0, label %edge231_1
+  %v1083 = add i64 0, 0
+  %t738 = icmp ne i64 %v1079, %v1083
+  %v1084 = zext i1 %t738 to i8
+  %t739 = icmp ne i8 %v1084, 0
+  br i1 %t739, label %edge231_0, label %edge231_1
 edge231_0:
   br label %b232
 edge231_1:
   br label %b3
 b232:
-  %v1115 = add i64 0, 0
-  %t761 = inttoptr i64 %v13 to ptr
-  %t762 = getelementptr i8, ptr %t761, i64 72
-  %v1116 = load i64, ptr %t762, align 1, !tbaa !2
-  %v1117 = add i64 0, 0
-  %v1118 = add i64 0, 17
-  %t763 = and i64 %v1118, 63
-  %v1119 = lshr i64 %v1116, %t763
-  %v1120 = add i64 0, 131071
-  %v1121 = and i64 %v1116, %v1120
-  %v1122 = add i64 0, 0
-  %t764 = icmp ne i64 %v1121, %v1122
-  %v1123 = zext i1 %t764 to i8
-  %t765 = icmp ne i8 %v1123, 0
-  br i1 %t765, label %edge232_0, label %edge232_1
+  %t740 = inttoptr i64 %v13 to ptr
+  %t741 = getelementptr i8, ptr %t740, i64 80
+  store i64 %v1079, ptr %t741, align 1, !tbaa !2
+  %t742 = inttoptr i64 %v13 to ptr
+  %t743 = getelementptr i8, ptr %t742, i64 64
+  %v1085 = load i64, ptr %t743, align 1, !tbaa !2
+  %t744 = inttoptr i64 %v13 to ptr
+  %t745 = getelementptr i8, ptr %t744, i64 96
+  %v1086 = load i64, ptr %t745, align 1, !tbaa !2
+  %t746 = inttoptr i64 %v13 to ptr
+  %t747 = getelementptr i8, ptr %t746, i64 88
+  %v1087 = load i64, ptr %t747, align 1, !tbaa !2
+  %v1088 = add i64 0, 17
+  %t748 = and i64 %v1088, 63
+  %v1089 = lshr i64 %v1086, %t748
+  %v1090 = add i64 0, 131071
+  %v1091 = and i64 %v1086, %v1090
+  %v1092 = add i64 0, 0
+  %t749 = icmp ne i64 %v1091, %v1092
+  %v1093 = zext i1 %t749 to i8
+  %t750 = icmp ne i8 %v1093, 0
+  br i1 %t750, label %edge232_0, label %edge232_1
 edge232_0:
   br label %b233
 edge232_1:
   br label %b3
 b233:
-  %t766 = inttoptr i64 %v15 to ptr
-  %v1124 = load i64, ptr %t766, align 1, !tbaa !2
-  %t767 = icmp ule i64 %v1121, %v1124
-  %v1125 = zext i1 %t767 to i8
-  %t768 = icmp ne i8 %v1125, 0
-  br i1 %t768, label %edge233_0, label %edge233_1
+  %t751 = inttoptr i64 %v15 to ptr
+  %v1094 = load i64, ptr %t751, align 1, !tbaa !2
+  %t752 = icmp ule i64 %v1091, %v1094
+  %v1095 = zext i1 %t752 to i8
+  %t753 = icmp ne i8 %v1095, 0
+  br i1 %t753, label %edge233_0, label %edge233_1
 edge233_0:
   br label %b234
 edge233_1:
   br label %b3
 b234:
-  %v1126 = add i64 0, -1
-  %v1127 = add i64 %v1121, %v1126
-  %v1128 = add i64 0, 33328
-  %v1129 = add i64 %v15, %v1128
-  %v1130 = add i64 0, 3
-  %t769 = and i64 %v1130, 63
-  %v1131 = shl i64 %v1127, %t769
-  %v1132 = add i64 %v1129, %v1131
-  %t770 = inttoptr i64 %v1132 to ptr
-  %v1133 = load i64, ptr %t770, align 1, !tbaa !2
-  %t771 = icmp eq i64 %v1119, %v1133
-  %v1134 = zext i1 %t771 to i8
-  %t772 = icmp ne i8 %v1134, 0
-  br i1 %t772, label %edge234_0, label %edge234_1
+  %v1096 = add i64 0, -1
+  %v1097 = add i64 %v1091, %v1096
+  %v1098 = add i64 0, 33328
+  %v1099 = add i64 %v15, %v1098
+  %v1100 = add i64 0, 3
+  %t754 = and i64 %v1100, 63
+  %v1101 = shl i64 %v1097, %t754
+  %v1102 = add i64 %v1099, %v1101
+  %t755 = inttoptr i64 %v1102 to ptr
+  %v1103 = load i64, ptr %t755, align 1, !tbaa !2
+  %t756 = icmp eq i64 %v1089, %v1103
+  %v1104 = zext i1 %t756 to i8
+  %t757 = icmp ne i8 %v1104, 0
+  br i1 %t757, label %edge234_0, label %edge234_1
 edge234_0:
   br label %b235
 edge234_1:
   br label %b3
 b235:
-  %v1135 = add i64 0, 6
-  %t773 = and i64 %v1135, 63
-  %v1136 = lshr i64 %v1127, %t773
-  %v1137 = add i64 0, 48
-  %v1138 = add i64 %v15, %v1137
-  %v1139 = add i64 0, 3
-  %t774 = and i64 %v1139, 63
-  %v1140 = shl i64 %v1136, %t774
-  %v1141 = add i64 %v1138, %v1140
-  %t775 = inttoptr i64 %v1141 to ptr
-  %v1142 = load i64, ptr %t775, align 1, !tbaa !2
-  %v1143 = add i64 0, 560
-  %v1144 = add i64 %v15, %v1143
-  %v1145 = add i64 0, 3
-  %t776 = and i64 %v1145, 63
-  %v1146 = shl i64 %v1127, %t776
-  %v1147 = add i64 %v1144, %v1146
-  %t777 = inttoptr i64 %v1147 to ptr
-  %v1148 = load i64, ptr %t777, align 1, !tbaa !2
-  %v1149 = add i64 0, 0
-  %t778 = icmp ne i64 %v1148, %v1149
-  %v1150 = zext i1 %t778 to i8
-  %t779 = icmp ne i8 %v1150, 0
-  br i1 %t779, label %edge235_0, label %edge235_1
+  %v1105 = add i64 0, 6
+  %t758 = and i64 %v1105, 63
+  %v1106 = lshr i64 %v1097, %t758
+  %v1107 = add i64 0, 48
+  %v1108 = add i64 %v15, %v1107
+  %v1109 = add i64 0, 3
+  %t759 = and i64 %v1109, 63
+  %v1110 = shl i64 %v1106, %t759
+  %v1111 = add i64 %v1108, %v1110
+  %t760 = inttoptr i64 %v1111 to ptr
+  %v1112 = load i64, ptr %t760, align 1, !tbaa !2
+  %v1113 = add i64 0, 560
+  %v1114 = add i64 %v15, %v1113
+  %v1115 = add i64 0, 3
+  %t761 = and i64 %v1115, 63
+  %v1116 = shl i64 %v1097, %t761
+  %v1117 = add i64 %v1114, %v1116
+  %t762 = inttoptr i64 %v1117 to ptr
+  %v1118 = load i64, ptr %t762, align 1, !tbaa !2
+  %v1119 = add i64 0, 0
+  %t763 = icmp ne i64 %v1118, %v1119
+  %v1120 = zext i1 %t763 to i8
+  %t764 = icmp ne i8 %v1120, 0
+  br i1 %t764, label %edge235_0, label %edge235_1
 edge235_0:
   br label %b236
 edge235_1:
   br label %b3
 b236:
-  %v1151 = call i32 @oreslang_int_array_try_add(i64 %v1142, i64 %v1148, i64 %v1117)
-  %v1152 = add i32 0, 0
-  %t780 = icmp eq i32 %v1151, %v1152
-  %v1153 = zext i1 %t780 to i8
-  %t781 = icmp ne i8 %v1153, 0
-  br i1 %t781, label %edge236_0, label %edge236_1
+  %t765 = getelementptr i8, ptr %slot17, i64 0
+  %v1121 = ptrtoint ptr %t765 to i64
+  %v1122 = call i32 @oreslang_int_array_try_get_copy(i64 %v1112, i64 %v1118, i64 %v1087, i64 %v1121)
+  %v1123 = add i32 0, 0
+  %t766 = icmp ne i32 %v1122, %v1123
+  %v1124 = zext i1 %t766 to i8
+  %t767 = icmp ne i8 %v1124, 0
+  br i1 %t767, label %edge236_0, label %edge236_1
 edge236_0:
   br label %b237
 edge236_1:
   br label %b3
 b237:
-  %v1154 = add i64 0, 0
-  br label %edge237_0
+  %t768 = inttoptr i64 %v1121 to ptr
+  %v1125 = load i64, ptr %t768, align 1, !tbaa !2
+  %v1126 = add i64 0, 17
+  %t769 = and i64 %v1126, 63
+  %v1127 = lshr i64 %v1085, %t769
+  %v1128 = add i64 0, 131071
+  %v1129 = and i64 %v1085, %v1128
+  %v1130 = add i64 0, 0
+  %t770 = icmp ne i64 %v1129, %v1130
+  %v1131 = zext i1 %t770 to i8
+  %t771 = icmp ne i8 %v1131, 0
+  br i1 %t771, label %edge237_0, label %edge237_1
 edge237_0:
-  br label %b211
-b210:
-  br label %edge210_0
-edge210_0:
-  br label %b211
-b211:
-  br label %edge211_0
-edge211_0:
-  br label %b200
-b200:
-  %t782 = inttoptr i64 %v13 to ptr
-  %t783 = getelementptr i8, ptr %t782, i64 88
-  %v1155 = load i64, ptr %t783, align 1, !tbaa !2
-  %v1156 = add i64 0, 1
-  %t784 = call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %v1155, i64 %v1156)
-  %v1157 = extractvalue { i64, i1 } %t784, 0
-  %t785 = extractvalue { i64, i1 } %t784, 1
-  %v1158 = zext i1 %t785 to i8
-  %v1159 = add i8 0, 0
-  %t786 = icmp eq i8 %v1158, %v1159
-  %v1160 = zext i1 %t786 to i8
-  %v1161 = add i64 0, -1
-  %t787 = icmp ne i8 %v1160, 0
-  br i1 %t787, label %edge200_0, label %edge200_1
-edge200_0:
   br label %b238
-edge200_1:
-  br label %b4
+edge237_1:
+  br label %b3
 b238:
-  %t788 = inttoptr i64 %v13 to ptr
-  %t789 = getelementptr i8, ptr %t788, i64 88
-  store i64 %v1157, ptr %t789, align 1, !tbaa !2
-  br label %edge238_0
+  %t772 = inttoptr i64 %v15 to ptr
+  %v1132 = load i64, ptr %t772, align 1, !tbaa !2
+  %t773 = icmp ule i64 %v1129, %v1132
+  %v1133 = zext i1 %t773 to i8
+  %t774 = icmp ne i8 %v1133, 0
+  br i1 %t774, label %edge238_0, label %edge238_1
 edge238_0:
-  br label %b193
-b195:
-  %t790 = inttoptr i64 %v13 to ptr
-  %t791 = getelementptr i8, ptr %t790, i64 80
-  %v1162 = load i64, ptr %t791, align 1, !tbaa !2
-  %v1163 = add i64 0, 1
-  %v1164 = call i32 @ores_source_mail_state_set(i64 %v1163, i64 %v1162)
-  %v1165 = add i32 0, 1
-  %t792 = icmp eq i32 %v1164, %v1165
-  %v1166 = zext i1 %t792 to i8
-  %t793 = icmp ne i8 %v1166, 0
-  br i1 %t793, label %edge195_0, label %edge195_1
-edge195_0:
   br label %b239
-edge195_1:
+edge238_1:
   br label %b3
 b239:
-  %v1167 = add i64 0, 0
-  %t794 = inttoptr i64 %v13 to ptr
-  %t795 = getelementptr i8, ptr %t794, i64 64
-  %v1168 = load i64, ptr %t795, align 1, !tbaa !2
-  %t796 = inttoptr i64 %v13 to ptr
-  %t797 = getelementptr i8, ptr %t796, i64 112
-  store i64 %v1168, ptr %t797, align 1, !tbaa !2
-  %t798 = inttoptr i64 %v13 to ptr
-  %t799 = getelementptr i8, ptr %t798, i64 112
-  %v1169 = load i64, ptr %t799, align 1, !tbaa !2
-  %v1170 = add i64 0, 17
-  %t800 = and i64 %v1170, 63
-  %v1171 = lshr i64 %v1169, %t800
-  %v1172 = add i64 0, 131071
-  %v1173 = and i64 %v1169, %v1172
-  %v1174 = add i64 0, 0
-  %t801 = icmp ne i64 %v1173, %v1174
-  %v1175 = zext i1 %t801 to i8
-  %t802 = icmp ne i8 %v1175, 0
-  br i1 %t802, label %edge239_0, label %edge239_1
+  %v1134 = add i64 0, -1
+  %v1135 = add i64 %v1129, %v1134
+  %v1136 = add i64 0, 33328
+  %v1137 = add i64 %v15, %v1136
+  %v1138 = add i64 0, 3
+  %t775 = and i64 %v1138, 63
+  %v1139 = shl i64 %v1135, %t775
+  %v1140 = add i64 %v1137, %v1139
+  %t776 = inttoptr i64 %v1140 to ptr
+  %v1141 = load i64, ptr %t776, align 1, !tbaa !2
+  %t777 = icmp eq i64 %v1127, %v1141
+  %v1142 = zext i1 %t777 to i8
+  %t778 = icmp ne i8 %v1142, 0
+  br i1 %t778, label %edge239_0, label %edge239_1
 edge239_0:
   br label %b240
 edge239_1:
   br label %b3
 b240:
-  %t803 = inttoptr i64 %v15 to ptr
-  %v1176 = load i64, ptr %t803, align 1, !tbaa !2
-  %t804 = icmp ule i64 %v1173, %v1176
-  %v1177 = zext i1 %t804 to i8
-  %t805 = icmp ne i8 %v1177, 0
-  br i1 %t805, label %edge240_0, label %edge240_1
+  %v1143 = add i64 0, 6
+  %t779 = and i64 %v1143, 63
+  %v1144 = lshr i64 %v1135, %t779
+  %v1145 = add i64 0, 48
+  %v1146 = add i64 %v15, %v1145
+  %v1147 = add i64 0, 3
+  %t780 = and i64 %v1147, 63
+  %v1148 = shl i64 %v1144, %t780
+  %v1149 = add i64 %v1146, %v1148
+  %t781 = inttoptr i64 %v1149 to ptr
+  %v1150 = load i64, ptr %t781, align 1, !tbaa !2
+  %v1151 = add i64 0, 560
+  %v1152 = add i64 %v15, %v1151
+  %v1153 = add i64 0, 3
+  %t782 = and i64 %v1153, 63
+  %v1154 = shl i64 %v1135, %t782
+  %v1155 = add i64 %v1152, %v1154
+  %t783 = inttoptr i64 %v1155 to ptr
+  %v1156 = load i64, ptr %t783, align 1, !tbaa !2
+  %v1157 = add i64 0, 0
+  %t784 = icmp ne i64 %v1156, %v1157
+  %v1158 = zext i1 %t784 to i8
+  %t785 = icmp ne i8 %v1158, 0
+  br i1 %t785, label %edge240_0, label %edge240_1
 edge240_0:
   br label %b241
 edge240_1:
   br label %b3
 b241:
-  %v1178 = add i64 0, -1
-  %v1179 = add i64 %v1173, %v1178
-  %v1180 = add i64 0, 33328
-  %v1181 = add i64 %v15, %v1180
-  %v1182 = add i64 0, 3
-  %t806 = and i64 %v1182, 63
-  %v1183 = shl i64 %v1179, %t806
-  %v1184 = add i64 %v1181, %v1183
-  %t807 = inttoptr i64 %v1184 to ptr
-  %v1185 = load i64, ptr %t807, align 1, !tbaa !2
-  %t808 = icmp eq i64 %v1171, %v1185
-  %v1186 = zext i1 %t808 to i8
-  %t809 = icmp ne i8 %v1186, 0
-  br i1 %t809, label %edge241_0, label %edge241_1
+  %v1159 = call i32 @oreslang_int_array_try_add(i64 %v1150, i64 %v1156, i64 %v1125)
+  %v1160 = add i32 0, 0
+  %t786 = icmp eq i32 %v1159, %v1160
+  %v1161 = zext i1 %t786 to i8
+  %t787 = icmp ne i8 %v1161, 0
+  br i1 %t787, label %edge241_0, label %edge241_1
 edge241_0:
   br label %b242
 edge241_1:
   br label %b3
 b242:
-  %v1187 = add i64 0, 6
-  %t810 = and i64 %v1187, 63
-  %v1188 = lshr i64 %v1179, %t810
-  %v1189 = add i64 0, 48
-  %v1190 = add i64 %v15, %v1189
-  %v1191 = add i64 0, 3
-  %t811 = and i64 %v1191, 63
-  %v1192 = shl i64 %v1188, %t811
-  %v1193 = add i64 %v1190, %v1192
-  %t812 = inttoptr i64 %v1193 to ptr
-  %v1194 = load i64, ptr %t812, align 1, !tbaa !2
-  %v1195 = add i64 0, 560
-  %v1196 = add i64 %v15, %v1195
-  %v1197 = add i64 0, 3
-  %t813 = and i64 %v1197, 63
-  %v1198 = shl i64 %v1179, %t813
-  %v1199 = add i64 %v1196, %v1198
-  %t814 = inttoptr i64 %v1199 to ptr
-  %v1200 = load i64, ptr %t814, align 1, !tbaa !2
-  %v1201 = add i64 0, 0
-  %t815 = icmp ne i64 %v1200, %v1201
-  %v1202 = zext i1 %t815 to i8
-  %t816 = icmp ne i8 %v1202, 0
-  br i1 %t816, label %edge242_0, label %edge242_1
+  %v1162 = add i64 0, 0
+  %t788 = inttoptr i64 %v13 to ptr
+  %t789 = getelementptr i8, ptr %t788, i64 72
+  %v1163 = load i64, ptr %t789, align 1, !tbaa !2
+  %v1164 = add i64 0, 0
+  %v1165 = add i64 0, 17
+  %t790 = and i64 %v1165, 63
+  %v1166 = lshr i64 %v1163, %t790
+  %v1167 = add i64 0, 131071
+  %v1168 = and i64 %v1163, %v1167
+  %v1169 = add i64 0, 0
+  %t791 = icmp ne i64 %v1168, %v1169
+  %v1170 = zext i1 %t791 to i8
+  %t792 = icmp ne i8 %v1170, 0
+  br i1 %t792, label %edge242_0, label %edge242_1
 edge242_0:
   br label %b243
 edge242_1:
   br label %b3
 b243:
-  %v1203 = add i64 0, 0
-  %v1204 = call i32 @ores_source_mail_state_assign(i64 %v1203, i64 %v1194, i64 %v1200)
-  %v1205 = add i32 0, 1
-  %t817 = icmp eq i32 %v1204, %v1205
-  %v1206 = zext i1 %t817 to i8
-  %t818 = icmp ne i8 %v1206, 0
-  br i1 %t818, label %edge243_0, label %edge243_1
+  %t793 = inttoptr i64 %v15 to ptr
+  %v1171 = load i64, ptr %t793, align 1, !tbaa !2
+  %t794 = icmp ule i64 %v1168, %v1171
+  %v1172 = zext i1 %t794 to i8
+  %t795 = icmp ne i8 %v1172, 0
+  br i1 %t795, label %edge243_0, label %edge243_1
 edge243_0:
   br label %b244
 edge243_1:
   br label %b3
 b244:
-  %v1207 = add i64 0, 0
-  %v1208 = add i64 0, 0
-  %t819 = inttoptr i64 %v13 to ptr
-  %t820 = getelementptr i8, ptr %t819, i64 72
-  %v1209 = load i64, ptr %t820, align 1, !tbaa !2
-  %t821 = inttoptr i64 %v13 to ptr
-  %t822 = getelementptr i8, ptr %t821, i64 120
-  store i64 %v1209, ptr %t822, align 1, !tbaa !2
-  %t823 = inttoptr i64 %v13 to ptr
-  %t824 = getelementptr i8, ptr %t823, i64 120
-  %v1210 = load i64, ptr %t824, align 1, !tbaa !2
-  %v1211 = add i64 0, 17
-  %t825 = and i64 %v1211, 63
-  %v1212 = lshr i64 %v1210, %t825
-  %v1213 = add i64 0, 131071
-  %v1214 = and i64 %v1210, %v1213
-  %v1215 = add i64 0, 0
-  %t826 = icmp ne i64 %v1214, %v1215
-  %v1216 = zext i1 %t826 to i8
-  %t827 = icmp ne i8 %v1216, 0
-  br i1 %t827, label %edge244_0, label %edge244_1
+  %v1173 = add i64 0, -1
+  %v1174 = add i64 %v1168, %v1173
+  %v1175 = add i64 0, 33328
+  %v1176 = add i64 %v15, %v1175
+  %v1177 = add i64 0, 3
+  %t796 = and i64 %v1177, 63
+  %v1178 = shl i64 %v1174, %t796
+  %v1179 = add i64 %v1176, %v1178
+  %t797 = inttoptr i64 %v1179 to ptr
+  %v1180 = load i64, ptr %t797, align 1, !tbaa !2
+  %t798 = icmp eq i64 %v1166, %v1180
+  %v1181 = zext i1 %t798 to i8
+  %t799 = icmp ne i8 %v1181, 0
+  br i1 %t799, label %edge244_0, label %edge244_1
 edge244_0:
   br label %b245
 edge244_1:
   br label %b3
 b245:
-  %t828 = inttoptr i64 %v15 to ptr
-  %v1217 = load i64, ptr %t828, align 1, !tbaa !2
-  %t829 = icmp ule i64 %v1214, %v1217
-  %v1218 = zext i1 %t829 to i8
-  %t830 = icmp ne i8 %v1218, 0
-  br i1 %t830, label %edge245_0, label %edge245_1
+  %v1182 = add i64 0, 6
+  %t800 = and i64 %v1182, 63
+  %v1183 = lshr i64 %v1174, %t800
+  %v1184 = add i64 0, 48
+  %v1185 = add i64 %v15, %v1184
+  %v1186 = add i64 0, 3
+  %t801 = and i64 %v1186, 63
+  %v1187 = shl i64 %v1183, %t801
+  %v1188 = add i64 %v1185, %v1187
+  %t802 = inttoptr i64 %v1188 to ptr
+  %v1189 = load i64, ptr %t802, align 1, !tbaa !2
+  %v1190 = add i64 0, 560
+  %v1191 = add i64 %v15, %v1190
+  %v1192 = add i64 0, 3
+  %t803 = and i64 %v1192, 63
+  %v1193 = shl i64 %v1174, %t803
+  %v1194 = add i64 %v1191, %v1193
+  %t804 = inttoptr i64 %v1194 to ptr
+  %v1195 = load i64, ptr %t804, align 1, !tbaa !2
+  %v1196 = add i64 0, 0
+  %t805 = icmp ne i64 %v1195, %v1196
+  %v1197 = zext i1 %t805 to i8
+  %t806 = icmp ne i8 %v1197, 0
+  br i1 %t806, label %edge245_0, label %edge245_1
 edge245_0:
   br label %b246
 edge245_1:
   br label %b3
 b246:
-  %v1219 = add i64 0, -1
-  %v1220 = add i64 %v1214, %v1219
-  %v1221 = add i64 0, 33328
-  %v1222 = add i64 %v15, %v1221
-  %v1223 = add i64 0, 3
-  %t831 = and i64 %v1223, 63
-  %v1224 = shl i64 %v1220, %t831
-  %v1225 = add i64 %v1222, %v1224
-  %t832 = inttoptr i64 %v1225 to ptr
-  %v1226 = load i64, ptr %t832, align 1, !tbaa !2
-  %t833 = icmp eq i64 %v1212, %v1226
-  %v1227 = zext i1 %t833 to i8
-  %t834 = icmp ne i8 %v1227, 0
-  br i1 %t834, label %edge246_0, label %edge246_1
+  %v1198 = call i32 @oreslang_int_array_try_add(i64 %v1189, i64 %v1195, i64 %v1164)
+  %v1199 = add i32 0, 0
+  %t807 = icmp eq i32 %v1198, %v1199
+  %v1200 = zext i1 %t807 to i8
+  %t808 = icmp ne i8 %v1200, 0
+  br i1 %t808, label %edge246_0, label %edge246_1
 edge246_0:
   br label %b247
 edge246_1:
   br label %b3
 b247:
-  %v1228 = add i64 0, 6
-  %t835 = and i64 %v1228, 63
-  %v1229 = lshr i64 %v1220, %t835
-  %v1230 = add i64 0, 48
-  %v1231 = add i64 %v15, %v1230
-  %v1232 = add i64 0, 3
-  %t836 = and i64 %v1232, 63
-  %v1233 = shl i64 %v1229, %t836
-  %v1234 = add i64 %v1231, %v1233
-  %t837 = inttoptr i64 %v1234 to ptr
-  %v1235 = load i64, ptr %t837, align 1, !tbaa !2
-  %v1236 = add i64 0, 560
-  %v1237 = add i64 %v15, %v1236
-  %v1238 = add i64 0, 3
-  %t838 = and i64 %v1238, 63
-  %v1239 = shl i64 %v1220, %t838
-  %v1240 = add i64 %v1237, %v1239
-  %t839 = inttoptr i64 %v1240 to ptr
-  %v1241 = load i64, ptr %t839, align 1, !tbaa !2
-  %v1242 = add i64 0, 0
-  %t840 = icmp ne i64 %v1241, %v1242
-  %v1243 = zext i1 %t840 to i8
-  %t841 = icmp ne i8 %v1243, 0
-  br i1 %t841, label %edge247_0, label %edge247_1
+  %v1201 = add i64 0, 0
+  br label %edge247_0
 edge247_0:
+  br label %b221
+b220:
+  br label %edge220_0
+edge220_0:
+  br label %b221
+b221:
+  br label %edge221_0
+edge221_0:
+  br label %b210
+b210:
+  %t809 = inttoptr i64 %v13 to ptr
+  %t810 = getelementptr i8, ptr %t809, i64 88
+  %v1202 = load i64, ptr %t810, align 1, !tbaa !2
+  %v1203 = add i64 0, 1
+  %t811 = call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %v1202, i64 %v1203)
+  %v1204 = extractvalue { i64, i1 } %t811, 0
+  %t812 = extractvalue { i64, i1 } %t811, 1
+  %v1205 = zext i1 %t812 to i8
+  %v1206 = add i8 0, 0
+  %t813 = icmp eq i8 %v1205, %v1206
+  %v1207 = zext i1 %t813 to i8
+  %v1208 = add i64 0, -1
+  %t814 = icmp ne i8 %v1207, 0
+  br i1 %t814, label %edge210_0, label %edge210_1
+edge210_0:
   br label %b248
-edge247_1:
-  br label %b3
+edge210_1:
+  br label %b4
 b248:
-  %v1244 = add i64 0, 1
-  %v1245 = call i32 @ores_source_mail_state_assign(i64 %v1244, i64 %v1235, i64 %v1241)
-  %v1246 = add i32 0, 1
-  %t842 = icmp eq i32 %v1245, %v1246
-  %v1247 = zext i1 %t842 to i8
-  %t843 = icmp ne i8 %v1247, 0
-  br i1 %t843, label %edge248_0, label %edge248_1
+  %t815 = inttoptr i64 %v13 to ptr
+  %t816 = getelementptr i8, ptr %t815, i64 88
+  store i64 %v1204, ptr %t816, align 1, !tbaa !2
+  br label %edge248_0
 edge248_0:
+  br label %b203
+b205:
+  %t817 = inttoptr i64 %v13 to ptr
+  %t818 = getelementptr i8, ptr %t817, i64 80
+  %v1209 = load i64, ptr %t818, align 1, !tbaa !2
+  %v1210 = add i64 0, 1
+  %v1211 = call i32 @ores_source_mail_state_set(i64 %v1210, i64 %v1209)
+  %v1212 = add i32 0, 1
+  %t819 = icmp eq i32 %v1211, %v1212
+  %v1213 = zext i1 %t819 to i8
+  %t820 = icmp ne i8 %v1213, 0
+  br i1 %t820, label %edge205_0, label %edge205_1
+edge205_0:
   br label %b249
-edge248_1:
+edge205_1:
   br label %b3
 b249:
-  %v1248 = add i64 0, 0
-  %v1249 = add i64 0, 0
-  %v1250 = add i64 0, 0
-  %t844 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
-  %v1251 = ptrtoint ptr %t844 to i64
-  %v1252 = add i64 0, 4
-  %v1253 = call i64 @ores_string_literal(i64 %v1251, i64 %v1252)
-  %v1254 = add i64 0, 0
-  %t845 = icmp ne i64 %v1253, %v1254
-  %v1255 = zext i1 %t845 to i8
-  %t846 = icmp ne i8 %v1255, 0
-  br i1 %t846, label %edge249_0, label %edge249_1
+  %v1214 = add i64 0, 0
+  %t821 = inttoptr i64 %v13 to ptr
+  %t822 = getelementptr i8, ptr %t821, i64 64
+  %v1215 = load i64, ptr %t822, align 1, !tbaa !2
+  %t823 = inttoptr i64 %v13 to ptr
+  %t824 = getelementptr i8, ptr %t823, i64 112
+  store i64 %v1215, ptr %t824, align 1, !tbaa !2
+  %t825 = inttoptr i64 %v13 to ptr
+  %t826 = getelementptr i8, ptr %t825, i64 112
+  %v1216 = load i64, ptr %t826, align 1, !tbaa !2
+  %v1217 = add i64 0, 17
+  %t827 = and i64 %v1217, 63
+  %v1218 = lshr i64 %v1216, %t827
+  %v1219 = add i64 0, 131071
+  %v1220 = and i64 %v1216, %v1219
+  %v1221 = add i64 0, 0
+  %t828 = icmp ne i64 %v1220, %v1221
+  %v1222 = zext i1 %t828 to i8
+  %t829 = icmp ne i8 %v1222, 0
+  br i1 %t829, label %edge249_0, label %edge249_1
 edge249_0:
   br label %b250
 edge249_1:
   br label %b3
 b250:
-  %v1256 = call i32 @ores_string_region_is_healthy()
-  %v1257 = add i32 0, 0
-  %t847 = icmp ne i32 %v1256, %v1257
-  %v1258 = zext i1 %t847 to i8
-  %t848 = icmp ne i8 %v1258, 0
-  br i1 %t848, label %edge250_0, label %edge250_1
+  %t830 = inttoptr i64 %v15 to ptr
+  %v1223 = load i64, ptr %t830, align 1, !tbaa !2
+  %t831 = icmp ule i64 %v1220, %v1223
+  %v1224 = zext i1 %t831 to i8
+  %t832 = icmp ne i8 %v1224, 0
+  br i1 %t832, label %edge250_0, label %edge250_1
 edge250_0:
   br label %b251
 edge250_1:
   br label %b3
 b251:
-  %v1259 = add i64 0, 131073
-  %t849 = inttoptr i64 %v13 to ptr
-  %t850 = getelementptr i8, ptr %t849, i64 128
-  store i64 %v1259, ptr %t850, align 1, !tbaa !2
-  %v1260 = add i64 0, 131074
-  %t851 = inttoptr i64 %v13 to ptr
-  %t852 = getelementptr i8, ptr %t851, i64 136
-  store i64 %v1260, ptr %t852, align 1, !tbaa !2
-  %v1261 = add i64 0, 1
-  %v1262 = add i64 %v16, %v1261
-  %v1263 = add i64 0, 0
-  %t853 = getelementptr i8, ptr %slot18, i64 0
-  %v1264 = ptrtoint ptr %t853 to i64
-  %v1265 = call i32 @ores_source_mail_state_get(i64 %v1263, i64 %v1264)
-  %v1266 = add i32 0, 1
-  %t854 = icmp eq i32 %v1265, %v1266
-  %v1267 = zext i1 %t854 to i8
-  %t855 = icmp ne i8 %v1267, 0
-  br i1 %t855, label %edge251_0, label %edge251_1
+  %v1225 = add i64 0, -1
+  %v1226 = add i64 %v1220, %v1225
+  %v1227 = add i64 0, 33328
+  %v1228 = add i64 %v15, %v1227
+  %v1229 = add i64 0, 3
+  %t833 = and i64 %v1229, 63
+  %v1230 = shl i64 %v1226, %t833
+  %v1231 = add i64 %v1228, %v1230
+  %t834 = inttoptr i64 %v1231 to ptr
+  %v1232 = load i64, ptr %t834, align 1, !tbaa !2
+  %t835 = icmp eq i64 %v1218, %v1232
+  %v1233 = zext i1 %t835 to i8
+  %t836 = icmp ne i8 %v1233, 0
+  br i1 %t836, label %edge251_0, label %edge251_1
 edge251_0:
   br label %b252
 edge251_1:
-  br label %b253
-b253:
-  %v1268 = add i32 0, 2
-  %t856 = icmp eq i32 %v1265, %v1268
-  %v1269 = zext i1 %t856 to i8
-  %v1270 = add i64 0, 0
-  %t857 = icmp ne i8 %v1269, 0
-  br i1 %t857, label %edge253_0, label %edge253_1
-edge253_0:
-  br label %b4
-edge253_1:
   br label %b3
 b252:
-  %t858 = inttoptr i64 %v1264 to ptr
-  %v1271 = load i64, ptr %t858, align 1, !tbaa !2
-  %v1272 = add i64 0, 1
-  %t859 = getelementptr i8, ptr %slot19, i64 0
-  %v1273 = ptrtoint ptr %t859 to i64
-  %v1274 = call i32 @ores_source_mail_state_get(i64 %v1272, i64 %v1273)
-  %v1275 = add i32 0, 1
-  %t860 = icmp eq i32 %v1274, %v1275
-  %v1276 = zext i1 %t860 to i8
-  %t861 = icmp ne i8 %v1276, 0
-  br i1 %t861, label %edge252_0, label %edge252_1
+  %v1234 = add i64 0, 6
+  %t837 = and i64 %v1234, 63
+  %v1235 = lshr i64 %v1226, %t837
+  %v1236 = add i64 0, 48
+  %v1237 = add i64 %v15, %v1236
+  %v1238 = add i64 0, 3
+  %t838 = and i64 %v1238, 63
+  %v1239 = shl i64 %v1235, %t838
+  %v1240 = add i64 %v1237, %v1239
+  %t839 = inttoptr i64 %v1240 to ptr
+  %v1241 = load i64, ptr %t839, align 1, !tbaa !2
+  %v1242 = add i64 0, 560
+  %v1243 = add i64 %v15, %v1242
+  %v1244 = add i64 0, 3
+  %t840 = and i64 %v1244, 63
+  %v1245 = shl i64 %v1226, %t840
+  %v1246 = add i64 %v1243, %v1245
+  %t841 = inttoptr i64 %v1246 to ptr
+  %v1247 = load i64, ptr %t841, align 1, !tbaa !2
+  %v1248 = add i64 0, 0
+  %t842 = icmp ne i64 %v1247, %v1248
+  %v1249 = zext i1 %t842 to i8
+  %t843 = icmp ne i8 %v1249, 0
+  br i1 %t843, label %edge252_0, label %edge252_1
 edge252_0:
-  br label %b254
+  br label %b253
 edge252_1:
-  br label %b255
-b255:
-  %v1277 = add i32 0, 2
-  %t862 = icmp eq i32 %v1274, %v1277
-  %v1278 = zext i1 %t862 to i8
-  %v1279 = add i64 0, 0
-  %t863 = icmp ne i8 %v1278, 0
-  br i1 %t863, label %edge255_0, label %edge255_1
-edge255_0:
-  br label %b4
-edge255_1:
+  br label %b3
+b253:
+  %v1250 = add i64 0, 0
+  %v1251 = call i32 @ores_source_mail_state_assign(i64 %v1250, i64 %v1241, i64 %v1247)
+  %v1252 = add i32 0, 1
+  %t844 = icmp eq i32 %v1251, %v1252
+  %v1253 = zext i1 %t844 to i8
+  %t845 = icmp ne i8 %v1253, 0
+  br i1 %t845, label %edge253_0, label %edge253_1
+edge253_0:
+  br label %b254
+edge253_1:
   br label %b3
 b254:
-  %t864 = inttoptr i64 %v1273 to ptr
-  %v1280 = load i64, ptr %t864, align 1, !tbaa !2
-  %t865 = inttoptr i64 %v13 to ptr
-  %t866 = getelementptr i8, ptr %t865, i64 128
-  %v1281 = load i64, ptr %t866, align 1, !tbaa !2
-  %t867 = inttoptr i64 %v13 to ptr
-  %t868 = getelementptr i8, ptr %t867, i64 136
-  %v1282 = load i64, ptr %t868, align 1, !tbaa !2
-  %t869 = call { i64, i32 } @atto_nominal_function_14(i64 %v1262, i64 %v15, i64 %v1271, i64 %v1280, i64 %v1281, i64 %v1282)
-  %v1283 = extractvalue { i64, i32 } %t869, 0
-  %v1284 = extractvalue { i64, i32 } %t869, 1
-  %t870 = icmp ne i32 %v1284, 0
-  br i1 %t870, label %edge254_0, label %edge254_1
+  %v1254 = add i64 0, 0
+  %v1255 = add i64 0, 0
+  %t846 = inttoptr i64 %v13 to ptr
+  %t847 = getelementptr i8, ptr %t846, i64 72
+  %v1256 = load i64, ptr %t847, align 1, !tbaa !2
+  %t848 = inttoptr i64 %v13 to ptr
+  %t849 = getelementptr i8, ptr %t848, i64 120
+  store i64 %v1256, ptr %t849, align 1, !tbaa !2
+  %t850 = inttoptr i64 %v13 to ptr
+  %t851 = getelementptr i8, ptr %t850, i64 120
+  %v1257 = load i64, ptr %t851, align 1, !tbaa !2
+  %v1258 = add i64 0, 17
+  %t852 = and i64 %v1258, 63
+  %v1259 = lshr i64 %v1257, %t852
+  %v1260 = add i64 0, 131071
+  %v1261 = and i64 %v1257, %v1260
+  %v1262 = add i64 0, 0
+  %t853 = icmp ne i64 %v1261, %v1262
+  %v1263 = zext i1 %t853 to i8
+  %t854 = icmp ne i8 %v1263, 0
+  br i1 %t854, label %edge254_0, label %edge254_1
 edge254_0:
-  br label %b257
+  br label %b255
 edge254_1:
+  br label %b3
+b255:
+  %t855 = inttoptr i64 %v15 to ptr
+  %v1264 = load i64, ptr %t855, align 1, !tbaa !2
+  %t856 = icmp ule i64 %v1261, %v1264
+  %v1265 = zext i1 %t856 to i8
+  %t857 = icmp ne i8 %v1265, 0
+  br i1 %t857, label %edge255_0, label %edge255_1
+edge255_0:
   br label %b256
-b257:
-  %v1285 = add i32 0, 2
-  %t871 = icmp eq i32 %v1284, %v1285
-  %v1286 = zext i1 %t871 to i8
-  %t872 = icmp ne i8 %v1286, 0
-  br i1 %t872, label %edge257_0, label %edge257_1
-edge257_0:
-  br label %b4
-edge257_1:
-  br label %b258
-b258:
-  %v1287 = add i32 0, 3
-  %t873 = icmp eq i32 %v1284, %v1287
-  %v1288 = zext i1 %t873 to i8
-  %t874 = icmp ne i8 %v1288, 0
-  br i1 %t874, label %edge258_0, label %edge258_1
-edge258_0:
-  br label %b5
-edge258_1:
+edge255_1:
   br label %b3
 b256:
-  %t875 = inttoptr i64 %v13 to ptr
-  %t876 = getelementptr i8, ptr %t875, i64 304
-  store i64 %v1253, ptr %t876, align 1, !tbaa !2
-  %t877 = inttoptr i64 %v13 to ptr
-  %t878 = getelementptr i8, ptr %t877, i64 312
-  store i64 %v1283, ptr %t878, align 1, !tbaa !2
-  br label %edge256_0
+  %v1266 = add i64 0, -1
+  %v1267 = add i64 %v1261, %v1266
+  %v1268 = add i64 0, 33328
+  %v1269 = add i64 %v15, %v1268
+  %v1270 = add i64 0, 3
+  %t858 = and i64 %v1270, 63
+  %v1271 = shl i64 %v1267, %t858
+  %v1272 = add i64 %v1269, %v1271
+  %t859 = inttoptr i64 %v1272 to ptr
+  %v1273 = load i64, ptr %t859, align 1, !tbaa !2
+  %t860 = icmp eq i64 %v1259, %v1273
+  %v1274 = zext i1 %t860 to i8
+  %t861 = icmp ne i8 %v1274, 0
+  br i1 %t861, label %edge256_0, label %edge256_1
 edge256_0:
+  br label %b257
+edge256_1:
+  br label %b3
+b257:
+  %v1275 = add i64 0, 6
+  %t862 = and i64 %v1275, 63
+  %v1276 = lshr i64 %v1267, %t862
+  %v1277 = add i64 0, 48
+  %v1278 = add i64 %v15, %v1277
+  %v1279 = add i64 0, 3
+  %t863 = and i64 %v1279, 63
+  %v1280 = shl i64 %v1276, %t863
+  %v1281 = add i64 %v1278, %v1280
+  %t864 = inttoptr i64 %v1281 to ptr
+  %v1282 = load i64, ptr %t864, align 1, !tbaa !2
+  %v1283 = add i64 0, 560
+  %v1284 = add i64 %v15, %v1283
+  %v1285 = add i64 0, 3
+  %t865 = and i64 %v1285, 63
+  %v1286 = shl i64 %v1267, %t865
+  %v1287 = add i64 %v1284, %v1286
+  %t866 = inttoptr i64 %v1287 to ptr
+  %v1288 = load i64, ptr %t866, align 1, !tbaa !2
+  %v1289 = add i64 0, 0
+  %t867 = icmp ne i64 %v1288, %v1289
+  %v1290 = zext i1 %t867 to i8
+  %t868 = icmp ne i8 %v1290, 0
+  br i1 %t868, label %edge257_0, label %edge257_1
+edge257_0:
+  br label %b258
+edge257_1:
+  br label %b3
+b258:
+  %v1291 = add i64 0, 1
+  %v1292 = call i32 @ores_source_mail_state_assign(i64 %v1291, i64 %v1282, i64 %v1288)
+  %v1293 = add i32 0, 1
+  %t869 = icmp eq i32 %v1292, %v1293
+  %v1294 = zext i1 %t869 to i8
+  %t870 = icmp ne i8 %v1294, 0
+  br i1 %t870, label %edge258_0, label %edge258_1
+edge258_0:
   br label %b259
+edge258_1:
+  br label %b3
 b259:
-  %v1290 = add i64 0, 1
-  %v1291 = add i64 %v16, %v1290
-  %t879 = inttoptr i64 %v13 to ptr
-  %t880 = getelementptr i8, ptr %t879, i64 304
-  %v1292 = load i64, ptr %t880, align 1, !tbaa !2
-  %v1293 = add i64 0, 0
-  %t881 = inttoptr i64 %v13 to ptr
-  %t882 = getelementptr i8, ptr %t881, i64 312
-  %v1294 = load i64, ptr %t882, align 1, !tbaa !2
-  %t883 = call { i64, i32 } @atto_nominal_function_5(i64 %v1291, i64 %v15, i64 %v1292, i64 %v1293, i64 %v1294)
-  %v1295 = extractvalue { i64, i32 } %t883, 0
-  %v1296 = extractvalue { i64, i32 } %t883, 1
-  %t884 = icmp ne i32 %v1296, 0
-  br i1 %t884, label %edge259_0, label %edge259_1
+  %v1295 = add i64 0, 0
+  %v1296 = add i64 0, 0
+  %v1297 = add i64 0, 0
+  %t871 = getelementptr i8, ptr @atto_nominal_text_39, i64 0
+  %v1298 = ptrtoint ptr %t871 to i64
+  %v1299 = add i64 0, 4
+  %v1300 = call i64 @ores_string_literal(i64 %v1298, i64 %v1299)
+  %v1301 = add i64 0, 0
+  %t872 = icmp ne i64 %v1300, %v1301
+  %v1302 = zext i1 %t872 to i8
+  %t873 = icmp ne i8 %v1302, 0
+  br i1 %t873, label %edge259_0, label %edge259_1
 edge259_0:
-  br label %b262
+  br label %b260
 edge259_1:
+  br label %b3
+b260:
+  %v1303 = call i32 @ores_string_region_is_healthy()
+  %v1304 = add i32 0, 0
+  %t874 = icmp ne i32 %v1303, %v1304
+  %v1305 = zext i1 %t874 to i8
+  %t875 = icmp ne i8 %v1305, 0
+  br i1 %t875, label %edge260_0, label %edge260_1
+edge260_0:
   br label %b261
-b262:
-  %v1297 = add i32 0, 2
-  %t885 = icmp eq i32 %v1296, %v1297
-  %v1298 = zext i1 %t885 to i8
-  %t886 = icmp ne i8 %v1298, 0
-  br i1 %t886, label %edge262_0, label %edge262_1
-edge262_0:
-  br label %b4
-edge262_1:
-  br label %b263
-b263:
-  %v1299 = add i32 0, 3
-  %t887 = icmp eq i32 %v1296, %v1299
-  %v1300 = zext i1 %t887 to i8
-  %t888 = icmp ne i8 %v1300, 0
-  br i1 %t888, label %edge263_0, label %edge263_1
-edge263_0:
-  br label %b5
-edge263_1:
+edge260_1:
   br label %b3
 b261:
-  %v1301 = add i64 0, 0
-  %t889 = icmp ne i64 %v1295, %v1301
-  %v1302 = zext i1 %t889 to i8
-  %t890 = icmp ne i8 %v1302, 0
-  br i1 %t890, label %edge261_0, label %edge261_1
+  %v1306 = add i64 0, 131073
+  %t876 = inttoptr i64 %v13 to ptr
+  %t877 = getelementptr i8, ptr %t876, i64 128
+  store i64 %v1306, ptr %t877, align 1, !tbaa !2
+  %v1307 = add i64 0, 131074
+  %t878 = inttoptr i64 %v13 to ptr
+  %t879 = getelementptr i8, ptr %t878, i64 136
+  store i64 %v1307, ptr %t879, align 1, !tbaa !2
+  %v1308 = add i64 0, 1
+  %v1309 = add i64 %v16, %v1308
+  %v1310 = add i64 0, 0
+  %t880 = getelementptr i8, ptr %slot18, i64 0
+  %v1311 = ptrtoint ptr %t880 to i64
+  %v1312 = call i32 @ores_source_mail_state_get(i64 %v1310, i64 %v1311)
+  %v1313 = add i32 0, 1
+  %t881 = icmp eq i32 %v1312, %v1313
+  %v1314 = zext i1 %t881 to i8
+  %t882 = icmp ne i8 %v1314, 0
+  br i1 %t882, label %edge261_0, label %edge261_1
 edge261_0:
-  br label %b264
+  br label %b262
 edge261_1:
-  br label %b3
-b264:
-  %v1303 = add i64 0, 1
-  %v1304 = add i64 0, 1
-  %v1305 = add i64 0, 2
-  %v1306 = call i32 @ores_source_cli_write(i64 %v1303, i64 %v1295, i64 %v1304, i64 %v1305)
-  %v1307 = add i32 0, 1
-  %t891 = icmp eq i32 %v1306, %v1307
-  %v1308 = zext i1 %t891 to i8
-  %t892 = icmp ne i8 %v1308, 0
-  br i1 %t892, label %edge264_0, label %edge264_1
-edge264_0:
-  br label %b265
-edge264_1:
-  br label %b266
-b266:
-  %v1309 = add i32 0, 2
-  %t893 = icmp eq i32 %v1306, %v1309
-  %v1310 = zext i1 %t893 to i8
-  %t894 = icmp ne i8 %v1310, 0
-  br i1 %t894, label %edge266_0, label %edge266_1
-edge266_0:
-  br label %b267
-edge266_1:
-  br label %b268
-b267:
-  %v1311 = add i64 0, 1
-  ret i64 %v1311
-b268:
-  %v1312 = add i32 0, 3
-  %t895 = icmp eq i32 %v1306, %v1312
-  %v1313 = zext i1 %t895 to i8
-  %v1314 = add i64 0, 0
-  %t896 = icmp ne i8 %v1313, 0
-  br i1 %t896, label %edge268_0, label %edge268_1
-edge268_0:
+  br label %b263
+b263:
+  %v1315 = add i32 0, 2
+  %t883 = icmp eq i32 %v1312, %v1315
+  %v1316 = zext i1 %t883 to i8
+  %v1317 = add i64 0, 0
+  %t884 = icmp ne i8 %v1316, 0
+  br i1 %t884, label %edge263_0, label %edge263_1
+edge263_0:
   br label %b4
-edge268_1:
+edge263_1:
   br label %b3
+b262:
+  %t885 = inttoptr i64 %v1311 to ptr
+  %v1318 = load i64, ptr %t885, align 1, !tbaa !2
+  %v1319 = add i64 0, 1
+  %t886 = getelementptr i8, ptr %slot19, i64 0
+  %v1320 = ptrtoint ptr %t886 to i64
+  %v1321 = call i32 @ores_source_mail_state_get(i64 %v1319, i64 %v1320)
+  %v1322 = add i32 0, 1
+  %t887 = icmp eq i32 %v1321, %v1322
+  %v1323 = zext i1 %t887 to i8
+  %t888 = icmp ne i8 %v1323, 0
+  br i1 %t888, label %edge262_0, label %edge262_1
+edge262_0:
+  br label %b264
+edge262_1:
+  br label %b265
 b265:
-  %t897 = getelementptr i8, ptr %slot20, i64 0
-  %v1315 = ptrtoint ptr %t897 to i64
-  %v1316 = add i64 0, 0
-  %t898 = inttoptr i64 %v1315 to ptr
-  store i64 %v1316, ptr %t898, align 1, !tbaa !2
-  %t899 = inttoptr i64 %v1315 to ptr
-  %t900 = getelementptr i8, ptr %t899, i64 8
-  store i64 %v1316, ptr %t900, align 1, !tbaa !2
-  %v1317 = call i32 @ores_source_cli_write_result(i64 %v1315)
-  %v1318 = add i32 0, 1
-  %t901 = icmp eq i32 %v1317, %v1318
-  %v1319 = zext i1 %t901 to i8
-  %t902 = icmp ne i8 %v1319, 0
-  br i1 %t902, label %edge265_0, label %edge265_1
+  %v1324 = add i32 0, 2
+  %t889 = icmp eq i32 %v1321, %v1324
+  %v1325 = zext i1 %t889 to i8
+  %v1326 = add i64 0, 0
+  %t890 = icmp ne i8 %v1325, 0
+  br i1 %t890, label %edge265_0, label %edge265_1
 edge265_0:
-  br label %b269
+  br label %b4
 edge265_1:
   br label %b3
+b264:
+  %t891 = inttoptr i64 %v1320 to ptr
+  %v1327 = load i64, ptr %t891, align 1, !tbaa !2
+  %t892 = inttoptr i64 %v13 to ptr
+  %t893 = getelementptr i8, ptr %t892, i64 128
+  %v1328 = load i64, ptr %t893, align 1, !tbaa !2
+  %t894 = inttoptr i64 %v13 to ptr
+  %t895 = getelementptr i8, ptr %t894, i64 136
+  %v1329 = load i64, ptr %t895, align 1, !tbaa !2
+  %t896 = call { i64, i32 } @atto_nominal_function_15(i64 %v1309, i64 %v15, i64 %v1318, i64 %v1327, i64 %v1328, i64 %v1329)
+  %v1330 = extractvalue { i64, i32 } %t896, 0
+  %v1331 = extractvalue { i64, i32 } %t896, 1
+  %t897 = icmp ne i32 %v1331, 0
+  br i1 %t897, label %edge264_0, label %edge264_1
+edge264_0:
+  br label %b267
+edge264_1:
+  br label %b266
+b267:
+  %v1332 = add i32 0, 2
+  %t898 = icmp eq i32 %v1331, %v1332
+  %v1333 = zext i1 %t898 to i8
+  %t899 = icmp ne i8 %v1333, 0
+  br i1 %t899, label %edge267_0, label %edge267_1
+edge267_0:
+  br label %b4
+edge267_1:
+  br label %b268
+b268:
+  %v1334 = add i32 0, 3
+  %t900 = icmp eq i32 %v1331, %v1334
+  %v1335 = zext i1 %t900 to i8
+  %t901 = icmp ne i8 %v1335, 0
+  br i1 %t901, label %edge268_0, label %edge268_1
+edge268_0:
+  br label %b5
+edge268_1:
+  br label %b3
+b266:
+  %t902 = inttoptr i64 %v13 to ptr
+  %t903 = getelementptr i8, ptr %t902, i64 304
+  store i64 %v1300, ptr %t903, align 1, !tbaa !2
+  %t904 = inttoptr i64 %v13 to ptr
+  %t905 = getelementptr i8, ptr %t904, i64 312
+  store i64 %v1330, ptr %t905, align 1, !tbaa !2
+  br label %edge266_0
+edge266_0:
+  br label %b269
 b269:
-  %v1320 = add i64 0, 0
-  br label %edge269_0
+  %v1337 = add i64 0, 1
+  %v1338 = add i64 %v16, %v1337
+  %t906 = inttoptr i64 %v13 to ptr
+  %t907 = getelementptr i8, ptr %t906, i64 304
+  %v1339 = load i64, ptr %t907, align 1, !tbaa !2
+  %v1340 = add i64 0, 0
+  %t908 = inttoptr i64 %v13 to ptr
+  %t909 = getelementptr i8, ptr %t908, i64 312
+  %v1341 = load i64, ptr %t909, align 1, !tbaa !2
+  %t910 = call { i64, i32 } @atto_nominal_function_5(i64 %v1338, i64 %v15, i64 %v1339, i64 %v1340, i64 %v1341)
+  %v1342 = extractvalue { i64, i32 } %t910, 0
+  %v1343 = extractvalue { i64, i32 } %t910, 1
+  %t911 = icmp ne i32 %v1343, 0
+  br i1 %t911, label %edge269_0, label %edge269_1
 edge269_0:
-  br label %b260
-b260:
-  %v1289 = phi i64 [ %v1320, %edge269_0 ]
-  br label %edge260_0
-edge260_0:
-  br label %b158
-b157:
-  %t903 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
-  %v1321 = ptrtoint ptr %t903 to i64
-  %v1322 = add i64 0, 17
-  %v1323 = call i64 @ores_string_literal(i64 %v1321, i64 %v1322)
-  %v1324 = add i64 0, 0
-  %t904 = icmp ne i64 %v1323, %v1324
-  %v1325 = zext i1 %t904 to i8
-  %t905 = icmp ne i8 %v1325, 0
-  br i1 %t905, label %edge157_0, label %edge157_1
-edge157_0:
-  br label %b270
-edge157_1:
-  br label %b3
-b270:
-  %v1326 = call i32 @ores_string_region_is_healthy()
-  %v1327 = add i32 0, 0
-  %t906 = icmp ne i32 %v1326, %v1327
-  %v1328 = zext i1 %t906 to i8
-  %t907 = icmp ne i8 %v1328, 0
-  br i1 %t907, label %edge270_0, label %edge270_1
-edge270_0:
-  br label %b271
-edge270_1:
-  br label %b3
-b271:
-  br label %edge271_0
-edge271_0:
-  br label %b3
-b158:
-  br label %edge158_0
-edge158_0:
-  br label %b17
-b17:
-  %v1329 = add i64 0, 0
-  %t908 = inttoptr i64 %v4 to ptr
-  store i64 %v1329, ptr %t908, align 1, !tbaa !2
-  %v1330 = add i64 0, 2
-  ret i64 %v1330
-b4:
-  %v0 = phi i64 [ %v28, %edge10_0 ], [ %v37, %edge12_0 ], [ %v46, %edge14_0 ], [ %v703, %edge165_0 ], [ %v1270, %edge253_0 ], [ %v1279, %edge255_0 ], [ %v1314, %edge268_0 ], [ %v1295, %edge262_0 ], [ %v1283, %edge257_0 ], [ %v1161, %edge200_1 ], [ %v608, %edge137_0 ], [ %v617, %edge139_0 ], [ %v664, %edge154_0 ], [ %v645, %edge148_0 ], [ %v621, %edge141_0 ], [ %v440, %edge107_0 ], [ %v449, %edge109_0 ], [ %v483, %edge118_0 ], [ %v490, %edge117_1 ], [ %v504, %edge122_0 ], [ %v423, %edge101_0 ], [ %v404, %edge68_1 ], [ %v83, %edge29_0 ], [ %v64, %edge21_0 ]
-  %v1332 = add i64 0, 0
-  %t909 = icmp sgt i64 %v0, %v1332
-  %v1333 = zext i1 %t909 to i8
-  %t910 = icmp ne i8 %v1333, 0
-  br i1 %t910, label %edge4_0, label %edge4_1
-edge4_0:
   br label %b272
-edge4_1:
+edge269_1:
+  br label %b271
+b272:
+  %v1344 = add i32 0, 2
+  %t912 = icmp eq i32 %v1343, %v1344
+  %v1345 = zext i1 %t912 to i8
+  %t913 = icmp ne i8 %v1345, 0
+  br i1 %t913, label %edge272_0, label %edge272_1
+edge272_0:
+  br label %b4
+edge272_1:
   br label %b273
 b273:
-  %v1334 = add i64 0, -1
-  %t911 = icmp eq i64 %v0, %v1334
-  %v1335 = zext i1 %t911 to i8
-  %t912 = icmp ne i8 %v1335, 0
-  br i1 %t912, label %edge273_0, label %edge273_1
+  %v1346 = add i32 0, 3
+  %t914 = icmp eq i32 %v1343, %v1346
+  %v1347 = zext i1 %t914 to i8
+  %t915 = icmp ne i8 %v1347, 0
+  br i1 %t915, label %edge273_0, label %edge273_1
 edge273_0:
-  br label %b274
+  br label %b5
 edge273_1:
-  br label %b275
-b274:
-  %v1336 = add i64 0, 1
-  %t913 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
-  %v1337 = ptrtoint ptr %t913 to i64
-  %v1338 = add i64 0, 16
-  %v1339 = call i64 @ores_string_literal(i64 %v1337, i64 %v1338)
-  %v1340 = add i64 0, 0
-  %t914 = icmp ne i64 %v1339, %v1340
-  %v1341 = zext i1 %t914 to i8
-  %t915 = icmp ne i8 %v1341, 0
-  br i1 %t915, label %edge274_0, label %edge274_1
-edge274_0:
-  br label %b276
-edge274_1:
   br label %b3
+b271:
+  %v1348 = add i64 0, 0
+  %t916 = icmp ne i64 %v1342, %v1348
+  %v1349 = zext i1 %t916 to i8
+  %t917 = icmp ne i8 %v1349, 0
+  br i1 %t917, label %edge271_0, label %edge271_1
+edge271_0:
+  br label %b274
+edge271_1:
+  br label %b3
+b274:
+  %v1350 = add i64 0, 1
+  %v1351 = add i64 0, 1
+  %v1352 = add i64 0, 2
+  %v1353 = call i32 @ores_source_cli_write(i64 %v1350, i64 %v1342, i64 %v1351, i64 %v1352)
+  %v1354 = add i32 0, 1
+  %t918 = icmp eq i32 %v1353, %v1354
+  %v1355 = zext i1 %t918 to i8
+  %t919 = icmp ne i8 %v1355, 0
+  br i1 %t919, label %edge274_0, label %edge274_1
+edge274_0:
+  br label %b275
+edge274_1:
+  br label %b276
 b276:
-  %v1342 = call i32 @ores_string_region_is_healthy()
-  %v1343 = add i32 0, 0
-  %t916 = icmp ne i32 %v1342, %v1343
-  %v1344 = zext i1 %t916 to i8
-  %t917 = icmp ne i8 %v1344, 0
-  br i1 %t917, label %edge276_0, label %edge276_1
+  %v1356 = add i32 0, 2
+  %t920 = icmp eq i32 %v1353, %v1356
+  %v1357 = zext i1 %t920 to i8
+  %t921 = icmp ne i8 %v1357, 0
+  br i1 %t921, label %edge276_0, label %edge276_1
 edge276_0:
   br label %b277
 edge276_1:
-  br label %b3
-b277:
-  %t918 = getelementptr i8, ptr %slot21, i64 0
-  %v1345 = ptrtoint ptr %t918 to i64
-  %t919 = inttoptr i64 %v1345 to ptr
-  store i64 %v1336, ptr %t919, align 1, !tbaa !2
-  %t920 = inttoptr i64 %v1345 to ptr
-  %t921 = getelementptr i8, ptr %t920, i64 8
-  store i64 %v1339, ptr %t921, align 1, !tbaa !2
-  %v1346 = add i64 0, 33554432
-  %v1347 = add i64 0, 2
-  %v1348 = call i64 @ores_record_new(i64 %v1346, i64 %v1347, i64 %v1345)
-  %v1349 = add i64 0, 0
-  %t922 = icmp ne i64 %v1348, %v1349
-  %v1350 = zext i1 %t922 to i8
-  %t923 = icmp ne i8 %v1350, 0
-  br i1 %t923, label %edge277_0, label %edge277_1
-edge277_0:
   br label %b278
-edge277_1:
-  br label %b3
+b277:
+  %v1358 = add i64 0, 1
+  ret i64 %v1358
 b278:
-  br label %edge278_0
+  %v1359 = add i32 0, 3
+  %t922 = icmp eq i32 %v1353, %v1359
+  %v1360 = zext i1 %t922 to i8
+  %v1361 = add i64 0, 0
+  %t923 = icmp ne i8 %v1360, 0
+  br i1 %t923, label %edge278_0, label %edge278_1
 edge278_0:
-  br label %b272
+  br label %b4
+edge278_1:
+  br label %b3
 b275:
-  %v1351 = add i64 0, -2
-  %t924 = icmp eq i64 %v0, %v1351
-  %v1352 = zext i1 %t924 to i8
-  %t925 = icmp ne i8 %v1352, 0
-  br i1 %t925, label %edge275_0, label %edge275_1
+  %t924 = getelementptr i8, ptr %slot20, i64 0
+  %v1362 = ptrtoint ptr %t924 to i64
+  %v1363 = add i64 0, 0
+  %t925 = inttoptr i64 %v1362 to ptr
+  store i64 %v1363, ptr %t925, align 1, !tbaa !2
+  %t926 = inttoptr i64 %v1362 to ptr
+  %t927 = getelementptr i8, ptr %t926, i64 8
+  store i64 %v1363, ptr %t927, align 1, !tbaa !2
+  %v1364 = call i32 @ores_source_cli_write_result(i64 %v1362)
+  %v1365 = add i32 0, 1
+  %t928 = icmp eq i32 %v1364, %v1365
+  %v1366 = zext i1 %t928 to i8
+  %t929 = icmp ne i8 %v1366, 0
+  br i1 %t929, label %edge275_0, label %edge275_1
 edge275_0:
   br label %b279
 edge275_1:
-  br label %b280
+  br label %b3
 b279:
-  %v1353 = add i64 0, 1
-  %t926 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
-  %v1354 = ptrtoint ptr %t926 to i64
-  %v1355 = add i64 0, 16
-  %v1356 = call i64 @ores_string_literal(i64 %v1354, i64 %v1355)
-  %v1357 = add i64 0, 0
-  %t927 = icmp ne i64 %v1356, %v1357
-  %v1358 = zext i1 %t927 to i8
-  %t928 = icmp ne i8 %v1358, 0
-  br i1 %t928, label %edge279_0, label %edge279_1
+  %v1367 = add i64 0, 0
+  br label %edge279_0
 edge279_0:
+  br label %b270
+b270:
+  %v1336 = phi i64 [ %v1367, %edge279_0 ]
+  br label %edge270_0
+edge270_0:
+  br label %b168
+b167:
+  %t930 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
+  %v1368 = ptrtoint ptr %t930 to i64
+  %v1369 = add i64 0, 17
+  %v1370 = call i64 @ores_string_literal(i64 %v1368, i64 %v1369)
+  %v1371 = add i64 0, 0
+  %t931 = icmp ne i64 %v1370, %v1371
+  %v1372 = zext i1 %t931 to i8
+  %t932 = icmp ne i8 %v1372, 0
+  br i1 %t932, label %edge167_0, label %edge167_1
+edge167_0:
+  br label %b280
+edge167_1:
+  br label %b3
+b280:
+  %v1373 = call i32 @ores_string_region_is_healthy()
+  %v1374 = add i32 0, 0
+  %t933 = icmp ne i32 %v1373, %v1374
+  %v1375 = zext i1 %t933 to i8
+  %t934 = icmp ne i8 %v1375, 0
+  br i1 %t934, label %edge280_0, label %edge280_1
+edge280_0:
   br label %b281
-edge279_1:
+edge280_1:
   br label %b3
 b281:
-  %v1359 = call i32 @ores_string_region_is_healthy()
-  %v1360 = add i32 0, 0
-  %t929 = icmp ne i32 %v1359, %v1360
-  %v1361 = zext i1 %t929 to i8
-  %t930 = icmp ne i8 %v1361, 0
-  br i1 %t930, label %edge281_0, label %edge281_1
+  br label %edge281_0
 edge281_0:
+  br label %b3
+b168:
+  br label %edge168_0
+edge168_0:
+  br label %b17
+b17:
+  %v1376 = add i64 0, 0
+  %t935 = inttoptr i64 %v4 to ptr
+  store i64 %v1376, ptr %t935, align 1, !tbaa !2
+  %v1377 = add i64 0, 2
+  ret i64 %v1377
+b4:
+  %v0 = phi i64 [ %v28, %edge10_0 ], [ %v37, %edge12_0 ], [ %v46, %edge14_0 ], [ %v750, %edge175_0 ], [ %v1317, %edge263_0 ], [ %v1326, %edge265_0 ], [ %v1361, %edge278_0 ], [ %v1342, %edge272_0 ], [ %v1330, %edge267_0 ], [ %v1208, %edge210_1 ], [ %v655, %edge147_0 ], [ %v664, %edge149_0 ], [ %v711, %edge164_0 ], [ %v692, %edge158_0 ], [ %v668, %edge151_0 ], [ %v487, %edge117_0 ], [ %v496, %edge119_0 ], [ %v530, %edge128_0 ], [ %v537, %edge127_1 ], [ %v551, %edge132_0 ], [ %v471, %edge111_0 ], [ %v423, %edge101_0 ], [ %v404, %edge68_1 ], [ %v83, %edge29_0 ], [ %v64, %edge21_0 ]
+  %v1379 = add i64 0, 0
+  %t936 = icmp sgt i64 %v0, %v1379
+  %v1380 = zext i1 %t936 to i8
+  %t937 = icmp ne i8 %v1380, 0
+  br i1 %t937, label %edge4_0, label %edge4_1
+edge4_0:
   br label %b282
-edge281_1:
-  br label %b3
-b282:
-  %t931 = getelementptr i8, ptr %slot22, i64 0
-  %v1362 = ptrtoint ptr %t931 to i64
-  %t932 = inttoptr i64 %v1362 to ptr
-  store i64 %v1353, ptr %t932, align 1, !tbaa !2
-  %t933 = inttoptr i64 %v1362 to ptr
-  %t934 = getelementptr i8, ptr %t933, i64 8
-  store i64 %v1356, ptr %t934, align 1, !tbaa !2
-  %v1363 = add i64 0, 33554432
-  %v1364 = add i64 0, 2
-  %v1365 = call i64 @ores_record_new(i64 %v1363, i64 %v1364, i64 %v1362)
-  %v1366 = add i64 0, 0
-  %t935 = icmp ne i64 %v1365, %v1366
-  %v1367 = zext i1 %t935 to i8
-  %t936 = icmp ne i8 %v1367, 0
-  br i1 %t936, label %edge282_0, label %edge282_1
-edge282_0:
+edge4_1:
   br label %b283
-edge282_1:
-  br label %b3
 b283:
-  br label %edge283_0
+  %v1381 = add i64 0, -1
+  %t938 = icmp eq i64 %v0, %v1381
+  %v1382 = zext i1 %t938 to i8
+  %t939 = icmp ne i8 %v1382, 0
+  br i1 %t939, label %edge283_0, label %edge283_1
 edge283_0:
-  br label %b272
-b280:
-  %v1368 = add i64 0, -3
-  %t937 = icmp eq i64 %v0, %v1368
-  %v1369 = zext i1 %t937 to i8
-  %t938 = icmp ne i8 %v1369, 0
-  br i1 %t938, label %edge280_0, label %edge280_1
-edge280_0:
   br label %b284
-edge280_1:
+edge283_1:
   br label %b285
 b284:
-  %v1370 = add i64 0, 1
-  %t939 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
-  %v1371 = ptrtoint ptr %t939 to i64
-  %v1372 = add i64 0, 24
-  %v1373 = call i64 @ores_string_literal(i64 %v1371, i64 %v1372)
-  %v1374 = add i64 0, 0
-  %t940 = icmp ne i64 %v1373, %v1374
-  %v1375 = zext i1 %t940 to i8
-  %t941 = icmp ne i8 %v1375, 0
-  br i1 %t941, label %edge284_0, label %edge284_1
+  %v1383 = add i64 0, 1
+  %t940 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
+  %v1384 = ptrtoint ptr %t940 to i64
+  %v1385 = add i64 0, 16
+  %v1386 = call i64 @ores_string_literal(i64 %v1384, i64 %v1385)
+  %v1387 = add i64 0, 0
+  %t941 = icmp ne i64 %v1386, %v1387
+  %v1388 = zext i1 %t941 to i8
+  %t942 = icmp ne i8 %v1388, 0
+  br i1 %t942, label %edge284_0, label %edge284_1
 edge284_0:
   br label %b286
 edge284_1:
   br label %b3
 b286:
-  %v1376 = call i32 @ores_string_region_is_healthy()
-  %v1377 = add i32 0, 0
-  %t942 = icmp ne i32 %v1376, %v1377
-  %v1378 = zext i1 %t942 to i8
-  %t943 = icmp ne i8 %v1378, 0
-  br i1 %t943, label %edge286_0, label %edge286_1
+  %v1389 = call i32 @ores_string_region_is_healthy()
+  %v1390 = add i32 0, 0
+  %t943 = icmp ne i32 %v1389, %v1390
+  %v1391 = zext i1 %t943 to i8
+  %t944 = icmp ne i8 %v1391, 0
+  br i1 %t944, label %edge286_0, label %edge286_1
 edge286_0:
   br label %b287
 edge286_1:
   br label %b3
 b287:
-  %t944 = getelementptr i8, ptr %slot23, i64 0
-  %v1379 = ptrtoint ptr %t944 to i64
-  %t945 = inttoptr i64 %v1379 to ptr
-  store i64 %v1370, ptr %t945, align 1, !tbaa !2
-  %t946 = inttoptr i64 %v1379 to ptr
-  %t947 = getelementptr i8, ptr %t946, i64 8
-  store i64 %v1373, ptr %t947, align 1, !tbaa !2
-  %v1380 = add i64 0, 33554432
-  %v1381 = add i64 0, 2
-  %v1382 = call i64 @ores_record_new(i64 %v1380, i64 %v1381, i64 %v1379)
-  %v1383 = add i64 0, 0
-  %t948 = icmp ne i64 %v1382, %v1383
-  %v1384 = zext i1 %t948 to i8
-  %t949 = icmp ne i8 %v1384, 0
-  br i1 %t949, label %edge287_0, label %edge287_1
+  %t945 = getelementptr i8, ptr %slot21, i64 0
+  %v1392 = ptrtoint ptr %t945 to i64
+  %t946 = inttoptr i64 %v1392 to ptr
+  store i64 %v1383, ptr %t946, align 1, !tbaa !2
+  %t947 = inttoptr i64 %v1392 to ptr
+  %t948 = getelementptr i8, ptr %t947, i64 8
+  store i64 %v1386, ptr %t948, align 1, !tbaa !2
+  %v1393 = add i64 0, 33554432
+  %v1394 = add i64 0, 2
+  %v1395 = call i64 @ores_record_new(i64 %v1393, i64 %v1394, i64 %v1392)
+  %v1396 = add i64 0, 0
+  %t949 = icmp ne i64 %v1395, %v1396
+  %v1397 = zext i1 %t949 to i8
+  %t950 = icmp ne i8 %v1397, 0
+  br i1 %t950, label %edge287_0, label %edge287_1
 edge287_0:
   br label %b288
 edge287_1:
@@ -20146,212 +20542,195 @@ edge287_1:
 b288:
   br label %edge288_0
 edge288_0:
-  br label %b272
+  br label %b282
 b285:
-  %t950 = getelementptr i8, ptr %slot24, i64 0
-  %v1385 = ptrtoint ptr %t950 to i64
-  %v1386 = add i64 0, 0
-  %t951 = inttoptr i64 %v1385 to ptr
-  store i64 %v1386, ptr %t951, align 1, !tbaa !2
-  %t952 = inttoptr i64 %v1385 to ptr
-  %t953 = getelementptr i8, ptr %t952, i64 8
-  store i64 %v1386, ptr %t953, align 1, !tbaa !2
-  %v1387 = call i32 @ores_source_cli_take_operation_failure(i64 %v1385)
-  %v1388 = add i32 0, 1
-  %t954 = icmp ule i32 %v1387, %v1388
-  %v1389 = zext i1 %t954 to i8
-  %t955 = icmp ne i8 %v1389, 0
-  br i1 %t955, label %edge285_0, label %edge285_1
+  %v1398 = add i64 0, -2
+  %t951 = icmp eq i64 %v0, %v1398
+  %v1399 = zext i1 %t951 to i8
+  %t952 = icmp ne i8 %v1399, 0
+  br i1 %t952, label %edge285_0, label %edge285_1
 edge285_0:
   br label %b289
 edge285_1:
-  br label %b3
-b289:
-  %v1391 = add i32 0, 1
-  %t956 = icmp eq i32 %v1387, %v1391
-  %v1392 = zext i1 %t956 to i8
-  %t957 = icmp ne i8 %v1392, 0
-  br i1 %t957, label %edge289_0, label %edge289_1
-edge289_0:
   br label %b290
-edge289_1:
-  br label %b291
-b290:
-  %t958 = inttoptr i64 %v1385 to ptr
-  %v1393 = load i64, ptr %t958, align 1, !tbaa !2
-  %t959 = inttoptr i64 %v1385 to ptr
-  %t960 = getelementptr i8, ptr %t959, i64 8
-  %v1394 = load i64, ptr %t960, align 1, !tbaa !2
-  %v1395 = add i64 0, 0
-  %t961 = icmp ne i64 %v1394, %v1395
-  %v1396 = zext i1 %t961 to i8
-  %t962 = icmp ne i8 %v1396, 0
-  br i1 %t962, label %edge290_0, label %edge290_1
-edge290_0:
-  br label %b293
-edge290_1:
-  br label %b3
-b293:
-  %v1398 = add i64 0, 2305843009213693952
-  %v1399 = and i64 %v1393, %v1398
-  %t963 = icmp ne i64 %v1399, 0
-  br i1 %t963, label %edge293_0, label %edge293_1
-edge293_0:
-  br label %b294
-edge293_1:
-  br label %b295
-b295:
-  %t964 = getelementptr i8, ptr %slot25, i64 0
-  %v1400 = ptrtoint ptr %t964 to i64
-  %t965 = inttoptr i64 %v1400 to ptr
-  store i64 %v1393, ptr %t965, align 1, !tbaa !2
-  %t966 = inttoptr i64 %v1400 to ptr
-  %t967 = getelementptr i8, ptr %t966, i64 8
-  store i64 %v1394, ptr %t967, align 1, !tbaa !2
-  %v1401 = add i64 0, 33554432
-  %v1402 = add i64 0, 2
-  %v1403 = call i64 @ores_record_new(i64 %v1401, i64 %v1402, i64 %v1400)
+b289:
+  %v1400 = add i64 0, 1
+  %t953 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
+  %v1401 = ptrtoint ptr %t953 to i64
+  %v1402 = add i64 0, 16
+  %v1403 = call i64 @ores_string_literal(i64 %v1401, i64 %v1402)
   %v1404 = add i64 0, 0
-  %t968 = icmp ne i64 %v1403, %v1404
-  %v1405 = zext i1 %t968 to i8
-  %t969 = icmp ne i8 %v1405, 0
-  br i1 %t969, label %edge295_0, label %edge295_1
-edge295_0:
-  br label %b296
-edge295_1:
+  %t954 = icmp ne i64 %v1403, %v1404
+  %v1405 = zext i1 %t954 to i8
+  %t955 = icmp ne i8 %v1405, 0
+  br i1 %t955, label %edge289_0, label %edge289_1
+edge289_0:
+  br label %b291
+edge289_1:
   br label %b3
-b296:
-  br label %edge296_0
-edge296_0:
-  br label %b294
-b294:
-  %v1397 = phi i64 [ %v1394, %edge293_0 ], [ %v1403, %edge296_0 ]
-  br label %edge294_0
-edge294_0:
-  br label %b292
 b291:
-  %v1406 = add i64 0, 1
-  %t970 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
-  %v1407 = ptrtoint ptr %t970 to i64
-  %v1408 = add i64 0, 22
-  %v1409 = call i64 @ores_string_literal(i64 %v1407, i64 %v1408)
-  %v1410 = add i64 0, 0
-  %t971 = icmp ne i64 %v1409, %v1410
-  %v1411 = zext i1 %t971 to i8
-  %t972 = icmp ne i8 %v1411, 0
-  br i1 %t972, label %edge291_0, label %edge291_1
+  %v1406 = call i32 @ores_string_region_is_healthy()
+  %v1407 = add i32 0, 0
+  %t956 = icmp ne i32 %v1406, %v1407
+  %v1408 = zext i1 %t956 to i8
+  %t957 = icmp ne i8 %v1408, 0
+  br i1 %t957, label %edge291_0, label %edge291_1
 edge291_0:
-  br label %b297
+  br label %b292
 edge291_1:
   br label %b3
+b292:
+  %t958 = getelementptr i8, ptr %slot22, i64 0
+  %v1409 = ptrtoint ptr %t958 to i64
+  %t959 = inttoptr i64 %v1409 to ptr
+  store i64 %v1400, ptr %t959, align 1, !tbaa !2
+  %t960 = inttoptr i64 %v1409 to ptr
+  %t961 = getelementptr i8, ptr %t960, i64 8
+  store i64 %v1403, ptr %t961, align 1, !tbaa !2
+  %v1410 = add i64 0, 33554432
+  %v1411 = add i64 0, 2
+  %v1412 = call i64 @ores_record_new(i64 %v1410, i64 %v1411, i64 %v1409)
+  %v1413 = add i64 0, 0
+  %t962 = icmp ne i64 %v1412, %v1413
+  %v1414 = zext i1 %t962 to i8
+  %t963 = icmp ne i8 %v1414, 0
+  br i1 %t963, label %edge292_0, label %edge292_1
+edge292_0:
+  br label %b293
+edge292_1:
+  br label %b3
+b293:
+  br label %edge293_0
+edge293_0:
+  br label %b282
+b290:
+  %v1415 = add i64 0, -3
+  %t964 = icmp eq i64 %v0, %v1415
+  %v1416 = zext i1 %t964 to i8
+  %t965 = icmp ne i8 %v1416, 0
+  br i1 %t965, label %edge290_0, label %edge290_1
+edge290_0:
+  br label %b294
+edge290_1:
+  br label %b295
+b294:
+  %v1417 = add i64 0, 1
+  %t966 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %v1418 = ptrtoint ptr %t966 to i64
+  %v1419 = add i64 0, 24
+  %v1420 = call i64 @ores_string_literal(i64 %v1418, i64 %v1419)
+  %v1421 = add i64 0, 0
+  %t967 = icmp ne i64 %v1420, %v1421
+  %v1422 = zext i1 %t967 to i8
+  %t968 = icmp ne i8 %v1422, 0
+  br i1 %t968, label %edge294_0, label %edge294_1
+edge294_0:
+  br label %b296
+edge294_1:
+  br label %b3
+b296:
+  %v1423 = call i32 @ores_string_region_is_healthy()
+  %v1424 = add i32 0, 0
+  %t969 = icmp ne i32 %v1423, %v1424
+  %v1425 = zext i1 %t969 to i8
+  %t970 = icmp ne i8 %v1425, 0
+  br i1 %t970, label %edge296_0, label %edge296_1
+edge296_0:
+  br label %b297
+edge296_1:
+  br label %b3
 b297:
-  %v1412 = call i32 @ores_string_region_is_healthy()
-  %v1413 = add i32 0, 0
-  %t973 = icmp ne i32 %v1412, %v1413
-  %v1414 = zext i1 %t973 to i8
-  %t974 = icmp ne i8 %v1414, 0
-  br i1 %t974, label %edge297_0, label %edge297_1
+  %t971 = getelementptr i8, ptr %slot23, i64 0
+  %v1426 = ptrtoint ptr %t971 to i64
+  %t972 = inttoptr i64 %v1426 to ptr
+  store i64 %v1417, ptr %t972, align 1, !tbaa !2
+  %t973 = inttoptr i64 %v1426 to ptr
+  %t974 = getelementptr i8, ptr %t973, i64 8
+  store i64 %v1420, ptr %t974, align 1, !tbaa !2
+  %v1427 = add i64 0, 33554432
+  %v1428 = add i64 0, 2
+  %v1429 = call i64 @ores_record_new(i64 %v1427, i64 %v1428, i64 %v1426)
+  %v1430 = add i64 0, 0
+  %t975 = icmp ne i64 %v1429, %v1430
+  %v1431 = zext i1 %t975 to i8
+  %t976 = icmp ne i8 %v1431, 0
+  br i1 %t976, label %edge297_0, label %edge297_1
 edge297_0:
   br label %b298
 edge297_1:
   br label %b3
 b298:
-  %t975 = getelementptr i8, ptr %slot26, i64 0
-  %v1415 = ptrtoint ptr %t975 to i64
-  %t976 = inttoptr i64 %v1415 to ptr
-  store i64 %v1406, ptr %t976, align 1, !tbaa !2
-  %t977 = inttoptr i64 %v1415 to ptr
-  %t978 = getelementptr i8, ptr %t977, i64 8
-  store i64 %v1409, ptr %t978, align 1, !tbaa !2
-  %v1416 = add i64 0, 33554432
-  %v1417 = add i64 0, 2
-  %v1418 = call i64 @ores_record_new(i64 %v1416, i64 %v1417, i64 %v1415)
-  %v1419 = add i64 0, 0
-  %t979 = icmp ne i64 %v1418, %v1419
-  %v1420 = zext i1 %t979 to i8
-  %t980 = icmp ne i8 %v1420, 0
-  br i1 %t980, label %edge298_0, label %edge298_1
+  br label %edge298_0
 edge298_0:
+  br label %b282
+b295:
+  %t977 = getelementptr i8, ptr %slot24, i64 0
+  %v1432 = ptrtoint ptr %t977 to i64
+  %v1433 = add i64 0, 0
+  %t978 = inttoptr i64 %v1432 to ptr
+  store i64 %v1433, ptr %t978, align 1, !tbaa !2
+  %t979 = inttoptr i64 %v1432 to ptr
+  %t980 = getelementptr i8, ptr %t979, i64 8
+  store i64 %v1433, ptr %t980, align 1, !tbaa !2
+  %v1434 = call i32 @ores_source_cli_take_operation_failure(i64 %v1432)
+  %v1435 = add i32 0, 1
+  %t981 = icmp ule i32 %v1434, %v1435
+  %v1436 = zext i1 %t981 to i8
+  %t982 = icmp ne i8 %v1436, 0
+  br i1 %t982, label %edge295_0, label %edge295_1
+edge295_0:
   br label %b299
-edge298_1:
+edge295_1:
   br label %b3
 b299:
-  br label %edge299_0
+  %v1438 = add i32 0, 1
+  %t983 = icmp eq i32 %v1434, %v1438
+  %v1439 = zext i1 %t983 to i8
+  %t984 = icmp ne i8 %v1439, 0
+  br i1 %t984, label %edge299_0, label %edge299_1
 edge299_0:
-  br label %b292
-b292:
-  %v1390 = phi i64 [ %v1418, %edge299_0 ], [ %v1397, %edge294_0 ]
-  br label %edge292_0
-edge292_0:
-  br label %b272
-b272:
-  %v1331 = phi i64 [ %v0, %edge4_0 ], [ %v1390, %edge292_0 ], [ %v1382, %edge288_0 ], [ %v1365, %edge283_0 ], [ %v1348, %edge278_0 ]
-  %t981 = inttoptr i64 %v4 to ptr
-  store i64 %v1331, ptr %t981, align 1, !tbaa !2
-  %v1421 = add i64 0, 3
-  ret i64 %v1421
-b5:
-  %v1 = phi i64 [ %v1295, %edge263_0 ], [ %v1283, %edge258_0 ], [ %v645, %edge149_0 ], [ %v621, %edge142_0 ], [ %v83, %edge30_0 ], [ %v64, %edge22_0 ]
-  %v1423 = add i64 0, 0
-  %t982 = icmp sgt i64 %v1, %v1423
-  %v1424 = zext i1 %t982 to i8
-  %t983 = icmp ne i8 %v1424, 0
-  br i1 %t983, label %edge5_0, label %edge5_1
-edge5_0:
   br label %b300
-edge5_1:
+edge299_1:
   br label %b301
-b301:
-  %v1425 = add i64 0, -1
-  %t984 = icmp eq i64 %v1, %v1425
-  %v1426 = zext i1 %t984 to i8
-  %t985 = icmp ne i8 %v1426, 0
-  br i1 %t985, label %edge301_0, label %edge301_1
-edge301_0:
-  br label %b302
-edge301_1:
+b300:
+  %t985 = inttoptr i64 %v1432 to ptr
+  %v1440 = load i64, ptr %t985, align 1, !tbaa !2
+  %t986 = inttoptr i64 %v1432 to ptr
+  %t987 = getelementptr i8, ptr %t986, i64 8
+  %v1441 = load i64, ptr %t987, align 1, !tbaa !2
+  %v1442 = add i64 0, 0
+  %t988 = icmp ne i64 %v1441, %v1442
+  %v1443 = zext i1 %t988 to i8
+  %t989 = icmp ne i8 %v1443, 0
+  br i1 %t989, label %edge300_0, label %edge300_1
+edge300_0:
   br label %b303
-b302:
-  %v1427 = add i64 0, 1
-  %t986 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
-  %v1428 = ptrtoint ptr %t986 to i64
-  %v1429 = add i64 0, 16
-  %v1430 = call i64 @ores_string_literal(i64 %v1428, i64 %v1429)
-  %v1431 = add i64 0, 0
-  %t987 = icmp ne i64 %v1430, %v1431
-  %v1432 = zext i1 %t987 to i8
-  %t988 = icmp ne i8 %v1432, 0
-  br i1 %t988, label %edge302_0, label %edge302_1
-edge302_0:
+edge300_1:
+  br label %b3
+b303:
+  %v1445 = add i64 0, 2305843009213693952
+  %v1446 = and i64 %v1440, %v1445
+  %t990 = icmp ne i64 %v1446, 0
+  br i1 %t990, label %edge303_0, label %edge303_1
+edge303_0:
   br label %b304
-edge302_1:
-  br label %b3
-b304:
-  %v1433 = call i32 @ores_string_region_is_healthy()
-  %v1434 = add i32 0, 0
-  %t989 = icmp ne i32 %v1433, %v1434
-  %v1435 = zext i1 %t989 to i8
-  %t990 = icmp ne i8 %v1435, 0
-  br i1 %t990, label %edge304_0, label %edge304_1
-edge304_0:
+edge303_1:
   br label %b305
-edge304_1:
-  br label %b3
 b305:
-  %t991 = getelementptr i8, ptr %slot27, i64 0
-  %v1436 = ptrtoint ptr %t991 to i64
-  %t992 = inttoptr i64 %v1436 to ptr
-  store i64 %v1427, ptr %t992, align 1, !tbaa !2
-  %t993 = inttoptr i64 %v1436 to ptr
+  %t991 = getelementptr i8, ptr %slot25, i64 0
+  %v1447 = ptrtoint ptr %t991 to i64
+  %t992 = inttoptr i64 %v1447 to ptr
+  store i64 %v1440, ptr %t992, align 1, !tbaa !2
+  %t993 = inttoptr i64 %v1447 to ptr
   %t994 = getelementptr i8, ptr %t993, i64 8
-  store i64 %v1430, ptr %t994, align 1, !tbaa !2
-  %v1437 = add i64 0, 33554432
-  %v1438 = add i64 0, 2
-  %v1439 = call i64 @ores_record_new(i64 %v1437, i64 %v1438, i64 %v1436)
-  %v1440 = add i64 0, 0
-  %t995 = icmp ne i64 %v1439, %v1440
-  %v1441 = zext i1 %t995 to i8
-  %t996 = icmp ne i8 %v1441, 0
+  store i64 %v1441, ptr %t994, align 1, !tbaa !2
+  %v1448 = add i64 0, 33554432
+  %v1449 = add i64 0, 2
+  %v1450 = call i64 @ores_record_new(i64 %v1448, i64 %v1449, i64 %v1447)
+  %v1451 = add i64 0, 0
+  %t995 = icmp ne i64 %v1450, %v1451
+  %v1452 = zext i1 %t995 to i8
+  %t996 = icmp ne i8 %v1452, 0
   br i1 %t996, label %edge305_0, label %edge305_1
 edge305_0:
   br label %b306
@@ -20360,119 +20739,136 @@ edge305_1:
 b306:
   br label %edge306_0
 edge306_0:
-  br label %b300
-b303:
-  %v1442 = add i64 0, -2
-  %t997 = icmp eq i64 %v1, %v1442
-  %v1443 = zext i1 %t997 to i8
-  %t998 = icmp ne i8 %v1443, 0
-  br i1 %t998, label %edge303_0, label %edge303_1
-edge303_0:
+  br label %b304
+b304:
+  %v1444 = phi i64 [ %v1441, %edge303_0 ], [ %v1450, %edge306_0 ]
+  br label %edge304_0
+edge304_0:
+  br label %b302
+b301:
+  %v1453 = add i64 0, 1
+  %t997 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
+  %v1454 = ptrtoint ptr %t997 to i64
+  %v1455 = add i64 0, 22
+  %v1456 = call i64 @ores_string_literal(i64 %v1454, i64 %v1455)
+  %v1457 = add i64 0, 0
+  %t998 = icmp ne i64 %v1456, %v1457
+  %v1458 = zext i1 %t998 to i8
+  %t999 = icmp ne i8 %v1458, 0
+  br i1 %t999, label %edge301_0, label %edge301_1
+edge301_0:
   br label %b307
-edge303_1:
-  br label %b308
+edge301_1:
+  br label %b3
 b307:
-  %v1444 = add i64 0, 1
-  %t999 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
-  %v1445 = ptrtoint ptr %t999 to i64
-  %v1446 = add i64 0, 16
-  %v1447 = call i64 @ores_string_literal(i64 %v1445, i64 %v1446)
-  %v1448 = add i64 0, 0
-  %t1000 = icmp ne i64 %v1447, %v1448
-  %v1449 = zext i1 %t1000 to i8
-  %t1001 = icmp ne i8 %v1449, 0
+  %v1459 = call i32 @ores_string_region_is_healthy()
+  %v1460 = add i32 0, 0
+  %t1000 = icmp ne i32 %v1459, %v1460
+  %v1461 = zext i1 %t1000 to i8
+  %t1001 = icmp ne i8 %v1461, 0
   br i1 %t1001, label %edge307_0, label %edge307_1
 edge307_0:
-  br label %b309
+  br label %b308
 edge307_1:
   br label %b3
-b309:
-  %v1450 = call i32 @ores_string_region_is_healthy()
-  %v1451 = add i32 0, 0
-  %t1002 = icmp ne i32 %v1450, %v1451
-  %v1452 = zext i1 %t1002 to i8
-  %t1003 = icmp ne i8 %v1452, 0
-  br i1 %t1003, label %edge309_0, label %edge309_1
-edge309_0:
-  br label %b310
-edge309_1:
-  br label %b3
-b310:
-  %t1004 = getelementptr i8, ptr %slot28, i64 0
-  %v1453 = ptrtoint ptr %t1004 to i64
-  %t1005 = inttoptr i64 %v1453 to ptr
-  store i64 %v1444, ptr %t1005, align 1, !tbaa !2
-  %t1006 = inttoptr i64 %v1453 to ptr
-  %t1007 = getelementptr i8, ptr %t1006, i64 8
-  store i64 %v1447, ptr %t1007, align 1, !tbaa !2
-  %v1454 = add i64 0, 33554432
-  %v1455 = add i64 0, 2
-  %v1456 = call i64 @ores_record_new(i64 %v1454, i64 %v1455, i64 %v1453)
-  %v1457 = add i64 0, 0
-  %t1008 = icmp ne i64 %v1456, %v1457
-  %v1458 = zext i1 %t1008 to i8
-  %t1009 = icmp ne i8 %v1458, 0
-  br i1 %t1009, label %edge310_0, label %edge310_1
-edge310_0:
-  br label %b311
-edge310_1:
-  br label %b3
-b311:
-  br label %edge311_0
-edge311_0:
-  br label %b300
 b308:
-  %v1459 = add i64 0, -3
-  %t1010 = icmp eq i64 %v1, %v1459
-  %v1460 = zext i1 %t1010 to i8
-  %t1011 = icmp ne i8 %v1460, 0
-  br i1 %t1011, label %edge308_0, label %edge308_1
+  %t1002 = getelementptr i8, ptr %slot26, i64 0
+  %v1462 = ptrtoint ptr %t1002 to i64
+  %t1003 = inttoptr i64 %v1462 to ptr
+  store i64 %v1453, ptr %t1003, align 1, !tbaa !2
+  %t1004 = inttoptr i64 %v1462 to ptr
+  %t1005 = getelementptr i8, ptr %t1004, i64 8
+  store i64 %v1456, ptr %t1005, align 1, !tbaa !2
+  %v1463 = add i64 0, 33554432
+  %v1464 = add i64 0, 2
+  %v1465 = call i64 @ores_record_new(i64 %v1463, i64 %v1464, i64 %v1462)
+  %v1466 = add i64 0, 0
+  %t1006 = icmp ne i64 %v1465, %v1466
+  %v1467 = zext i1 %t1006 to i8
+  %t1007 = icmp ne i8 %v1467, 0
+  br i1 %t1007, label %edge308_0, label %edge308_1
 edge308_0:
-  br label %b312
+  br label %b309
 edge308_1:
+  br label %b3
+b309:
+  br label %edge309_0
+edge309_0:
+  br label %b302
+b302:
+  %v1437 = phi i64 [ %v1465, %edge309_0 ], [ %v1444, %edge304_0 ]
+  br label %edge302_0
+edge302_0:
+  br label %b282
+b282:
+  %v1378 = phi i64 [ %v0, %edge4_0 ], [ %v1437, %edge302_0 ], [ %v1429, %edge298_0 ], [ %v1412, %edge293_0 ], [ %v1395, %edge288_0 ]
+  %t1008 = inttoptr i64 %v4 to ptr
+  store i64 %v1378, ptr %t1008, align 1, !tbaa !2
+  %v1468 = add i64 0, 3
+  ret i64 %v1468
+b5:
+  %v1 = phi i64 [ %v1342, %edge273_0 ], [ %v1330, %edge268_0 ], [ %v692, %edge159_0 ], [ %v668, %edge152_0 ], [ %v471, %edge112_0 ], [ %v83, %edge30_0 ], [ %v64, %edge22_0 ]
+  %v1470 = add i64 0, 0
+  %t1009 = icmp sgt i64 %v1, %v1470
+  %v1471 = zext i1 %t1009 to i8
+  %t1010 = icmp ne i8 %v1471, 0
+  br i1 %t1010, label %edge5_0, label %edge5_1
+edge5_0:
+  br label %b310
+edge5_1:
+  br label %b311
+b311:
+  %v1472 = add i64 0, -1
+  %t1011 = icmp eq i64 %v1, %v1472
+  %v1473 = zext i1 %t1011 to i8
+  %t1012 = icmp ne i8 %v1473, 0
+  br i1 %t1012, label %edge311_0, label %edge311_1
+edge311_0:
+  br label %b312
+edge311_1:
   br label %b313
 b312:
-  %v1461 = add i64 0, 1
-  %t1012 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
-  %v1462 = ptrtoint ptr %t1012 to i64
-  %v1463 = add i64 0, 24
-  %v1464 = call i64 @ores_string_literal(i64 %v1462, i64 %v1463)
-  %v1465 = add i64 0, 0
-  %t1013 = icmp ne i64 %v1464, %v1465
-  %v1466 = zext i1 %t1013 to i8
-  %t1014 = icmp ne i8 %v1466, 0
-  br i1 %t1014, label %edge312_0, label %edge312_1
+  %v1474 = add i64 0, 1
+  %t1013 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
+  %v1475 = ptrtoint ptr %t1013 to i64
+  %v1476 = add i64 0, 16
+  %v1477 = call i64 @ores_string_literal(i64 %v1475, i64 %v1476)
+  %v1478 = add i64 0, 0
+  %t1014 = icmp ne i64 %v1477, %v1478
+  %v1479 = zext i1 %t1014 to i8
+  %t1015 = icmp ne i8 %v1479, 0
+  br i1 %t1015, label %edge312_0, label %edge312_1
 edge312_0:
   br label %b314
 edge312_1:
   br label %b3
 b314:
-  %v1467 = call i32 @ores_string_region_is_healthy()
-  %v1468 = add i32 0, 0
-  %t1015 = icmp ne i32 %v1467, %v1468
-  %v1469 = zext i1 %t1015 to i8
-  %t1016 = icmp ne i8 %v1469, 0
-  br i1 %t1016, label %edge314_0, label %edge314_1
+  %v1480 = call i32 @ores_string_region_is_healthy()
+  %v1481 = add i32 0, 0
+  %t1016 = icmp ne i32 %v1480, %v1481
+  %v1482 = zext i1 %t1016 to i8
+  %t1017 = icmp ne i8 %v1482, 0
+  br i1 %t1017, label %edge314_0, label %edge314_1
 edge314_0:
   br label %b315
 edge314_1:
   br label %b3
 b315:
-  %t1017 = getelementptr i8, ptr %slot29, i64 0
-  %v1470 = ptrtoint ptr %t1017 to i64
-  %t1018 = inttoptr i64 %v1470 to ptr
-  store i64 %v1461, ptr %t1018, align 1, !tbaa !2
-  %t1019 = inttoptr i64 %v1470 to ptr
-  %t1020 = getelementptr i8, ptr %t1019, i64 8
-  store i64 %v1464, ptr %t1020, align 1, !tbaa !2
-  %v1471 = add i64 0, 33554432
-  %v1472 = add i64 0, 2
-  %v1473 = call i64 @ores_record_new(i64 %v1471, i64 %v1472, i64 %v1470)
-  %v1474 = add i64 0, 0
-  %t1021 = icmp ne i64 %v1473, %v1474
-  %v1475 = zext i1 %t1021 to i8
-  %t1022 = icmp ne i8 %v1475, 0
-  br i1 %t1022, label %edge315_0, label %edge315_1
+  %t1018 = getelementptr i8, ptr %slot27, i64 0
+  %v1483 = ptrtoint ptr %t1018 to i64
+  %t1019 = inttoptr i64 %v1483 to ptr
+  store i64 %v1474, ptr %t1019, align 1, !tbaa !2
+  %t1020 = inttoptr i64 %v1483 to ptr
+  %t1021 = getelementptr i8, ptr %t1020, i64 8
+  store i64 %v1477, ptr %t1021, align 1, !tbaa !2
+  %v1484 = add i64 0, 33554432
+  %v1485 = add i64 0, 2
+  %v1486 = call i64 @ores_record_new(i64 %v1484, i64 %v1485, i64 %v1483)
+  %v1487 = add i64 0, 0
+  %t1022 = icmp ne i64 %v1486, %v1487
+  %v1488 = zext i1 %t1022 to i8
+  %t1023 = icmp ne i8 %v1488, 0
+  br i1 %t1023, label %edge315_0, label %edge315_1
 edge315_0:
   br label %b316
 edge315_1:
@@ -20480,187 +20876,307 @@ edge315_1:
 b316:
   br label %edge316_0
 edge316_0:
-  br label %b300
+  br label %b310
 b313:
-  %t1023 = getelementptr i8, ptr %slot30, i64 0
-  %v1476 = ptrtoint ptr %t1023 to i64
-  %v1477 = add i64 0, 0
-  %t1024 = inttoptr i64 %v1476 to ptr
-  store i64 %v1477, ptr %t1024, align 1, !tbaa !2
-  %t1025 = inttoptr i64 %v1476 to ptr
-  %t1026 = getelementptr i8, ptr %t1025, i64 8
-  store i64 %v1477, ptr %t1026, align 1, !tbaa !2
-  %v1478 = call i32 @ores_source_cli_take_operation_failure(i64 %v1476)
-  %v1479 = add i32 0, 1
-  %t1027 = icmp ule i32 %v1478, %v1479
-  %v1480 = zext i1 %t1027 to i8
-  %t1028 = icmp ne i8 %v1480, 0
-  br i1 %t1028, label %edge313_0, label %edge313_1
+  %v1489 = add i64 0, -2
+  %t1024 = icmp eq i64 %v1, %v1489
+  %v1490 = zext i1 %t1024 to i8
+  %t1025 = icmp ne i8 %v1490, 0
+  br i1 %t1025, label %edge313_0, label %edge313_1
 edge313_0:
   br label %b317
 edge313_1:
-  br label %b3
-b317:
-  %v1482 = add i32 0, 1
-  %t1029 = icmp eq i32 %v1478, %v1482
-  %v1483 = zext i1 %t1029 to i8
-  %t1030 = icmp ne i8 %v1483, 0
-  br i1 %t1030, label %edge317_0, label %edge317_1
-edge317_0:
   br label %b318
-edge317_1:
-  br label %b319
-b318:
-  %t1031 = inttoptr i64 %v1476 to ptr
-  %v1484 = load i64, ptr %t1031, align 1, !tbaa !2
-  %t1032 = inttoptr i64 %v1476 to ptr
-  %t1033 = getelementptr i8, ptr %t1032, i64 8
-  %v1485 = load i64, ptr %t1033, align 1, !tbaa !2
-  %v1486 = add i64 0, 0
-  %t1034 = icmp ne i64 %v1485, %v1486
-  %v1487 = zext i1 %t1034 to i8
-  %t1035 = icmp ne i8 %v1487, 0
-  br i1 %t1035, label %edge318_0, label %edge318_1
-edge318_0:
-  br label %b321
-edge318_1:
-  br label %b3
-b321:
-  %v1489 = add i64 0, 2305843009213693952
-  %v1490 = and i64 %v1484, %v1489
-  %t1036 = icmp ne i64 %v1490, 0
-  br i1 %t1036, label %edge321_0, label %edge321_1
-edge321_0:
-  br label %b322
-edge321_1:
-  br label %b323
-b323:
-  %t1037 = getelementptr i8, ptr %slot31, i64 0
-  %v1491 = ptrtoint ptr %t1037 to i64
-  %t1038 = inttoptr i64 %v1491 to ptr
-  store i64 %v1484, ptr %t1038, align 1, !tbaa !2
-  %t1039 = inttoptr i64 %v1491 to ptr
-  %t1040 = getelementptr i8, ptr %t1039, i64 8
-  store i64 %v1485, ptr %t1040, align 1, !tbaa !2
-  %v1492 = add i64 0, 33554432
-  %v1493 = add i64 0, 2
-  %v1494 = call i64 @ores_record_new(i64 %v1492, i64 %v1493, i64 %v1491)
+b317:
+  %v1491 = add i64 0, 1
+  %t1026 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
+  %v1492 = ptrtoint ptr %t1026 to i64
+  %v1493 = add i64 0, 16
+  %v1494 = call i64 @ores_string_literal(i64 %v1492, i64 %v1493)
   %v1495 = add i64 0, 0
-  %t1041 = icmp ne i64 %v1494, %v1495
-  %v1496 = zext i1 %t1041 to i8
-  %t1042 = icmp ne i8 %v1496, 0
-  br i1 %t1042, label %edge323_0, label %edge323_1
-edge323_0:
-  br label %b324
-edge323_1:
+  %t1027 = icmp ne i64 %v1494, %v1495
+  %v1496 = zext i1 %t1027 to i8
+  %t1028 = icmp ne i8 %v1496, 0
+  br i1 %t1028, label %edge317_0, label %edge317_1
+edge317_0:
+  br label %b319
+edge317_1:
   br label %b3
-b324:
-  br label %edge324_0
-edge324_0:
-  br label %b322
-b322:
-  %v1488 = phi i64 [ %v1485, %edge321_0 ], [ %v1494, %edge324_0 ]
-  br label %edge322_0
-edge322_0:
-  br label %b320
 b319:
-  %v1497 = add i64 0, 1
-  %t1043 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
-  %v1498 = ptrtoint ptr %t1043 to i64
-  %v1499 = add i64 0, 22
-  %v1500 = call i64 @ores_string_literal(i64 %v1498, i64 %v1499)
-  %v1501 = add i64 0, 0
-  %t1044 = icmp ne i64 %v1500, %v1501
-  %v1502 = zext i1 %t1044 to i8
-  %t1045 = icmp ne i8 %v1502, 0
-  br i1 %t1045, label %edge319_0, label %edge319_1
+  %v1497 = call i32 @ores_string_region_is_healthy()
+  %v1498 = add i32 0, 0
+  %t1029 = icmp ne i32 %v1497, %v1498
+  %v1499 = zext i1 %t1029 to i8
+  %t1030 = icmp ne i8 %v1499, 0
+  br i1 %t1030, label %edge319_0, label %edge319_1
 edge319_0:
-  br label %b325
+  br label %b320
 edge319_1:
   br label %b3
+b320:
+  %t1031 = getelementptr i8, ptr %slot28, i64 0
+  %v1500 = ptrtoint ptr %t1031 to i64
+  %t1032 = inttoptr i64 %v1500 to ptr
+  store i64 %v1491, ptr %t1032, align 1, !tbaa !2
+  %t1033 = inttoptr i64 %v1500 to ptr
+  %t1034 = getelementptr i8, ptr %t1033, i64 8
+  store i64 %v1494, ptr %t1034, align 1, !tbaa !2
+  %v1501 = add i64 0, 33554432
+  %v1502 = add i64 0, 2
+  %v1503 = call i64 @ores_record_new(i64 %v1501, i64 %v1502, i64 %v1500)
+  %v1504 = add i64 0, 0
+  %t1035 = icmp ne i64 %v1503, %v1504
+  %v1505 = zext i1 %t1035 to i8
+  %t1036 = icmp ne i8 %v1505, 0
+  br i1 %t1036, label %edge320_0, label %edge320_1
+edge320_0:
+  br label %b321
+edge320_1:
+  br label %b3
+b321:
+  br label %edge321_0
+edge321_0:
+  br label %b310
+b318:
+  %v1506 = add i64 0, -3
+  %t1037 = icmp eq i64 %v1, %v1506
+  %v1507 = zext i1 %t1037 to i8
+  %t1038 = icmp ne i8 %v1507, 0
+  br i1 %t1038, label %edge318_0, label %edge318_1
+edge318_0:
+  br label %b322
+edge318_1:
+  br label %b323
+b322:
+  %v1508 = add i64 0, 1
+  %t1039 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %v1509 = ptrtoint ptr %t1039 to i64
+  %v1510 = add i64 0, 24
+  %v1511 = call i64 @ores_string_literal(i64 %v1509, i64 %v1510)
+  %v1512 = add i64 0, 0
+  %t1040 = icmp ne i64 %v1511, %v1512
+  %v1513 = zext i1 %t1040 to i8
+  %t1041 = icmp ne i8 %v1513, 0
+  br i1 %t1041, label %edge322_0, label %edge322_1
+edge322_0:
+  br label %b324
+edge322_1:
+  br label %b3
+b324:
+  %v1514 = call i32 @ores_string_region_is_healthy()
+  %v1515 = add i32 0, 0
+  %t1042 = icmp ne i32 %v1514, %v1515
+  %v1516 = zext i1 %t1042 to i8
+  %t1043 = icmp ne i8 %v1516, 0
+  br i1 %t1043, label %edge324_0, label %edge324_1
+edge324_0:
+  br label %b325
+edge324_1:
+  br label %b3
 b325:
-  %v1503 = call i32 @ores_string_region_is_healthy()
-  %v1504 = add i32 0, 0
-  %t1046 = icmp ne i32 %v1503, %v1504
-  %v1505 = zext i1 %t1046 to i8
-  %t1047 = icmp ne i8 %v1505, 0
-  br i1 %t1047, label %edge325_0, label %edge325_1
+  %t1044 = getelementptr i8, ptr %slot29, i64 0
+  %v1517 = ptrtoint ptr %t1044 to i64
+  %t1045 = inttoptr i64 %v1517 to ptr
+  store i64 %v1508, ptr %t1045, align 1, !tbaa !2
+  %t1046 = inttoptr i64 %v1517 to ptr
+  %t1047 = getelementptr i8, ptr %t1046, i64 8
+  store i64 %v1511, ptr %t1047, align 1, !tbaa !2
+  %v1518 = add i64 0, 33554432
+  %v1519 = add i64 0, 2
+  %v1520 = call i64 @ores_record_new(i64 %v1518, i64 %v1519, i64 %v1517)
+  %v1521 = add i64 0, 0
+  %t1048 = icmp ne i64 %v1520, %v1521
+  %v1522 = zext i1 %t1048 to i8
+  %t1049 = icmp ne i8 %v1522, 0
+  br i1 %t1049, label %edge325_0, label %edge325_1
 edge325_0:
   br label %b326
 edge325_1:
   br label %b3
 b326:
-  %t1048 = getelementptr i8, ptr %slot32, i64 0
-  %v1506 = ptrtoint ptr %t1048 to i64
-  %t1049 = inttoptr i64 %v1506 to ptr
-  store i64 %v1497, ptr %t1049, align 1, !tbaa !2
-  %t1050 = inttoptr i64 %v1506 to ptr
-  %t1051 = getelementptr i8, ptr %t1050, i64 8
-  store i64 %v1500, ptr %t1051, align 1, !tbaa !2
-  %v1507 = add i64 0, 33554432
-  %v1508 = add i64 0, 2
-  %v1509 = call i64 @ores_record_new(i64 %v1507, i64 %v1508, i64 %v1506)
-  %v1510 = add i64 0, 0
-  %t1052 = icmp ne i64 %v1509, %v1510
-  %v1511 = zext i1 %t1052 to i8
-  %t1053 = icmp ne i8 %v1511, 0
-  br i1 %t1053, label %edge326_0, label %edge326_1
+  br label %edge326_0
 edge326_0:
+  br label %b310
+b323:
+  %t1050 = getelementptr i8, ptr %slot30, i64 0
+  %v1523 = ptrtoint ptr %t1050 to i64
+  %v1524 = add i64 0, 0
+  %t1051 = inttoptr i64 %v1523 to ptr
+  store i64 %v1524, ptr %t1051, align 1, !tbaa !2
+  %t1052 = inttoptr i64 %v1523 to ptr
+  %t1053 = getelementptr i8, ptr %t1052, i64 8
+  store i64 %v1524, ptr %t1053, align 1, !tbaa !2
+  %v1525 = call i32 @ores_source_cli_take_operation_failure(i64 %v1523)
+  %v1526 = add i32 0, 1
+  %t1054 = icmp ule i32 %v1525, %v1526
+  %v1527 = zext i1 %t1054 to i8
+  %t1055 = icmp ne i8 %v1527, 0
+  br i1 %t1055, label %edge323_0, label %edge323_1
+edge323_0:
   br label %b327
-edge326_1:
+edge323_1:
   br label %b3
 b327:
-  br label %edge327_0
+  %v1529 = add i32 0, 1
+  %t1056 = icmp eq i32 %v1525, %v1529
+  %v1530 = zext i1 %t1056 to i8
+  %t1057 = icmp ne i8 %v1530, 0
+  br i1 %t1057, label %edge327_0, label %edge327_1
 edge327_0:
-  br label %b320
-b320:
-  %v1481 = phi i64 [ %v1509, %edge327_0 ], [ %v1488, %edge322_0 ]
-  br label %edge320_0
-edge320_0:
-  br label %b300
-b300:
-  %v1422 = phi i64 [ %v1, %edge5_0 ], [ %v1481, %edge320_0 ], [ %v1473, %edge316_0 ], [ %v1456, %edge311_0 ], [ %v1439, %edge306_0 ]
-  %t1054 = inttoptr i64 %v4 to ptr
-  store i64 %v1422, ptr %t1054, align 1, !tbaa !2
-  %v1512 = add i64 0, 4
-  ret i64 %v1512
+  br label %b328
+edge327_1:
+  br label %b329
+b328:
+  %t1058 = inttoptr i64 %v1523 to ptr
+  %v1531 = load i64, ptr %t1058, align 1, !tbaa !2
+  %t1059 = inttoptr i64 %v1523 to ptr
+  %t1060 = getelementptr i8, ptr %t1059, i64 8
+  %v1532 = load i64, ptr %t1060, align 1, !tbaa !2
+  %v1533 = add i64 0, 0
+  %t1061 = icmp ne i64 %v1532, %v1533
+  %v1534 = zext i1 %t1061 to i8
+  %t1062 = icmp ne i8 %v1534, 0
+  br i1 %t1062, label %edge328_0, label %edge328_1
+edge328_0:
+  br label %b331
+edge328_1:
+  br label %b3
+b331:
+  %v1536 = add i64 0, 2305843009213693952
+  %v1537 = and i64 %v1531, %v1536
+  %t1063 = icmp ne i64 %v1537, 0
+  br i1 %t1063, label %edge331_0, label %edge331_1
+edge331_0:
+  br label %b332
+edge331_1:
+  br label %b333
+b333:
+  %t1064 = getelementptr i8, ptr %slot31, i64 0
+  %v1538 = ptrtoint ptr %t1064 to i64
+  %t1065 = inttoptr i64 %v1538 to ptr
+  store i64 %v1531, ptr %t1065, align 1, !tbaa !2
+  %t1066 = inttoptr i64 %v1538 to ptr
+  %t1067 = getelementptr i8, ptr %t1066, i64 8
+  store i64 %v1532, ptr %t1067, align 1, !tbaa !2
+  %v1539 = add i64 0, 33554432
+  %v1540 = add i64 0, 2
+  %v1541 = call i64 @ores_record_new(i64 %v1539, i64 %v1540, i64 %v1538)
+  %v1542 = add i64 0, 0
+  %t1068 = icmp ne i64 %v1541, %v1542
+  %v1543 = zext i1 %t1068 to i8
+  %t1069 = icmp ne i8 %v1543, 0
+  br i1 %t1069, label %edge333_0, label %edge333_1
+edge333_0:
+  br label %b334
+edge333_1:
+  br label %b3
+b334:
+  br label %edge334_0
+edge334_0:
+  br label %b332
+b332:
+  %v1535 = phi i64 [ %v1532, %edge331_0 ], [ %v1541, %edge334_0 ]
+  br label %edge332_0
+edge332_0:
+  br label %b330
+b329:
+  %v1544 = add i64 0, 1
+  %t1070 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
+  %v1545 = ptrtoint ptr %t1070 to i64
+  %v1546 = add i64 0, 22
+  %v1547 = call i64 @ores_string_literal(i64 %v1545, i64 %v1546)
+  %v1548 = add i64 0, 0
+  %t1071 = icmp ne i64 %v1547, %v1548
+  %v1549 = zext i1 %t1071 to i8
+  %t1072 = icmp ne i8 %v1549, 0
+  br i1 %t1072, label %edge329_0, label %edge329_1
+edge329_0:
+  br label %b335
+edge329_1:
+  br label %b3
+b335:
+  %v1550 = call i32 @ores_string_region_is_healthy()
+  %v1551 = add i32 0, 0
+  %t1073 = icmp ne i32 %v1550, %v1551
+  %v1552 = zext i1 %t1073 to i8
+  %t1074 = icmp ne i8 %v1552, 0
+  br i1 %t1074, label %edge335_0, label %edge335_1
+edge335_0:
+  br label %b336
+edge335_1:
+  br label %b3
+b336:
+  %t1075 = getelementptr i8, ptr %slot32, i64 0
+  %v1553 = ptrtoint ptr %t1075 to i64
+  %t1076 = inttoptr i64 %v1553 to ptr
+  store i64 %v1544, ptr %t1076, align 1, !tbaa !2
+  %t1077 = inttoptr i64 %v1553 to ptr
+  %t1078 = getelementptr i8, ptr %t1077, i64 8
+  store i64 %v1547, ptr %t1078, align 1, !tbaa !2
+  %v1554 = add i64 0, 33554432
+  %v1555 = add i64 0, 2
+  %v1556 = call i64 @ores_record_new(i64 %v1554, i64 %v1555, i64 %v1553)
+  %v1557 = add i64 0, 0
+  %t1079 = icmp ne i64 %v1556, %v1557
+  %v1558 = zext i1 %t1079 to i8
+  %t1080 = icmp ne i8 %v1558, 0
+  br i1 %t1080, label %edge336_0, label %edge336_1
+edge336_0:
+  br label %b337
+edge336_1:
+  br label %b3
+b337:
+  br label %edge337_0
+edge337_0:
+  br label %b330
+b330:
+  %v1528 = phi i64 [ %v1556, %edge337_0 ], [ %v1535, %edge332_0 ]
+  br label %edge330_0
+edge330_0:
+  br label %b310
+b310:
+  %v1469 = phi i64 [ %v1, %edge5_0 ], [ %v1528, %edge330_0 ], [ %v1520, %edge326_0 ], [ %v1503, %edge321_0 ], [ %v1486, %edge316_0 ]
+  %t1081 = inttoptr i64 %v4 to ptr
+  store i64 %v1469, ptr %t1081, align 1, !tbaa !2
+  %v1559 = add i64 0, 4
+  ret i64 %v1559
 b1:
-  %v1513 = add i64 0, 0
-  %t1055 = icmp eq i64 %v3, %v1513
-  %v1514 = zext i1 %t1055 to i8
-  %t1056 = icmp ne i8 %v1514, 0
-  br i1 %t1056, label %edge1_0, label %edge1_1
+  %v1560 = add i64 0, 0
+  %t1082 = icmp eq i64 %v3, %v1560
+  %v1561 = zext i1 %t1082 to i8
+  %t1083 = icmp ne i8 %v1561, 0
+  br i1 %t1083, label %edge1_0, label %edge1_1
 edge1_0:
   br label %b2
 edge1_1:
-  br label %b328
-b328:
-  %v1515 = add i64 0, 1
-  %t1057 = icmp eq i64 %v3, %v1515
-  %v1516 = zext i1 %t1057 to i8
-  %t1058 = icmp ne i8 %v1516, 0
-  br i1 %t1058, label %edge328_0, label %edge328_1
-edge328_0:
-  br label %b151
-edge328_1:
-  br label %b329
-b329:
-  %v1517 = add i64 0, 2
-  %t1059 = icmp eq i64 %v3, %v1517
-  %v1518 = zext i1 %t1059 to i8
-  %t1060 = icmp ne i8 %v1518, 0
-  br i1 %t1060, label %edge329_0, label %edge329_1
-edge329_0:
-  br label %b265
-edge329_1:
-  br label %b330
-b330:
-  br label %edge330_0
-edge330_0:
+  br label %b338
+b338:
+  %v1562 = add i64 0, 1
+  %t1084 = icmp eq i64 %v3, %v1562
+  %v1563 = zext i1 %t1084 to i8
+  %t1085 = icmp ne i8 %v1563, 0
+  br i1 %t1085, label %edge338_0, label %edge338_1
+edge338_0:
+  br label %b161
+edge338_1:
+  br label %b339
+b339:
+  %v1564 = add i64 0, 2
+  %t1086 = icmp eq i64 %v3, %v1564
+  %v1565 = zext i1 %t1086 to i8
+  %t1087 = icmp ne i8 %v1565, 0
+  br i1 %t1087, label %edge339_0, label %edge339_1
+edge339_0:
+  br label %b275
+edge339_1:
+  br label %b340
+b340:
+  br label %edge340_0
+edge340_0:
   br label %b3
 b3:
-  %v1519 = add i64 0, 0
-  ret i64 %v1519
+  %v1566 = add i64 0, 0
+  ret i64 %v1566
 }
 
 define internal i64 @atto_task_step_2(i64 %v2, i64 %v3, i64 %v4) {
@@ -20847,7 +21363,7 @@ edge18_1:
   br label %b20
 b19:
   %v54 = add i64 0, 1
-  %t36 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t36 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v55 = ptrtoint ptr %t36 to i64
   %v56 = add i64 0, 16
   %v57 = call i64 @ores_string_literal(i64 %v55, i64 %v56)
@@ -20907,7 +21423,7 @@ edge20_1:
   br label %b25
 b24:
   %v71 = add i64 0, 1
-  %t49 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t49 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v72 = ptrtoint ptr %t49 to i64
   %v73 = add i64 0, 16
   %v74 = call i64 @ores_string_literal(i64 %v72, i64 %v73)
@@ -20967,7 +21483,7 @@ edge25_1:
   br label %b30
 b29:
   %v88 = add i64 0, 1
-  %t62 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t62 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v89 = ptrtoint ptr %t62 to i64
   %v90 = add i64 0, 24
   %v91 = call i64 @ores_string_literal(i64 %v89, i64 %v90)
@@ -21099,7 +21615,7 @@ edge39_0:
   br label %b37
 b36:
   %v124 = add i64 0, 1
-  %t93 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t93 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v125 = ptrtoint ptr %t93 to i64
   %v126 = add i64 0, 22
   %v127 = call i64 @ores_string_literal(i64 %v125, i64 %v126)
@@ -21393,7 +21909,7 @@ b15:
   %t47 = inttoptr i64 %v13 to ptr
   %t48 = getelementptr i8, ptr %t47, i64 24
   %v60 = load i64, ptr %t48, align 1, !tbaa !2
-  %t49 = getelementptr i8, ptr @atto_nominal_text_43, i64 0
+  %t49 = getelementptr i8, ptr @atto_nominal_text_44, i64 0
   %v61 = ptrtoint ptr %t49 to i64
   %v62 = add i64 0, 11
   %v63 = call i64 @ores_string_literal(i64 %v61, i64 %v62)
@@ -21630,7 +22146,7 @@ b24:
   %t116 = inttoptr i64 %v13 to ptr
   %t117 = getelementptr i8, ptr %t116, i64 24
   %v121 = load i64, ptr %t117, align 1, !tbaa !2
-  %t118 = getelementptr i8, ptr @atto_nominal_text_42, i64 0
+  %t118 = getelementptr i8, ptr @atto_nominal_text_43, i64 0
   %v122 = ptrtoint ptr %t118 to i64
   %v123 = add i64 0, 10
   %v124 = call i64 @ores_string_literal(i64 %v122, i64 %v123)
@@ -21867,7 +22383,7 @@ b40:
   %t185 = inttoptr i64 %v13 to ptr
   %t186 = getelementptr i8, ptr %t185, i64 24
   %v182 = load i64, ptr %t186, align 1, !tbaa !2
-  %t187 = getelementptr i8, ptr @atto_nominal_text_30, i64 0
+  %t187 = getelementptr i8, ptr @atto_nominal_text_31, i64 0
   %v183 = ptrtoint ptr %t187 to i64
   %v184 = add i64 0, 4
   %v185 = call i64 @ores_string_literal(i64 %v183, i64 %v184)
@@ -21931,7 +22447,7 @@ edge51_1:
 b54:
   %v197 = add i64 0, 1
   %v198 = add i64 %v16, %v197
-  %t199 = getelementptr i8, ptr @atto_nominal_text_44, i64 0
+  %t199 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
   %v199 = ptrtoint ptr %t199 to i64
   %v200 = add i64 0, 8
   %v201 = call i64 @ores_string_literal(i64 %v199, i64 %v200)
@@ -22165,7 +22681,7 @@ b72:
   %v272 = load i64, ptr %t252, align 1, !tbaa !2
   %v273 = add i64 0, 3
   %v274 = add i64 0, 0
-  %t253 = getelementptr i8, ptr @atto_nominal_text_43, i64 0
+  %t253 = getelementptr i8, ptr @atto_nominal_text_44, i64 0
   %v275 = ptrtoint ptr %t253 to i64
   %v276 = add i64 0, 11
   %v277 = call i64 @ores_string_literal(i64 %v275, i64 %v276)
@@ -22394,7 +22910,7 @@ b85:
   %v353 = load i64, ptr %t314, align 1, !tbaa !2
   %v354 = add i64 0, 3
   %v355 = add i64 0, 0
-  %t315 = getelementptr i8, ptr @atto_nominal_text_42, i64 0
+  %t315 = getelementptr i8, ptr @atto_nominal_text_43, i64 0
   %v356 = ptrtoint ptr %t315 to i64
   %v357 = add i64 0, 10
   %v358 = call i64 @ores_string_literal(i64 %v356, i64 %v357)
@@ -22623,7 +23139,7 @@ b98:
   %v434 = load i64, ptr %t376, align 1, !tbaa !2
   %v435 = add i64 0, 3
   %v436 = add i64 0, 0
-  %t377 = getelementptr i8, ptr @atto_nominal_text_30, i64 0
+  %t377 = getelementptr i8, ptr @atto_nominal_text_31, i64 0
   %v437 = ptrtoint ptr %t377 to i64
   %v438 = add i64 0, 4
   %v439 = call i64 @ores_string_literal(i64 %v437, i64 %v438)
@@ -23033,7 +23549,7 @@ edge126_1:
   br label %b128
 b127:
   %v568 = add i64 0, 1
-  %t480 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t480 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v569 = ptrtoint ptr %t480 to i64
   %v570 = add i64 0, 16
   %v571 = call i64 @ores_string_literal(i64 %v569, i64 %v570)
@@ -23093,7 +23609,7 @@ edge128_1:
   br label %b133
 b132:
   %v585 = add i64 0, 1
-  %t493 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t493 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v586 = ptrtoint ptr %t493 to i64
   %v587 = add i64 0, 16
   %v588 = call i64 @ores_string_literal(i64 %v586, i64 %v587)
@@ -23153,7 +23669,7 @@ edge133_1:
   br label %b138
 b137:
   %v602 = add i64 0, 1
-  %t506 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t506 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v603 = ptrtoint ptr %t506 to i64
   %v604 = add i64 0, 24
   %v605 = call i64 @ores_string_literal(i64 %v603, i64 %v604)
@@ -23285,7 +23801,7 @@ edge147_0:
   br label %b145
 b144:
   %v638 = add i64 0, 1
-  %t537 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t537 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v639 = ptrtoint ptr %t537 to i64
   %v640 = add i64 0, 22
   %v641 = call i64 @ores_string_literal(i64 %v639, i64 %v640)
@@ -23367,7 +23883,7 @@ edge154_1:
   br label %b156
 b155:
   %v659 = add i64 0, 1
-  %t553 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t553 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v660 = ptrtoint ptr %t553 to i64
   %v661 = add i64 0, 16
   %v662 = call i64 @ores_string_literal(i64 %v660, i64 %v661)
@@ -23427,7 +23943,7 @@ edge156_1:
   br label %b161
 b160:
   %v676 = add i64 0, 1
-  %t566 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t566 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v677 = ptrtoint ptr %t566 to i64
   %v678 = add i64 0, 16
   %v679 = call i64 @ores_string_literal(i64 %v677, i64 %v678)
@@ -23487,7 +24003,7 @@ edge161_1:
   br label %b166
 b165:
   %v693 = add i64 0, 1
-  %t579 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t579 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v694 = ptrtoint ptr %t579 to i64
   %v695 = add i64 0, 24
   %v696 = call i64 @ores_string_literal(i64 %v694, i64 %v695)
@@ -23619,7 +24135,7 @@ edge175_0:
   br label %b173
 b172:
   %v729 = add i64 0, 1
-  %t610 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t610 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v730 = ptrtoint ptr %t610 to i64
   %v731 = add i64 0, 22
   %v732 = call i64 @ores_string_literal(i64 %v730, i64 %v731)
@@ -23978,7 +24494,7 @@ b23:
   %v82 = add i64 0, 0
   %v83 = add i64 0, 1
   %v84 = add i64 %v16, %v83
-  %t54 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
+  %t54 = getelementptr i8, ptr @atto_nominal_text_39, i64 0
   %v85 = ptrtoint ptr %t54 to i64
   %v86 = add i64 0, 4
   %v87 = call i64 @ores_string_literal(i64 %v85, i64 %v86)
@@ -24003,7 +24519,7 @@ edge24_0:
 edge24_1:
   br label %b3
 b25:
-  %t59 = getelementptr i8, ptr @atto_nominal_text_24, i64 0
+  %t59 = getelementptr i8, ptr @atto_nominal_text_25, i64 0
   %v93 = ptrtoint ptr %t59 to i64
   %v94 = add i64 0, 5
   %v95 = call i64 @ores_string_literal(i64 %v93, i64 %v94)
@@ -24159,7 +24675,7 @@ edge38_1:
   br label %b40
 b39:
   %v135 = add i64 0, 1
-  %t90 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t90 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v136 = ptrtoint ptr %t90 to i64
   %v137 = add i64 0, 16
   %v138 = call i64 @ores_string_literal(i64 %v136, i64 %v137)
@@ -24219,7 +24735,7 @@ edge40_1:
   br label %b45
 b44:
   %v152 = add i64 0, 1
-  %t103 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t103 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v153 = ptrtoint ptr %t103 to i64
   %v154 = add i64 0, 16
   %v155 = call i64 @ores_string_literal(i64 %v153, i64 %v154)
@@ -24279,7 +24795,7 @@ edge45_1:
   br label %b50
 b49:
   %v169 = add i64 0, 1
-  %t116 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t116 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v170 = ptrtoint ptr %t116 to i64
   %v171 = add i64 0, 24
   %v172 = call i64 @ores_string_literal(i64 %v170, i64 %v171)
@@ -24411,7 +24927,7 @@ edge59_0:
   br label %b57
 b56:
   %v205 = add i64 0, 1
-  %t147 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t147 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v206 = ptrtoint ptr %t147 to i64
   %v207 = add i64 0, 22
   %v208 = call i64 @ores_string_literal(i64 %v206, i64 %v207)
@@ -24493,7 +25009,7 @@ edge66_1:
   br label %b68
 b67:
   %v226 = add i64 0, 1
-  %t163 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t163 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v227 = ptrtoint ptr %t163 to i64
   %v228 = add i64 0, 16
   %v229 = call i64 @ores_string_literal(i64 %v227, i64 %v228)
@@ -24553,7 +25069,7 @@ edge68_1:
   br label %b73
 b72:
   %v243 = add i64 0, 1
-  %t176 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t176 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v244 = ptrtoint ptr %t176 to i64
   %v245 = add i64 0, 16
   %v246 = call i64 @ores_string_literal(i64 %v244, i64 %v245)
@@ -24613,7 +25129,7 @@ edge73_1:
   br label %b78
 b77:
   %v260 = add i64 0, 1
-  %t189 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t189 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v261 = ptrtoint ptr %t189 to i64
   %v262 = add i64 0, 24
   %v263 = call i64 @ores_string_literal(i64 %v261, i64 %v262)
@@ -24745,7 +25261,7 @@ edge87_0:
   br label %b85
 b84:
   %v296 = add i64 0, 1
-  %t220 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t220 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v297 = ptrtoint ptr %t220 to i64
   %v298 = add i64 0, 22
   %v299 = call i64 @ores_string_literal(i64 %v297, i64 %v298)
@@ -25142,7 +25658,7 @@ edge21_1:
 b22:
   %v86 = add i64 0, 0
   %v87 = call i64 @ores_record_get_text(i64 %v81, i64 %v82, i64 %v86)
-  %t67 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
+  %t67 = getelementptr i8, ptr @atto_nominal_text_39, i64 0
   %v88 = ptrtoint ptr %t67 to i64
   %v89 = add i64 0, 4
   %v90 = call i64 @ores_string_literal(i64 %v88, i64 %v89)
@@ -25190,7 +25706,7 @@ b26:
   %v101 = add i64 %v16, %v100
   %t75 = inttoptr i64 %v13 to ptr
   %v102 = load i64, ptr %t75, align 1, !tbaa !2
-  %t76 = getelementptr i8, ptr @atto_nominal_text_44, i64 0
+  %t76 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
   %v103 = ptrtoint ptr %t76 to i64
   %v104 = add i64 0, 8
   %v105 = call i64 @ores_string_literal(i64 %v103, i64 %v104)
@@ -25254,7 +25770,7 @@ edge31_1:
 b34:
   %v117 = add i64 0, 1
   %v118 = add i64 %v16, %v117
-  %t88 = getelementptr i8, ptr @atto_nominal_text_44, i64 0
+  %t88 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
   %v119 = ptrtoint ptr %t88 to i64
   %v120 = add i64 0, 8
   %v121 = call i64 @ores_string_literal(i64 %v119, i64 %v120)
@@ -26486,7 +27002,7 @@ b98:
 edge98_0:
   br label %b90
 b89:
-  %t427 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
+  %t427 = getelementptr i8, ptr @atto_nominal_text_38, i64 0
   %v467 = ptrtoint ptr %t427 to i64
   %v468 = add i64 0, 17
   %v469 = call i64 @ores_string_literal(i64 %v467, i64 %v468)
@@ -26547,7 +27063,7 @@ edge121_1:
   br label %b123
 b122:
   %v482 = add i64 0, 1
-  %t437 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t437 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v483 = ptrtoint ptr %t437 to i64
   %v484 = add i64 0, 16
   %v485 = call i64 @ores_string_literal(i64 %v483, i64 %v484)
@@ -26607,7 +27123,7 @@ edge123_1:
   br label %b128
 b127:
   %v499 = add i64 0, 1
-  %t450 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t450 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v500 = ptrtoint ptr %t450 to i64
   %v501 = add i64 0, 16
   %v502 = call i64 @ores_string_literal(i64 %v500, i64 %v501)
@@ -26667,7 +27183,7 @@ edge128_1:
   br label %b133
 b132:
   %v516 = add i64 0, 1
-  %t463 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t463 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v517 = ptrtoint ptr %t463 to i64
   %v518 = add i64 0, 24
   %v519 = call i64 @ores_string_literal(i64 %v517, i64 %v518)
@@ -26799,7 +27315,7 @@ edge142_0:
   br label %b140
 b139:
   %v552 = add i64 0, 1
-  %t494 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t494 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v553 = ptrtoint ptr %t494 to i64
   %v554 = add i64 0, 22
   %v555 = call i64 @ores_string_literal(i64 %v553, i64 %v554)
@@ -26881,7 +27397,7 @@ edge149_1:
   br label %b151
 b150:
   %v573 = add i64 0, 1
-  %t510 = getelementptr i8, ptr @atto_nominal_text_36, i64 0
+  %t510 = getelementptr i8, ptr @atto_nominal_text_37, i64 0
   %v574 = ptrtoint ptr %t510 to i64
   %v575 = add i64 0, 16
   %v576 = call i64 @ores_string_literal(i64 %v574, i64 %v575)
@@ -26941,7 +27457,7 @@ edge151_1:
   br label %b156
 b155:
   %v590 = add i64 0, 1
-  %t523 = getelementptr i8, ptr @atto_nominal_text_32, i64 0
+  %t523 = getelementptr i8, ptr @atto_nominal_text_33, i64 0
   %v591 = ptrtoint ptr %t523 to i64
   %v592 = add i64 0, 16
   %v593 = call i64 @ores_string_literal(i64 %v591, i64 %v592)
@@ -27001,7 +27517,7 @@ edge156_1:
   br label %b161
 b160:
   %v607 = add i64 0, 1
-  %t536 = getelementptr i8, ptr @atto_nominal_text_45, i64 0
+  %t536 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
   %v608 = ptrtoint ptr %t536 to i64
   %v609 = add i64 0, 24
   %v610 = call i64 @ores_string_literal(i64 %v608, i64 %v609)
@@ -27133,7 +27649,7 @@ edge170_0:
   br label %b168
 b167:
   %v643 = add i64 0, 1
-  %t567 = getelementptr i8, ptr @atto_nominal_text_46, i64 0
+  %t567 = getelementptr i8, ptr @atto_nominal_text_47, i64 0
   %v644 = ptrtoint ptr %t567 to i64
   %v645 = add i64 0, 22
   %v646 = call i64 @ores_string_literal(i64 %v644, i64 %v645)
