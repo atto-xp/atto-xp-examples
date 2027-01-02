@@ -6,6 +6,9 @@
 // Each screen has an actor here, which is a choice and not a rule. The one of the
 // settings exists only while that screen is open. Navigator starts and destroys it, and
 // hands each event to the actor of its screen.
+//
+// The to-dos are kept in the file todos.txt, in the folder that the host gives the app.
+import namespace fs from std.fs;
 import fnc close_screen, open_screen, read_event, redraw, show from "../../vendor/attoxp/atto-xp-ui/src/process/screens.atto";
 import class Event from "../../vendor/attoxp/atto-xp-ui/src/process/screens.atto";
 import enum Happened, Node from "../../vendor/attoxp/atto-xp-ui/src/process/screens.atto";
@@ -29,9 +32,26 @@ define actor ListScreen receives Event | Removal as
     let String draft = "";
     let InvertedArray<Todo> todos = new InvertedArray<Todo>();
     let int last_id = 0;
+    let bool readable = true;  // the file; if not, it stays as it is
+    let bool saved = true;     // whether the last try to save worked
+  }
+  // What the file says, or None if it can't be read.
+  init(Option<String> file): void using state.write {
+    const mut todos = new InvertedArray<Todo>();
+    val bool readable = match file over
+      on Some(text) -> read_todos(text, borrow! mut todos)
+      on None -> false
+    end;
+    self.handle_state(critical-write |s| -> {
+      set s.readable <- readable;
+      if readable do
+        set s.last_id <- todos.size;
+        set s.todos <- take! todos;
+      fi
+    });
   }
 
-  receive(ActorMail<Event | Removal> mail): void using state.read, state.write {
+  susp receive(ActorMail<Event | Removal> mail): void using state.read, state.write {
     do match mail.value over
       on is Event as val event -> {
         val bool adds = event.is_press("add") || event.is_enter("draft");
@@ -53,7 +73,8 @@ define actor ListScreen receives Event | Removal as
             set s.draft <- "";
           fi
         });
-        show(event, self.handle_state(critical-read |s| -> list_view(s.draft, s.todos)));
+        show(event, self.handle_state(critical-read |s| -> list_view(s.draft, s.todos, s.readable, s.saved)));
+        if adds || event.is_press("done") do await self.save(); fi
       }
       on is Removal as val removal -> {
         val bool all = match removal over on All -> true on Done -> false end;
@@ -64,13 +85,68 @@ define actor ListScreen receives Event | Removal as
           }
           set s.todos <- take! kept;
         });
-        redraw("list", self.handle_state(critical-read |s| -> list_view(s.draft, s.todos)));
+        redraw("list", self.handle_state(critical-read |s| -> list_view(s.draft, s.todos, s.readable, s.saved)));
+        await self.save();
       }
     end
   }
+
+  // Files are written in the order of these calls, so the newest list is the one that stays.
+  susp save(): void using state.read, state.write {
+    val bool readable = self.handle_state(critical-read |s| -> s.readable);
+    if !readable do return; fi
+    val String text = self.handle_state(critical-read |s| -> todos_text(s.todos));
+    val bool works = await write_file(text);
+    val bool news = self.handle_state(critical-write |s| -> {
+      val bool other = s.saved != works;
+      set s.saved <- works;
+      return other;
+    });
+    if news do redraw("list", self.handle_state(critical-read |s| -> list_view(s.draft, s.todos, s.readable, s.saved))); fi
+  }
 end
 
-fnc list_view(String draft, InvertedArray<Todo> todos): Array<Node> {
+// One line for each to-do: 0 or 1, whether it is done, then a tab and the title. The first
+// line names the format. A tab or a new line in a title becomes a space, so that the file can
+// always be read.
+fnc file_format(): String { return "to-dos 1"; }
+fnc todos_text(InvertedArray<Todo> todos): String {
+  let String text = file_format() + "\n";
+  for (const todo of todos) { set text <- text + (todo.done ? "1\t" : "0\t") + todo.title.replace_literal("\t", " ").replace_literal("\n", " ") + "\n"; }
+  return text;
+}
+// False if this is not such a text. An empty one is a list without to-dos.
+fnc read_todos(String text, mut InvertedArray<Todo> todos): bool {
+  if text eq "" do return true; fi
+  val lines = text.split_literal("\n");
+  if !(lines.get(0) eq file_format()) || lines.size > most_todos() + 2 do return false; fi
+  for (let int i = 1; i < lines.size - 1; set i <- i + 1) {
+    val part = lines.get(i).split_literal("\t");
+    if part.size != 2 do return false; fi
+    if !(part.get(0) eq "0") && !(part.get(0) eq "1") do return false; fi
+    const mut todo = new Todo(i, part.get(1));
+    set todo.done <- part.get(0) eq "1";
+    todos.push(take! todo);
+  }
+  return lines.get(lines.size - 1) eq "";
+}
+susp fnc read_file(): Option<String> {
+  try { val text = await fs.read_text("todos.txt"); return Some(text); }
+  catch (fs.FsError e) {
+    if e.kind == fs.FsErrorKind.not_found do return Some(""); fi
+    stdio.println("The to-dos can't be read: " + e.message);
+    return None;
+  }
+}
+susp fnc write_file(String text): bool {
+  try { await fs.write_text("todos.txt", text); return true; }
+  catch (fs.FsError e) {
+    stdio.println("The to-dos can't be saved: " + e.message);
+    return false;
+  }
+}
+
+fnc list_view(String draft, InvertedArray<Todo> todos, bool readable, bool saved): Array<Node> {
   val Array<Node> nodes = new Array<Node>();
   nodes.add(Node.Row { size: 2 });
   nodes.add(Node.Field { name: "draft", row: 0, label: "New to-do", text: draft });
@@ -82,6 +158,9 @@ fnc list_view(String draft, InvertedArray<Todo> todos): Array<Node> {
     nodes.add(Node.Text { text: todo.title });
   }
   nodes.add(Node.Button { name: "settings", row: 0, label: "Settings" });
+  // The last node, so the others keep their places.
+  if !readable do nodes.add(Node.Text { text: "The saved to-dos can't be read. Changes are not saved." });
+  elif !saved do nodes.add(Node.Text { text: "The last change could not be saved." }); fi
   return nodes;
 }
 
@@ -141,22 +220,37 @@ define actor Navigator as
       }
     end
   }
+  // A press on the settings screen may still be on its way to the list.
+  susp tear_down(): void using state.read {
+    val settings = self.handle_state(critical-read |s| -> s.settings);
+    do match settings over
+      on Open { screen } -> { stop! screen; await screen.get_done(); }
+      on NotOpen -> { }
+    end
+  }
 end
 
 pub susp fnc main(): int {
-  val list = spawn ListScreen();
+  val file = await read_file();
+  val list = spawn ListScreen(take! file);
   val navigator = spawn Navigator(list);
   loop {
     val next = readch stdio.in;
     if next.is_err() do return 3; fi
     val line = next.unwrap();
-    if line.is_none() do return 0; fi
+    if line.is_none() do break; fi
     do match read_event(line.unwrap()) over
       on Some(event) -> {
-        if event.screen eq "list" && event.is_closed() do return 0; fi
+        if event.screen eq "list" && event.is_closed() do break; fi
         navigator.send(take! event);
       }
       on None -> { }
     end
   }
+  // The last change may still be on its way to the file.
+  stop! navigator;
+  await navigator.get_done();
+  stop! list;
+  await list.get_done();
+  return 0;
 }

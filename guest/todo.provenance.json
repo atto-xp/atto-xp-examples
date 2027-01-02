@@ -2,11 +2,11 @@
   "schema": "attolang.atto-xp.process-provenance/1",
   "app": "todo",
   "compilerBackend": "llvm",
-  "compilerSourceCommit": "ae51a4b15c38ad2be3be8deade15c4fe6dea1cb9",
-  "compilerBinarySha256": "568589b7a39758e1946bb04e6b34622a066ce56248dd89dcbc914863c6d7686f",
+  "compilerSourceCommit": "07bd66cee53d59a260560f20442d3862e97494ff",
+  "compilerBinarySha256": "bae6702d4e9241fdfae896b85fa4f4cc07f6c0e6af6fc939efb4f734b637584c",
   "sources": {
-    "apps/todo/main.atto": "219235f3f1f50e2b7888ae279aaa59876522e27f820b8d091ea433171a1bd4c6",
+    "apps/todo/main.atto": "c1dde94a22c18a1c8e405535b7b708cf411b7744a5aabad3d19cb528a13fa139",
     "vendor/attoxp/atto-xp-ui/src/process/screens.atto": "2d8bdaf038d8f11d05b498ba0f69a956f32224f91595e4d3dd6b4a7054a39a01"
   },
-  "irSha256": "b69777468f49aba274bb42a7ff5e7d370fcf714f932a6365ae375c3d47b6e7b2"
+  "irSha256": "dd371c1f4136f44a4a999b4e59e00e4514c58194caa94437d52136ace23e868a"
 }
