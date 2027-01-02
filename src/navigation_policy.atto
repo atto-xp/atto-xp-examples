@@ -13,6 +13,8 @@ define module navigation_policy as
     return may_navigate(1,2,true,true) &&
       may_navigate(2,1,true,true) &&
       !may_navigate(1,3,true,true) &&
-      !may_navigate(1,2,false,true);
+      !may_navigate(1,2,false,true) &&
+      !may_navigate(3,1,true,true) &&
+      !may_navigate(1,2,true,false);
   }
 end
