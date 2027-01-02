@@ -1,0 +1,164 @@
+// To-do: an app that is an Atto process with two screens.
+//
+//   list      a field and "Add", a row for each to-do, and "Settings"
+//   settings  "Remove the done ones", "Remove all" and "Back"
+//
+// Each screen has an actor here, which is a choice and not a rule. The one of the
+// settings exists only while that screen is open. Navigator starts and destroys it, and
+// hands each event to the actor of its screen.
+import fnc close_screen, open_screen, read_event, redraw, show from "../../vendor/attoxp/atto-xp-ui/src/process/screens.atto";
+import class Event from "../../vendor/attoxp/atto-xp-ui/src/process/screens.atto";
+import enum Happened, Node from "../../vendor/attoxp/atto-xp-ui/src/process/screens.atto";
+
+define enum Removal { Done, All }
+
+// Each to-do has a number that never changes, so a press always means the right one, even
+// if the list changed while the user pressed.
+define actor ListScreen receives Event | Removal as
+  state {
+    let String draft = "";
+    // One title on each line. This becomes a list of texts when an actor can hold one.
+    let String titles = "";
+    let Array<int> ids = new Array<int>();
+    let Array<bool> done = new Array<bool>();
+    let int last_id = 0;
+  }
+
+  receive(ActorMail<Event | Removal> mail): void using state.read, state.write {
+    do match mail.value over
+      on is Event as val event -> {
+        val bool adds = event.is_press("add") || event.is_enter("draft");
+        self.handle_state(critical-write |s| -> {
+          do match event.what over
+            on Typed { name, row, text } -> { set s.draft <- text; }
+            on Pressed { name, row } -> {
+              if name eq "done" do
+                for (let int i = 0; i < s.ids.size; set i <- i + 1) {
+                  if s.ids.get(i) == row do s.done.set(i, !s.done.get(i)); fi
+                }
+              fi
+            }
+            on _ -> { }
+          end
+          if adds && s.draft.length > 0 do
+            set s.titles <- s.titles + s.draft + "\n";
+            set s.last_id <- s.last_id + 1;
+            s.ids.add(s.last_id);
+            s.done.add(false);
+            set s.draft <- "";
+          fi
+        });
+        show(event, self.handle_state(critical-read |s| -> list_view(s.draft, s.titles, s.ids, s.done)));
+      }
+      on is Removal as val removal -> {
+        val bool all = match removal over on All -> true on Done -> false end;
+        self.handle_state(critical-write |s| -> {
+          val title = s.titles.split_literal("\n");
+          val ids = new Array<int>();
+          val done = new Array<bool>();
+          let String titles = "";
+          for (let int i = 0; i < s.ids.size; set i <- i + 1) {
+            if !all && !s.done.get(i) do
+              set titles <- titles + title.get(i) + "\n";
+              ids.add(s.ids.get(i));
+              done.add(false);
+            fi
+          }
+          set s.titles <- titles;
+          set s.ids <- take! ids;
+          set s.done <- take! done;
+        });
+        redraw("list", self.handle_state(critical-read |s| -> list_view(s.draft, s.titles, s.ids, s.done)));
+      }
+    end
+  }
+end
+
+fnc list_view(String draft, String titles, Array<int> ids, Array<bool> done): Array<Node> {
+  val Array<Node> nodes = new Array<Node>();
+  nodes.add(Node.Row { size: 2 });
+  nodes.add(Node.Field { name: "draft", row: 0, label: "New to-do", text: draft });
+  nodes.add(Node.Button { name: "add", row: 0, label: "Add" });
+  val title = titles.split_literal("\n");
+  for (let int i = 0; i < ids.size; set i <- i + 1) {
+    nodes.add(Node.Row { size: 2 });
+    nodes.add(Node.Switch { name: "done", row: ids.get(i), ticked: done.get(i) });
+    nodes.add(Node.Text { text: title.get(i) });
+  }
+  nodes.add(Node.Button { name: "settings", row: 0, label: "Settings" });
+  return nodes;
+}
+
+define actor SettingsScreen as
+  val ActorRef<ListScreen> list;
+  init(ActorRef<ListScreen> list): void using state.write {
+    self.handle_state(critical-write |s| -> { set s.list <- list; });
+  }
+  receive(ActorMail<Event> mail): void using state.read {
+    val event = mail.value;
+    val list = self.handle_state(critical-read |s| -> s.list);
+    if event.is_press("remove_done") do list.send(Removal.Done); fi
+    if event.is_press("remove_all") do list.send(Removal.All); fi
+    if event.is_press("back") do close_screen("settings"); fi
+    val Array<Node> nodes = new Array<Node>();
+    nodes.add(Node.Button { name: "remove_done", row: 0, label: "Remove the done ones" });
+    nodes.add(Node.Button { name: "remove_all", row: 0, label: "Remove all" });
+    nodes.add(Node.Button { name: "back", row: 0, label: "Back" });
+    show(event, nodes);
+  }
+end
+
+define enum Settings { NotOpen, Open { screen: ActorRef<SettingsScreen> } }
+
+define actor Navigator as
+  val ActorRef<ListScreen> list;
+  state { let Settings settings = Settings.NotOpen; }
+  init(ActorRef<ListScreen> list): void using state.write {
+    self.handle_state(critical-write |s| -> { set s.list <- list; });
+    open_screen("list", "To-do");
+  }
+
+  receive(ActorMail<Event> mail): void using state.read, state.write {
+    val list = self.handle_state(critical-read |s| -> s.list);
+    val settings = self.handle_state(critical-read |s| -> s.settings);
+    if mail.value.screen eq "list" do
+      if mail.value.is_press("settings") do open_screen("settings", "Settings"); fi
+      list.send(mail.value.copied());
+      return;
+    fi
+    do match settings over
+      on NotOpen -> {
+        val made = spawn SettingsScreen(list);
+        made.send(mail.value.copied());
+        self.handle_state(critical-write |s| -> { set s.settings <- Settings.Open { screen: made }; });
+      }
+      on Open { screen } -> {
+        if mail.value.is_closed() do
+          // It will not come back into view: free its memory.
+          stop! screen;
+          self.handle_state(critical-write |s| -> { set s.settings <- Settings.NotOpen; });
+        else
+          screen.send(mail.value.copied());
+        fi
+      }
+    end
+  }
+end
+
+pub susp fnc main(): int {
+  val list = spawn ListScreen();
+  val navigator = spawn Navigator(list);
+  loop {
+    val next = readch stdio.in;
+    if next.is_err() do return 3; fi
+    val line = next.unwrap();
+    if line.is_none() do return 0; fi
+    do match read_event(line.unwrap()) over
+      on Some(event) -> {
+        if event.screen eq "list" && event.is_closed() do return 0; fi
+        navigator.send(take! event);
+      }
+      on None -> { }
+    end
+  }
+}
